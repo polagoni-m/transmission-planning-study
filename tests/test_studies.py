@@ -40,15 +40,20 @@ def test_large_load_search_case9_finds_limit_and_upgrade_helps():
     net = load_builtin("case9")
     crit = Criteria(monitor_kv=0.0)
     solve(net)
-    empty = pd.DataFrame(columns=["cid", "label", "vtype", "element", "value", "limit"])
-    st = LargeLoadStudy(net, crit, empty, empty, step_mw=25, max_mw=400, top_n=50, progress=False)
-    poi = {"key": "BUS5", "bus": 4, "name": str(net.bus.name.at[4])}
+    from tps.contingency import ContingencyEngine, p1_contingencies
+
+    br = branch_table(net, crit.monitor_kv)
+    eng = ContingencyEngine(net, br, crit)
+    _, v0, _ = eng.run(None)
+    _, ref1, _ = eng.run_many(p1_contingencies(net, br))   # pre-project reference (case9 has P1 violations)
+    st = LargeLoadStudy(net, crit, pd.DataFrame(v0), ref1, step_mw=10, max_mw=400, top_n=50, progress=False)
+    poi = {"key": "BUS6", "bus": 5, "name": str(net.bus.name.at[5])}
     r = st.run_poi(poi, rounds=1)
     s0, s1 = r["stages"][0], r["stages"][-1]
     assert 0 < s0["max_mw"] < 400
     assert s0["limit_type"] in ("thermal", "low_v", "high_v", "diverged")
     assert len(r["upgrades"]) == 1
-    assert s1["max_mw"] >= s0["max_mw"]
+    assert s1["max_mw"] > s0["max_mw"]   # the tested upgrade raises the limit
 
 
 def test_committed_results_are_internally_consistent():

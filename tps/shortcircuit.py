@@ -30,10 +30,12 @@ def thevenin_impedance_pu(net, bus: int, xdss_pu: float = XDSS_PU) -> float:
     n = ybus.shape[0]
     y_add = np.zeros(n, dtype=complex)
     g = net.gen[net.gen.in_service]
-    sn = np.where(g.sn_mva.fillna(0) > 0, g.sn_mva.fillna(0), np.maximum(g.max_p_mw, 1.0) / 0.9)
-    np.add.at(y_add, lookup[g.bus.to_numpy(int)], 1.0 / (1j * xdss_pu * base / sn))
+    if len(g):
+        sn = np.where(g.sn_mva.fillna(0) > 0, g.sn_mva.fillna(0), np.maximum(g.max_p_mw, 1.0) / 0.9)
+        np.add.at(y_add, lookup[g.bus.to_numpy(int)], 1.0 / (1j * xdss_pu * base / sn))
     for _, e in net.ext_grid[net.ext_grid.in_service].iterrows():
-        sn_e = max(float(e.get("max_p_mw", 0.0) or 0.0), 100.0) / 0.9
+        pmax = float(e.get("max_p_mw", np.nan))
+        sn_e = pmax / 0.9 if np.isfinite(pmax) and pmax > 0 else 1000.0
         y_add[lookup[int(e.bus)]] += 1.0 / (1j * xdss_pu * base / sn_e)
     Y = csc_matrix(ybus + diags(y_add))
     k = int(lookup[bus])

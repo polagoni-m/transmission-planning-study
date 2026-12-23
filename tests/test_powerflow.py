@@ -23,8 +23,8 @@ def test_case9_balance_and_known_solution():
 def test_case9_ratings_from_rate_a():
     net = load_builtin("case9")
     br = branch_table(net)
-    # case9 line Rate A values (MVA) in MATPOWER branch order are 250/150/300/150/250/250
-    assert sorted(np.round(br[br.etype == "line"].rate_a_mva).astype(int).tolist()) == [150, 150, 250, 250, 250, 300]
+    # case9 line Rate A values (MVA): 3 x 250 generator branches + 250/150/300/150/250/250
+    assert sorted(np.round(br[br.etype == "line"].rate_a_mva).astype(int).tolist()) == [150, 150, 250, 250, 250, 250, 250, 250, 300]
 
 
 def test_activsg_loads_and_matches_published_solution(activsg):

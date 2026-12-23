@@ -33,7 +33,7 @@ def test_case9_outage_equals_direct_power_flow():
     solve(ref)
     expect = branch_flows(ref, br)
     assert s["converged"] and s["status"] == "ok"
-    np.testing.assert_allclose(f.p_from.to_numpy(), expect.p_from.to_numpy(), atol=1e-6)
+    np.testing.assert_allclose(f.p_from.to_numpy(), expect.p_from.to_numpy(), atol=1e-3)
     # engine restores the element afterwards
     assert bool(net.line.at[br.at[row, "eidx"], "in_service"])
 

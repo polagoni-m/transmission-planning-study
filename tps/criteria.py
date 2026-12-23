@@ -24,6 +24,7 @@ class Criteria:
     # attribution of violations to a new project (large load or generation)
     worsen_loading_pp: float = 2.0        # pre-existing overload counted if it worsens by > 2 percentage points
     worsen_voltage_pu: float = 0.01       # pre-existing voltage violation counted if it worsens by > 0.01 pu
+    new_voltage_margin_pu: float = 0.005  # a new voltage violation is counted once it is > 0.005 pu beyond the limit
     # DC screening flag threshold, % of the applicable rating
     dc_flag_pct: float = 90.0
 

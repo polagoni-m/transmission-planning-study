@@ -85,9 +85,9 @@ class ContingencyEngine:
         data = g[a][b]
         g.remove_edge(a, b)
         try:
-            comp = nx.node_connected_component(g, a)
-            if comp & self.slack_buses:
-                comp = nx.node_connected_component(g, b)
+            ca = nx.node_connected_component(g, a)
+            cb = nx.node_connected_component(g, b)
+            comp = ca if len(ca) <= len(cb) else cb      # the smaller side is the island
         finally:
             g.add_edge(a, b, **data)
         return set(comp)
@@ -122,6 +122,12 @@ class ContingencyEngine:
         island: set[int] = set()
         lost_load = lost_gen = 0.0
         out_rows: tuple[int, ...] = ()
+        if ctg is not None and ctg.kind == "branch" and self.island_buses(ctg.idx) & self.slack_buses:
+            # radial connection of the slack unit: equivalent to a slack-unit outage, not studied
+            return ({"cid": ctg.cid, "kind": ctg.kind, "label": ctg.label, "category": "P1", "converged": True,
+                     "island_buses": 0, "lost_load_mw": 0.0, "lost_gen_mw": 0.0, "status": "slack_radial",
+                     "max_loading_pct": np.nan, "worst_branch": "", "vmin": np.nan, "vmax": np.nan,
+                     "n_thermal": 0, "n_voltage": 0}, [], None)
         if ctg is not None and ctg.kind == "branch":
             island = self.island_buses(ctg.idx)
             if island:
@@ -204,11 +210,20 @@ def attributable(viol: pd.DataFrame, ref: pd.DataFrame, crit: Criteria) -> pd.Da
     if viol is None or not len(viol):
         return pd.DataFrame(columns=["cid", "label", "vtype", "element", "value", "limit", "ref_value"])
     ref_map = {violation_key(r): r["value"] for _, r in ref.iterrows()} if ref is not None and len(ref) else {}
+    ref_cids = set(ref.cid) if ref is not None and len(ref) else set()
     keep, refv = [], []
     for _, r in viol.iterrows():
         k = violation_key(r)
         if k not in ref_map:
-            keep.append(True)
+            if r["vtype"] == "diverged":
+                # an event that already had violations pre-project is a pre-existing weak spot
+                keep.append(r["cid"] not in ref_cids)
+            elif r["vtype"] == "low_v":
+                keep.append(r["limit"] - r["value"] > crit.new_voltage_margin_pu)
+            elif r["vtype"] == "high_v":
+                keep.append(r["value"] - r["limit"] > crit.new_voltage_margin_pu)
+            else:
+                keep.append(True)
             refv.append(np.nan)
             continue
         old = ref_map[k]
