@@ -6,7 +6,8 @@ import numpy as np
 import pytest
 
 from tps.case import load_builtin
-from tps.dispatch import redispatch, scale_load
+from tps.dispatch import (SLACK_RESERVE_FRAC, balance_slack, redispatch, redispatch_commit, scale_load,
+                          set_renewables, units_outside_limits)
 from tps.network import loading_pct, system_totals
 from tps.powerflow import solve
 from tps.study import wrong_side_count
@@ -50,6 +51,7 @@ def test_activsg_reproduces_published_solution(activsg):
     assert np.median(dv) < 1e-5 and dv.max() < 1e-4      # published solution to about 1e-4 pu
     assert (r.pin != 0).sum() > 0                         # some units do sit at a reactive limit
     assert wrong_side_count(g, r) == 0                    # ... and none on the wrong side of its setpoint
+    assert "held" not in r.note                           # the cycling guard does not freeze any bus
 
 
 def test_activsg_units_and_fuels(activsg):
@@ -121,3 +123,58 @@ def test_scale_load_redispatches_increase(activsg):
     scale_load(g, 1.02)
     assert g.ld_p.sum() == pytest.approx(1.02 * l0)
     assert g.g_p.sum() - g0 == pytest.approx(0.02 * l0)
+
+
+def test_rate_a_matches_raw_case_file(activsg):
+    """Rate A read straight from the MATPOWER text, independently of the parser."""
+    import re
+
+    from tps.case import fetch_case
+    txt = fetch_case().read_text()
+    block = re.search(r"mpc\.branch\s*=\s*\[(.*?)\];", txt, re.S).group(1)
+    rows = [ln.split("%")[0].replace(";", " ").split() for ln in block.splitlines()]
+    rows = [r for r in rows if len(r) >= 13]
+    rate = np.array([float(r[5]) for r in rows])
+    assert len(rate) == activsg.nl
+    np.testing.assert_array_equal(activsg.br_rate_a, rate)
+
+
+def test_study_case_slack_within_limits_with_reserve(activsg):
+    """x1.05 study case: the solved slack output stays within Pmin and (1 - reserve) x Pmax.
+    Before the slack balancing, the slack unit ended above its Pmax."""
+    g = activsg.copy()
+    scale_load(g, 1.05)
+    r = balance_slack(g)
+    at = np.flatnonzero(g.g_on & (g.g_bus == r.ref))
+    assert r.converged
+    assert r.pg[at].sum() <= (1 - SLACK_RESERVE_FRAC) * g.g_pmax[at].sum() + 0.5
+    assert r.pg[at].sum() >= g.g_pmin[at].sum() - 1e-6
+    assert units_outside_limits(g) == 0
+
+
+def test_light_load_decommits_so_every_online_unit_is_within_limits(activsg):
+    """The light-load study scenario: every online unit, the slack included, within Pmin/Pmax."""
+    import json
+    from pathlib import Path
+
+    from tps.criteria import Criteria
+    from tps.interconnect import build_scenario
+    cfg = json.loads((Path(__file__).resolve().parents[1] / "config" / "study.json").read_text())
+    sc = next(s for s in cfg["gen_interconnect"]["scenarios"] if s["key"] == "LL_DIS")
+    study = activsg.copy()
+    scale_load(study, cfg["study_case"]["load_factor"])
+    g, info = build_scenario(study, sc, Criteria())
+    r = balance_slack(g)
+    at = np.flatnonzero(g.g_on & (g.g_bus == r.ref))
+    assert info["converged"] and r.converged and info["units_outside_limits"] == 0
+    assert g.g_pmin[at].sum() - 1e-6 <= r.pg[at].sum() <= g.g_pmax[at].sum()
+
+
+def test_redispatch_commit_decommits_gas_first_never_slack():
+    g = load_builtin("case30")
+    g.g_fuel = np.array(["ng"] * g.ng, dtype=object)
+    g.g_pmin = 0.8 * g.g_p
+    rem, off = redispatch_commit(g, -0.5 * g.g_p.sum())
+    assert abs(rem) < 1e-6 and off
+    assert not any(g.g_bus[k] == g.ref for k in off)
+    assert units_outside_limits(g) == 0
