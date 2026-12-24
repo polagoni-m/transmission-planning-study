@@ -93,10 +93,10 @@ Layout: `tps/` (study library), `scripts/` (entry points), `config/study.json` (
 
 * **Test system:** ACTIVSg2000 is an entirely synthetic public test case on the Texas footprint. It does not represent the actual ERCOT grid. No ERCOT, utility or market data are used, and this is independent study work, not a utility or ISO study.
 * **Criteria and ratings:** the criteria are assumptions modelled on typical planning criteria and TPL-001 event categories; Rate B is assumed (1.10 x Rate A) because the case has none; upgrade parameters (reconductor x1.5 rating, 150 Mvar banks) are assumed.
-* **Events:** P0 and P1 only; no P2-P7 multi-element events.
-* **Physics:** steady state only; no dynamics, transient stability or EMT, so ride-through and inverter control behaviour are not assessed. Short-circuit values are a Thevenin estimate with assumed machine reactances.
+* **Events:** P0 and P1 events; P2-P7 multi-element events are not studied.
+* **Physics:** steady state; no dynamics, transient stability or EMT, so ride-through and inverter control behaviour are not assessed. Short-circuit values are a Thevenin estimate with assumed machine reactances.
 * **Dispatch:** participation-factor redispatch, not security-constrained economic dispatch; light-load scenarios scale all units and switch shunt capacitors off.
-* **Tool:** pandapower (Python), not PSS/E or PowerWorld; the workflow (case build, validation, contingency list, monitored elements, criteria, mitigation) is the same.
+* **Tool:** pandapower (Python), not PSS/E or PowerWorld; the workflow follows the same steps (case build, validation, contingency list, monitored elements, criteria, mitigation).
 
 ## Credits and licences
 

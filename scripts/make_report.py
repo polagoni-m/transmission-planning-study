@@ -356,7 +356,7 @@ def build(res: Path, rep: Path) -> str:
     w("## 9. Scope and limitations")
     w("")
     w("* Public synthetic test case; no ERCOT, utility or market data. Ratings: case Rate A, assumed Rate B.")
-    w("* Steady state only (no dynamics, transient stability, or EMT); P0/P1 events only (no P2-P7 multi-element events).")
+    w("* Steady state (no dynamics, transient stability, or EMT); P0/P1 events (P2-P7 multi-element events not studied).")
     w("* Dispatch by participation factors, not security-constrained economic dispatch; no unit commitment changes.")
     w("* Upgrade options are tested electrically; costs, routing and outage scheduling are out of scope.")
     w("* Short-circuit values are a Thevenin estimate with assumed machine reactances, not a full IEC 60909 calculation.")

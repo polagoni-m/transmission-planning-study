@@ -400,7 +400,7 @@ Method: Thevenin impedance from the network admittance matrix with synchronous u
 ## 9. Scope and limitations
 
 * Public synthetic test case; no ERCOT, utility or market data. Ratings: case Rate A, assumed Rate B.
-* Steady state only (no dynamics, transient stability, or EMT); P0/P1 events only (no P2-P7 multi-element events).
+* Steady state (no dynamics, transient stability, or EMT); P0/P1 events (P2-P7 multi-element events not studied).
 * Dispatch by participation factors, not security-constrained economic dispatch; no unit commitment changes.
 * Upgrade options are tested electrically; costs, routing and outage scheduling are out of scope.
 * Short-circuit values are a Thevenin estimate with assumed machine reactances, not a full IEC 60909 calculation.
