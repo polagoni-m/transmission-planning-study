@@ -57,7 +57,7 @@ def fig_network(ax, res: Path, summary: dict, flows: pd.DataFrame, n1: pd.DataFr
     gi = summary.get("gen_interconnect", {}).get("poi")
     if gi and int(gi["bus"]) in pos:
         ax.scatter(*pos[int(gi["bus"])], s=110, marker="*", color=GREEN, edgecolor="k", zorder=5)
-        ax.annotate(gi["key"].replace("_", " ") + " (solar+BESS)", pos[int(gi["bus"])], xytext=(5, -10),
+        ax.annotate(gi["key"].replace("_", " ") + " (solar+BESS)", pos[int(gi["bus"])], xytext=(-40, -16),
                     textcoords="offset points", fontsize=8, weight="bold")
     ax.autoscale()
     ax.set_axis_off()
@@ -165,25 +165,27 @@ def fig_dc_vs_ac(res: Path, figs: Path, summary: dict) -> None:
 
 
 def fig_large_load_curves(res: Path, figs: Path, summary: dict) -> None:
+    """Maximum acceptable load after each tested upgrade round, per POI."""
     pois = summary.get("large_load", {}).get("pois", [])
     if not pois:
         return
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.6))
+    fig, ax = plt.subplots(figsize=(10, 4.2))
     for p, c in zip(pois, (BLUE, ORANGE, GREEN, RED)):
-        k = p["poi"]["key"]
-        cv = pd.read_csv(res / f"large_load_curve_{k}.csv")
-        axs[0].plot(cv.mw, cv.max_loading_pct, "o-", ms=3, color=c, label=k.replace("_", " "))
-        axs[1].plot(cv.mw, cv.vmin_pu, "o-", ms=3, color=c, label=k.replace("_", " "))
-        bad = cv[~cv.ok]
-        axs[0].scatter(bad.mw, bad.max_loading_pct, marker="x", color=RED, zorder=5)
-        axs[1].scatter(bad.mw, bad.vmin_pu, marker="x", color=RED, zorder=5)
-    axs[0].set_xlabel("Data-center load at POI (MW), all search steps")
-    axs[0].set_ylabel("Worst screened P1 loading (% of Rate A)")
-    axs[1].set_xlabel("Data-center load at POI (MW), all search steps")
-    axs[1].set_ylabel("Lowest screened P1 voltage (pu)")
-    axs[0].legend(frameon=False)
-    axs[0].set_title("Thermal stress vs load (x = step failed)")
-    axs[1].set_title("Voltage vs load (x = step failed)")
+        st = p["stages"]
+        x = [s["round"] for s in st]
+        y = [s["max_mw"] for s in st]
+        ax.step(x, y, where="post", color=c, lw=1.8, label=p["poi"]["key"].replace("_", " "))
+        ax.plot(x, y, "o", color=c)
+        for s in st[:-1]:
+            up = s.get("next_upgrade", "")
+            short = up.replace("Reconductor ", "Recond. ").split(":")[0].replace("Add 150 Mvar shunt capacitor at", "Cap @")
+            ax.annotate(short, (s["round"] + 0.5, s["max_mw"]), xytext=(0, 4), textcoords="offset points",
+                        fontsize=6.5, color=c, ha="center")
+    ax.set_xticks(range(max(len(p["stages"]) for p in pois)))
+    ax.set_xlabel("Upgrade round (0 = existing network)")
+    ax.set_ylabel("Max data-center load without attributable violations (MW)")
+    ax.set_title("Large-load capacity after each tested upgrade (label = upgrade applied after that round)")
+    ax.legend(frameon=False, loc="upper left")
     fig.tight_layout()
     fig.savefig(figs / "large_load_curves.png", **SAVE_KW)
     plt.close(fig)
@@ -212,7 +214,7 @@ def fig_gen(res: Path, figs: Path, summary: dict) -> None:
     ax2.plot(x, t0.plant_q_mvar, "kD", label="plant Q (Mvar)")
     ax2.set_ylabel("Plant reactive output (Mvar)")
     axs[1].set_title("POI voltage and plant reactive output (P0)")
-    axs[1].legend(frameon=False, loc="upper left", fontsize=7)
+    axs[1].legend(frameon=False, loc="lower left", fontsize=7)
     fig.tight_layout()
     fig.savefig(figs / "gen_interconnect.png", **SAVE_KW)
     plt.close(fig)

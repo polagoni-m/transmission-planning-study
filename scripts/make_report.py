@@ -19,6 +19,22 @@ def f(x, d=1):
     return "n/a" if x is None else f"{x:,.{d}f}"
 
 
+def best_round(rounds: list[dict]) -> dict:
+    """Round with the fewest attributable violations (an upgrade that made things worse is rejected)."""
+    return min(rounds, key=lambda r: (r["n_attributable"], r["round"]))
+
+
+def limit_text(st: dict) -> str:
+    if not st.get("limit_type"):
+        return "no limit reached"
+    if st["limit_type"] == "diverged":
+        return f"non-convergence for \"{st.get('limit_event')}\""
+    v = st.get("limit_value")
+    val = "" if v is None else (f" ({v:.1f}% of Rate A)" if st["limit_type"] == "thermal" else f" ({v:.3f} pu)")
+    kind = {"thermal": "overload", "low_v": "low voltage", "high_v": "high voltage"}[st["limit_type"]]
+    return f"{kind} on {st.get('limit_element')}{val} for \"{st.get('limit_event')}\""
+
+
 def table(rows, cols, heads=None) -> str:
     heads = heads or cols
     out = ["| " + " | ".join(heads) + " |", "|" + "---|" * len(cols)]
@@ -61,20 +77,23 @@ def build(res: Path, rep: Path) -> str:
       f"{n1['events_with_voltage_violation']} with voltage violations, {n1['diverged']} non-convergent, "
       f"{n1['islanding_events']} island-forming (radial) outages. Highest post-contingency loading "
       f"{n1['max_post_ctg_loading_pct']:.1f}% of Rate A; lowest voltage {n1['min_post_ctg_vm_pu']:.3f} pu.")
+    if ag["ac_thermal_events"]:
+        cap = f"the DC flag set captures {100 * ag['recall_dc_flagged']:.0f}% of the AC thermal-violation events."
+    else:
+        cap = (f"no event overloads in AC, and the DC screen agrees ({ag['dc_over_limit_events']} DC over-limit events; "
+               f"{ag['dc_flagged_events']} flagged for AC review, all confirmed within limits).")
     w(f"* **DC screening vs AC.** LODF/PTDF screening ranks the same events in {n1['dc_seconds']:.1f} s versus "
       f"{n1['ac_seconds']:.0f} s for full AC. Worst-loading correlation r = {ag['max_loading_pearson_r']:.3f}, "
-      f"mean absolute difference {ag['max_loading_mae_pp']:.2f} percentage points; the DC flag set "
-      f"captures {100 * ag['recall_dc_flagged']:.0f}% of the AC thermal-violation events.")
+      f"mean absolute difference {ag['max_loading_mae_pp']:.2f} percentage points; " + cap)
     for p in ll.get("pois", []):
         st = p["stages"]
         a, b = st[0], best_stage(st)
         w(f"* **Large load at {p['poi']['key'].replace('_', ' ')}** ({p['poi']['kv']:.0f} kV): "
-          f"{f(a['max_mw'], 0)} MW on the existing network, limited by {a.get('limit_type', 'none')} on "
-          f"{a.get('limit_element', '-')} for \"{a.get('limit_event', '-')}\"; "
+          f"{f(a['max_mw'], 0)} MW on the existing network, limited by {limit_text(a)}; "
           f"{f(b['max_mw'], 0)} MW after {len(b['upgrades'])} tested upgrade(s).")
     if gi:
         r0 = gi["rounds"][0]
-        rl = gi["rounds"][-1]
+        rl = best_round(gi["rounds"])
         t0 = pd.DataFrame(r0["table"])
         w(f"* **Solar + BESS at {gi['poi']['key'].replace('_', ' ')}** ({gi['plant']['solar_mw']} MW solar + "
           f"{gi['plant']['bess_mw']} MW BESS): {r0['n_attributable']} attributable violations across "
@@ -179,7 +198,7 @@ def build(res: Path, rep: Path) -> str:
     w("")
     viol = pd.read_csv(res / "n1_violations.csv") if (res / "n1_violations.csv").stat().st_size > 2 else pd.DataFrame()
     if len(viol):
-        w("P1 violation table (all events):")
+        w(f"<details><summary>P1 violation table (all {len(viol)} violations)</summary>")
         w("")
         vv = viol.copy()
         vv["value"] = vv.value.map(lambda x: "" if pd.isna(x) else f"{x:.3f}")
@@ -188,10 +207,14 @@ def build(res: Path, rep: Path) -> str:
         w(table(vv.to_dict("records"), ["label", "vtype", "element", "value", "limit"],
                 ["Event", "Type", "Element", "Value", "Limit"]))
         w("")
-    w("Mitigation notes for the base-case P1 results: the voltage violations sit on radial or weakly "
-      "connected 115 kV pockets and are candidates for local reactive support (shunt capacitors) or a "
-      "second source; non-convergent events are flagged for a detailed voltage-stability review. "
-      "These pre-existing conditions are the reference against which both projects are measured.")
+        w("</details>")
+        w("")
+    if len(viol):
+        kv = sorted({float(e.split("(")[-1].split(" kV")[0]) for e in viol.element.dropna() if " kV)" in e})
+        w(f"Mitigation notes for the base-case P1 results: the voltage violations are at {', '.join(f'{k:g}' for k in kv)} kV buses; "
+          "low-voltage cases are candidates for local reactive support (shunt capacitors) or a second source, high-voltage "
+          "cases for reactors or capacitor switching, and the non-convergent events are flagged for a detailed "
+          "voltage-stability (PV/QV) review. These pre-existing conditions are the reference against which both projects are measured.")
     w("")
     w("![Worst P1 events](figures/n1_worst.png)")
     w("")
@@ -202,8 +225,8 @@ def build(res: Path, rep: Path) -> str:
         {"m": "Events compared (converged, non-islanding)", "x": f"{ag['events_compared']:,}"},
         {"m": "AC thermal-violation events / DC over-limit events", "x": f"{ag['ac_thermal_events']} / {ag['dc_over_limit_events']}"},
         {"m": "DC-flagged events (>= {0:.0f}% of limit)".format(c['dc_flag_pct']), "x": ag["dc_flagged_events"]},
-        {"m": "Recall of AC thermal events: DC over limit / DC flagged", "x": f"{100 * ag['recall_dc_over_limit']:.0f}% / {100 * ag['recall_dc_flagged']:.0f}%"},
-        {"m": "Recall within DC top-N ranking", "x": rec},
+        {"m": "Recall of AC thermal events: DC over limit / DC flagged", "x": (f"{100 * ag['recall_dc_over_limit']:.0f}% / {100 * ag['recall_dc_flagged']:.0f}%" if ag["ac_thermal_events"] else "no AC thermal events to recall")},
+        {"m": "Recall within DC top-N ranking", "x": rec if ag["ac_thermal_events"] else "n/a"},
         {"m": "Worst-loading Pearson r / MAE", "x": f"{ag['max_loading_pearson_r']:.3f} / {ag['max_loading_mae_pp']:.2f} pp"},
         {"m": "Branch-flow points compared", "x": f"{ag.get('flow_points', 0):,}"},
         {"m": "Flow MAE / 95th pct abs error / R^2", "x": f"{ag.get('flow_mae_mw', float('nan')):.2f} MW / {ag.get('flow_p95_abs_err_mw', float('nan')):.2f} MW / {ag.get('flow_r2', float('nan')):.6f}"},
@@ -237,13 +260,11 @@ def build(res: Path, rep: Path) -> str:
             for st in p["stages"]:
                 rows.append({"r": st["round"], "u": "; ".join(st["upgrades"]) or "existing network",
                              "m": f(st["max_mw"], 0),
-                             "l": (f"{st.get('limit_type')} on {st.get('limit_element') or '-'} "
-                                   f"({'' if st.get('limit_value') is None else f'{st['limit_value']:.3f}'}) "
-                                   f"for {st.get('limit_event')} at {f(st.get('limit_mw'), 0)} MW")
+                             "l": (f"{limit_text(st)} at {f(st.get('limit_mw'), 0)} MW")
                              if st.get("limit_type") else f"no limit reached up to {f(a['max_mw'], 0)} MW"})
             w(table(rows, ["r", "u", "m", "l"], ["Round", "Network", "Max load (MW)", "Limiting violation"]))
             w("")
-        w("![Large-load curves](figures/large_load_curves.png)")
+        w("![Large-load capacity by upgrade round](figures/large_load_curves.png)")
         w("")
     # ---------------- gen
     if gi:
@@ -263,9 +284,11 @@ def build(res: Path, rep: Path) -> str:
             t = pd.DataFrame(rd["table"])
             w(f"**Round {rd['round']}** - network: {'; '.join(rd['upgrades']) or 'existing'}; attributable violations: {rd['n_attributable']}")
             w("")
+            def g(x, d):
+                return "P0 first" if pd.isna(x) else f"{x:.{d}f}"
             rows = [{"s": r.scenario, "p": f"{r.plant_mw:.0f}", "q": f"{r.plant_q_mvar:.0f}",
-                     "a": f"{r.p1_max_loading_pre:.1f}", "b": f"{r.p1_max_loading_post:.1f}",
-                     "v": f"{r.poi_vm_post:.3f}", "vm": f"{r.p1_vmin_pre:.3f} / {r.p1_vmin_post:.3f}",
+                     "a": g(r.p1_max_loading_pre, 1), "b": g(r.p1_max_loading_post, 1),
+                     "v": f"{r.poi_vm_post:.3f}", "vm": f"{g(r.p1_vmin_pre, 3)} / {g(r.p1_vmin_post, 3)}",
                      "n": f"{r.n_att_thermal} / {r.n_att_voltage} / {r.n_att_diverged}", "e": r.events_run}
                     for r in t.itertuples()]
             w(table(rows, ["s", "p", "q", "a", "b", "v", "vm", "n", "e"],
@@ -279,6 +302,22 @@ def build(res: Path, rep: Path) -> str:
                 w(table(vt.to_dict("records"), ["scenario", "label", "vtype", "element", "value", "ref_value"],
                         ["Scenario", "Event", "Type", "Element", "With project", "Without project"]))
                 w("")
+        b = best_round(gi["rounds"])
+        rejected = [rd for rd in gi["rounds"] if rd["round"] > b["round"]]
+        w(f"Recommended mitigation set (round {b['round']}): {'; '.join(b['upgrades']) or 'none'}; "
+          f"{b['n_attributable']} attributable violation(s) remain.")
+        for rd in rejected:
+            new = rd["upgrades"][len(b["upgrades"]):]
+            w(f"Tested and rejected: {'; '.join(new)} (attributable violations rose to {rd['n_attributable']}).")
+        if b["violations"]:
+            w("")
+            w("Remaining attributable violation(s) with the recommended set:")
+            w("")
+            vt = pd.DataFrame(b["violations"])
+            vt["value"] = vt.value.map(lambda x: "" if pd.isna(x) else f"{x:.3f}")
+            w(table(vt.to_dict("records"), ["scenario", "label", "vtype", "element", "value", "limit"],
+                    ["Scenario", "Event", "Type", "Element", "Value", "Limit"]))
+        w("")
         t0 = pd.DataFrame(gi["rounds"][0]["table"]).iloc[0]
         w("### Short-circuit contribution")
         w("")
@@ -297,19 +336,20 @@ def build(res: Path, rep: Path) -> str:
     # ---------------- conclusions
     w("## 8. Conclusions")
     w("")
-    w(f"1. The summer-peak study case is P0-secure thermally (highest loading {sp['p0_max_loading_pct']:.1f}% of Rate A); "
+    w(f"* The summer-peak study case is P0-secure thermally (highest loading {sp['p0_max_loading_pct']:.1f}% of Rate A); "
       f"P1 analysis of {n1['events_ac_solved']:,} events finds {n1['events_with_thermal_violation']} thermal-violation events, "
-      f"{n1['events_with_voltage_violation']} voltage-violation events and {n1['diverged']} non-convergent events, concentrated in weakly connected 115 kV areas.")
-    w(f"2. Linear PTDF/LODF screening tracks the AC worst loading with r = {ag['max_loading_pearson_r']:.3f} and flags "
-      f"{100 * ag['recall_dc_flagged']:.0f}% of the AC thermal-violation events, supporting DC ranking + AC verification for the repeated project studies.")
+      f"{n1['events_with_voltage_violation']} voltage-violation events and {n1['diverged']} non-convergent events.")
+    w(f"* Linear PTDF/LODF screening tracks the AC worst loading with r = {ag['max_loading_pearson_r']:.3f} "
+      f"(MAE {ag['max_loading_mae_pp']:.2f} pp) at about 1/{n1['ac_seconds'] / max(n1['dc_seconds'], 1e-9):.0f} of the AC time, "
+      "supporting DC ranking + AC verification for the repeated project studies; voltage and convergence problems still need AC.")
     for p in ll.get("pois", []):
         st = p["stages"]
         b = best_stage(st)
-        w(f"3. {p['poi']['key'].replace('_', ' ')}: {f(st[0]['max_mw'], 0)} MW of large load can connect on the existing network; "
+        w(f"* {p['poi']['key'].replace('_', ' ')}: {f(st[0]['max_mw'], 0)} MW of large load can connect on the existing network; "
           f"with {'; '.join(b['upgrades']) or 'no upgrades'} the tested limit is {f(b['max_mw'], 0)} MW.")
     if gi:
-        rl = gi["rounds"][-1]
-        w(f"4. The {gi['plant']['solar_mw']} MW solar + {gi['plant']['bess_mw']} MW BESS project produces "
+        rl = best_round(gi["rounds"])
+        w(f"* The {gi['plant']['solar_mw']} MW solar + {gi['plant']['bess_mw']} MW BESS project produces "
           f"{gi['rounds'][0]['n_attributable']} attributable violations on the existing network and "
           f"{rl['n_attributable']} with {'; '.join(rl['upgrades']) or 'no upgrades'}.")
     w("")

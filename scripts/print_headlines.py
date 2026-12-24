@@ -48,6 +48,8 @@ def main() -> None:
                 print(f"   {r['scenario']}: plant {r['plant_mw']:.0f} MW, Q {r['plant_q_mvar']:.0f} Mvar, "
                       f"P0 max {r['p0_max_loading_pre']:.1f}->{r['p0_max_loading_post']:.1f}%, "
                       f"P1 max {r['p1_max_loading_pre']}->{r['p1_max_loading_post']}, attributable {r['n_attributable']}")
+        b = min(g["rounds"], key=lambda r: (r["n_attributable"], r["round"]))
+        print(f"solar+BESS best round {b['round']}: {b['n_attributable']} attributable with {'; '.join(b['upgrades']) or 'existing network'}")
         t = g["rounds"][0]["table"][0]
         print(f"short circuit at POI: {t['sk_mva_pre']:.0f} MVA, {t['ik_ka_pre']:.2f} kA -> {t['ik_ka_post']:.2f} kA "
               f"(+{t['ik_ka_ibr']:.2f} kA IBR), SCR {t['scr']:.1f}")

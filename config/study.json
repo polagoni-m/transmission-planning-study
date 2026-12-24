@@ -4,7 +4,16 @@
     "load_factor": 1.03,
     "note": "Published ACTIVSg2000 loads scaled by 1.03 (P and Q) as a summer-peak load-growth scenario; the increase is redispatched across units in proportion to Pmax within their limits."
   },
-  "n1": {"include_generators": true, "min_gen_mw": 1.0, "dc_top_n": [50, 100, 200, 400]},
+  "n1": {
+    "include_generators": true,
+    "min_gen_mw": 1.0,
+    "dc_top_n": [
+      50,
+      100,
+      200,
+      400
+    ]
+  },
   "large_load": {
     "pf": 0.98,
     "step_mw": 100,
@@ -13,22 +22,76 @@
     "hops": 2,
     "top_n": 40,
     "pois": [
-      {"key": "ABILENE_230", "bus": 3025, "name": "ABILENE 2 0", "region": "West-central Texas"},
-      {"key": "ROUND_ROCK_230", "bus": 6342, "name": "ROUND ROCK 3 1", "region": "Central Texas (north of Austin)"},
-      {"key": "DALLAS_500", "bus": 5032, "name": "DALLAS 1 0", "region": "North Texas (Dallas)"}
+      {
+        "key": "ABILENE_230",
+        "bus": 3025,
+        "name": "ABILENE 2 0",
+        "region": "West-central Texas"
+      },
+      {
+        "key": "ROUND_ROCK_230",
+        "bus": 6342,
+        "name": "ROUND ROCK 3 1",
+        "region": "Central Texas (north of Austin)"
+      },
+      {
+        "key": "DALLAS_500",
+        "bus": 5032,
+        "name": "DALLAS 1 0",
+        "region": "North Texas (Dallas)"
+      }
     ]
   },
   "gen_interconnect": {
-    "poi": {"key": "ODESSA_230", "bus": 1080, "name": "ODESSA 1 10", "region": "West Texas (Permian Basin)"},
-    "plant": {"solar_mw": 400, "bess_mw": 200, "pf": 0.95},
+    "poi": {
+      "key": "ODESSA_230",
+      "bus": 1080,
+      "name": "ODESSA 1 10",
+      "region": "West Texas (Permian Basin)"
+    },
+    "plant": {
+      "solar_mw": 400,
+      "bess_mw": 200,
+      "pf": 0.95
+    },
     "rounds": 3,
     "hops": 3,
     "top_n": 40,
     "scenarios": [
-      {"key": "SP_DIS", "desc": "Summer peak, solar at 100%, BESS discharging at 100%", "load_factor": 1.0, "renewables": "case", "solar_frac": 1.0, "bess_frac": 1.0},
-      {"key": "SP_CHG", "desc": "Summer peak, solar at 100%, BESS charging at 100%", "load_factor": 1.0, "renewables": "case", "solar_frac": 1.0, "bess_frac": -1.0},
-      {"key": "LL_DIS", "desc": "Light load (60% of summer peak), existing wind/solar at maximum, project solar at 100%, BESS discharging", "load_factor": 0.6, "renewables": "max", "solar_frac": 1.0, "bess_frac": 1.0},
-      {"key": "LL_CHG", "desc": "Light load (60% of summer peak), existing wind/solar at maximum, project solar at 100%, BESS charging", "load_factor": 0.6, "renewables": "max", "solar_frac": 1.0, "bess_frac": -1.0}
+      {
+        "key": "SP_DIS",
+        "desc": "Summer peak, solar at 100%, BESS discharging at 100%",
+        "load_factor": 1.0,
+        "renewables": "case",
+        "solar_frac": 1.0,
+        "bess_frac": 1.0
+      },
+      {
+        "key": "SP_CHG",
+        "desc": "Summer peak, solar at 100%, BESS charging at 100%",
+        "load_factor": 1.0,
+        "renewables": "case",
+        "solar_frac": 1.0,
+        "bess_frac": -1.0
+      },
+      {
+        "key": "LL_DIS",
+        "desc": "Light load (60% of summer peak, switched shunt capacitors off), existing wind/solar at maximum, project solar at 100%, BESS discharging",
+        "load_factor": 0.6,
+        "renewables": "max",
+        "solar_frac": 1.0,
+        "bess_frac": 1.0,
+        "switch_caps_off": true
+      },
+      {
+        "key": "LL_CHG",
+        "desc": "Light load (60% of summer peak, switched shunt capacitors off), existing wind/solar at maximum, project solar at 100%, BESS charging",
+        "load_factor": 0.6,
+        "renewables": "max",
+        "solar_frac": 1.0,
+        "bess_frac": -1.0,
+        "switch_caps_off": true
+      }
     ]
   },
   "quick": {

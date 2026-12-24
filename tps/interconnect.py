@@ -29,6 +29,9 @@ def build_scenario(sp_net, sc: dict):
     net = copy.deepcopy(sp_net)
     if sc.get("load_factor", 1.0) != 1.0:
         scale_load(net, sc["load_factor"], respect_pmin=False)
+    if sc.get("switch_caps_off") and len(net.shunt):
+        # operator practice at light load: switched shunt capacitors out of service
+        net.shunt.loc[net.shunt.q_mvar < 0, "in_service"] = False
     if sc.get("renewables") == "max" and len(net.sgen):
         add = float((net.sgen.max_p_mw - net.sgen.p_mw).clip(lower=0).sum())
         net.sgen["p_mw"] = net.sgen[["p_mw", "max_p_mw"]].max(axis=1)
@@ -157,7 +160,7 @@ class GenInterconnectStudy:
                                "violations": att})
             if not len(att) or rnd == rounds:
                 break
-            applied.append(worst_violation(att))
+            applied.append(gen_worst(att))
         return {"rounds": rounds_out, "upgrades": descriptions}
 
 
@@ -167,3 +170,17 @@ def _describe(w: pd.Series) -> str:
     if w["vtype"] in ("low_v", "high_v"):
         return f"Reactive support for {w['element']} ({w['vtype']}, {w['value']:.3f} pu under {w['label']})"
     return f"Mitigate non-convergence under {w['label']}"
+
+
+def gen_worst(att: pd.DataFrame) -> pd.Series:
+    """Mitigation priority for a generation project: overloads first (export path), then
+    non-convergence (strengthen the outaged path), then low and high voltage."""
+    th = att[att.vtype == "thermal"]
+    if len(th):
+        return th.loc[th.value.idxmax()]
+    dv = att[(att.vtype == "diverged") & att.cid.str.match(r"^[LTI]\d+$")]
+    if len(dv):
+        w = dv.iloc[0].copy()
+        w["strengthen_outaged"] = True
+        return w
+    return worst_violation(att[att.vtype != "diverged"]) if (att.vtype != "diverged").any() else att.iloc[0]

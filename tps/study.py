@@ -136,6 +136,7 @@ def large_load_stage(sp, cfg: dict, crit: Criteria, out: Path, ref_p0, ref_p1, q
                            step_mw=cfg["quick"]["large_load_step_mw"] if quick else lc["step_mw"],
                            max_mw=lc["max_mw"], hops=lc["hops"], top_n=lc["top_n"])
     res = []
+    t0 = time.time()
     for poi in pois:
         assert sp.bus.name.at[poi["bus"]] == poi["name"], f"POI bus mismatch for {poi['key']}"
         print(f"large load at {poi['key']} (bus {poi['bus']} {poi['name']}, {sp.bus.vn_kv.at[poi['bus']]:.0f} kV)", flush=True)
@@ -143,7 +144,7 @@ def large_load_stage(sp, cfg: dict, crit: Criteria, out: Path, ref_p0, ref_p1, q
         r["poi"]["kv"] = float(sp.bus.vn_kv.at[poi["bus"]])
         pd.DataFrame(r["curve"]).to_csv(out / f"large_load_curve_{poi['key']}.csv", index=False)
         res.append(r)
-    return {"pois": [{k: v for k, v in r.items() if k != "curve"} for r in res],
+    return {"runtime_s": time.time() - t0, "pois": [{k: v for k, v in r.items() if k != "curve"} for r in res],
             "assumptions": {"pf": lc["pf"], "step_mw": study.step, "max_mw": lc["max_mw"], "hops": lc["hops"],
                             "top_n": lc["top_n"]}}
 
@@ -192,10 +193,14 @@ def run_study(cfg_path: Path, out: Path, quick: bool = False, stages=("base", "n
             ref_p1 = pd.DataFrame(columns=["cid", "label", "vtype", "element", "value", "limit"])
         ref_p1["element"] = ref_p1["element"].fillna("")
         summary["large_load"] = large_load_stage(sp, cfg, crit, out, base["p0_violations"], ref_p1, quick)
+    elif "large_load" in previous:
+        summary["large_load"] = previous["large_load"]
     if "gen" in stages:
         summary["gen_interconnect"] = gen_stage(sp, cfg, crit, out, quick)
     summary["runtime_s"] = time.time() - t0
     if "n1" not in stages and "n1" in summary:
         summary["runtime_s"] += summary["n1"]["ac_seconds"] + summary["n1"]["dc_seconds"]
+    if "large_load" not in stages and "large_load" in summary:
+        summary["runtime_s"] += summary["large_load"].get("runtime_s", 0.0)
     write_json(out / "summary.json", summary)
     return summary

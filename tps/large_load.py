@@ -67,6 +67,14 @@ def apply_upgrade(net, br: pd.DataFrame, worst: pd.Series, poi_bus: int, history
         what = "second circuit" if et == "line" else "parallel transformer"
         return Upgrade("new_circuit" if et == "line" else "new_xfmr", f"Add {what} alongside {name}", name)
     vt = worst["vtype"]
+    if vt == "diverged" and worst.get("strengthen_outaged", False):
+        cid = str(worst["cid"])
+        et = {"L": "line", "T": "trafo", "I": "impedance"}[cid[0]]
+        ei = int(cid[1:])
+        name = br.name[(br.etype == et) & (br.eidx == ei)].iloc[0]
+        _add_parallel(net, et, ei, "new")
+        return Upgrade("new_circuit" if et == "line" else "new_xfmr",
+                       f"Add {'second circuit' if et == 'line' else 'parallel transformer'} alongside {name}", name)
     bus = poi_bus
     if vt in ("low_v", "high_v") and not pd.isna(worst.get("bus", np.nan)):
         bus = int(worst["bus"])
