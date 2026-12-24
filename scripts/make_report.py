@@ -26,7 +26,7 @@ def val(vtype: str, x) -> str:
     if x is None or pd.isna(x):
         return ""
     if vtype == "thermal":
-        return f"{x:.1f}% of Rate A"
+        return f"{x:.2f}% of Rate A"
     if vtype == "dev_v":
         return f"{100 * x:.1f}% deviation"
     return f"{x:.3f} pu"
@@ -204,7 +204,7 @@ def build(res: Path, rep: Path) -> str:
         {"a": "Loading measure", "b": "larger of the from-end and to-end apparent power (MVA) / rating"},
         {"a": "P0 voltage range", "b": f"{c['v_min_normal']:.2f}-{c['v_max_normal']:.2f} pu"},
         {"a": "P1 voltage range", "b": f"{c['v_min_emergency']:.2f}-{c['v_max_emergency']:.2f} pu"},
-        {"a": "P1 voltage deviation", "b": f"|V post - V pre| / V pre above {100 * c['max_voltage_deviation']:.0f}% at a load-serving, non-radial bus >= {c['monitor_kv']:.0f} kV"},
+        {"a": "P1 voltage deviation", "b": f"abs(V post - V pre) / V pre above {100 * c['max_voltage_deviation']:.0f}% at a load-serving, non-radial bus >= {c['monitor_kv']:.0f} kV"},
         {"a": "Monitored elements", "b": f"energised buses and branches >= {c['monitor_kv']:.0f} kV ({sp['monitored_buses']} buses, {sp['monitored_branches']} branches)"},
         {"a": "P1 events", "b": "every in-service branch (line or transformer), every in-service generating unit at or above 1 MW (all fuels, including the slack unit), every in-service shunt device"},
         {"a": "Island-forming outages", "b": "energised network = largest connected part; the rest is de-energised, its load reported as consequential load loss, its generation redispatched"},
@@ -229,7 +229,7 @@ def build(res: Path, rep: Path) -> str:
     w("## 4. Study case and base-case (P0) results")
     w("")
     w(f"{s.get('study_case_note', '')} The {f(sp['sp_load_mw'] - v['published']['load_mw'], 0)} MW increase is "
-      f"redispatched (unplaced: {f(sp['unplaced_mw'], 1)} MW). Remaining upward headroom on committed units: "
+      f"redispatched (unplaced: {f(abs(sp['unplaced_mw']), 1)} MW). Remaining upward headroom on committed units: "
       f"{f(sp['headroom_up_mw'], 0)} MW.")
     w("")
     w(table([
