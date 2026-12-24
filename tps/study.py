@@ -17,7 +17,7 @@ from .case import CASE_DOI, CASE_SHA256, CASE_URL, load_activsg2000
 from .contingency import ContingencyEngine, p1_contingencies
 from .criteria import DEFAULT, Criteria
 from .dcscreen import DCScreen, agreement
-from .dispatch import headroom, scale_load
+from .dispatch import balance_slack, headroom, scale_load, units_outside_limits
 from .interconnect import GenInterconnectStudy
 from .large_load import LargeLoadStudy
 from .network import loading_pct, monitored_branches, system_totals
@@ -78,7 +78,7 @@ def base_case_stage(cfg: dict, crit: Criteria, out: Path):
     lf = cfg["study_case"]["load_factor"]
     sc = g.copy()
     unplaced = scale_load(sc, lf)
-    eng = ContingencyEngine(sc, crit)
+    eng = ContingencyEngine(sc, crit, balance_slack(sc))
     s0, v0, _ = eng.run(None)
     rb = eng.base
     tot = system_totals(sc, rb)
@@ -94,6 +94,9 @@ def base_case_stage(cfg: dict, crit: Criteria, out: Path):
         "monitored_buses": int(mon.sum()), "monitored_branches": int(monitored_branches(sc, crit.monitor_kv).sum()),
         "headroom_up_mw": up, "headroom_down_mw": down, "pinned_buses": int((rb.pin != 0).sum()),
         "wrong_side_buses": wrong_side_count(sc, rb), "pf_note": rb.note,
+        "slack_unit": str(sc.g_name[np.flatnonzero(sc.g_on & (sc.g_bus == rb.ref))[0]]),
+        "slack_pg_mw": s0["slack_pg_mw"], "slack_pmax_mw": s0["slack_pmax_mw"], "slack_pmin_mw": s0["slack_pmin_mw"],
+        "units_outside_limits": units_outside_limits(sc),
     }
     pd.DataFrame(v0, columns=VIOL_COLS).to_csv(out / "p0_violations.csv", index=False)
     pd.DataFrame({"bus": np.arange(sc.nb), "name": sc.bus_name, "kv": sc.kv, "vm_pu": vm}).round(5).to_csv(
@@ -105,6 +108,25 @@ def base_case_stage(cfg: dict, crit: Criteria, out: Path):
                   "loading_pct": ld, "monitored": monitored_branches(sc, crit.monitor_kv)}).round(4).to_csv(
         out / "sp_branch_flows.csv", index=False)
     return sc, {"validation": validation, "study_case": sp_summary, "p0_violations": v0}
+
+
+def slack_stats(ac: pd.DataFrame) -> dict:
+    """Largest slack output over converged events, against the Pmax of the unit(s) acting as slack."""
+    ok = ac[ac.converged]
+    same = ok[~ok.slack_moved]
+    moved = ok[ok.slack_moved]
+    d = {"max_event_slack_pg_mw": float(same.slack_pg_mw.max()) if len(same) else None,
+         "min_event_slack_pg_mw": float(same.slack_pg_mw.min()) if len(same) else None,
+         "slack_pmax_mw": float(same.slack_pmax_mw.iloc[0]) if len(same) else None,
+         "slack_pmin_mw": float(same.slack_pmin_mw.iloc[0]) if len(same) else None,
+         "events_slack_above_pmax": int((ok.slack_pg_mw > ok.slack_pmax_mw + 1e-6).sum()),
+         "events_slack_below_pmin": int((ok.slack_pg_mw < ok.slack_pmin_mw - 1e-6).sum())}
+    if len(moved):
+        d["moved_slack_max_over_pmax_mw"] = float((moved.slack_pg_mw - moved.slack_pmax_mw).max())
+    over = ok[ok.slack_pg_mw > ok.slack_pmax_mw + 1e-6]
+    d["slack_above_pmax_events"] = over.assign(over_mw=over.slack_pg_mw - over.slack_pmax_mw).sort_values(
+        "over_mw", ascending=False).head(10)[["cid", "label", "slack_pg_mw", "slack_pmax_mw", "over_mw"]].to_dict("records")
+    return d
 
 
 def n1_stage(sc, cfg: dict, crit: Criteria, out: Path, quick: bool = False) -> dict:
@@ -144,14 +166,15 @@ def n1_stage(sc, cfg: dict, crit: Criteria, out: Path, quick: bool = False) -> d
         "events_with_thermal_violation": int(ac.n_thermal.gt(0).sum()),
         "events_with_voltage_violation": int(ac.n_voltage.gt(0).sum()),
         "events_with_deviation_violation": int(ac.n_deviation.gt(0).sum()),
-        "events_with_any_violation": int(((ac.n_thermal + ac.n_voltage + ac.n_deviation) > 0).sum()
-                                         + (~ac.converged).sum()),
+        "events_with_any_violation": int(((ac.n_thermal + ac.n_voltage) > 0).sum() + (~ac.converged).sum()),
+        "events_with_review_flag": int(ac.n_deviation.gt(0).sum()),
         "thermal_violations": int(vt.get("thermal", 0)), "low_voltage_violations": int(vt.get("low_v", 0)),
         "high_voltage_violations": int(vt.get("high_v", 0)), "deviation_violations": int(vt.get("dev_v", 0)),
         "overloaded_elements": int(viol[viol.vtype == "thermal"].element.nunique()),
         "buses_with_voltage_violation": int(viol[viol.vtype.isin(["low_v", "high_v", "dev_v"])].bus.nunique()),
         "max_post_ctg_loading_pct": float(ac.max_loading_pct.max()), "min_post_ctg_vm_pu": float(ac.vmin.min()),
         "max_post_ctg_vm_pu": float(ac.vmax.max()),
+        **slack_stats(ac),
         "ac_seconds": t_ac, "dc_seconds": t_dc, "workers": int(os.environ.get("TPS_WORKERS", "4")), "ac_ms_per_event": 1000 * t_ac / max(len(run), 1),
         "dc_agreement": stats,
     }
@@ -186,6 +209,9 @@ def large_load_stage(sc, cfg: dict, crit: Criteria, out: Path, ref_p0, ref_p1, q
                             "top_n": lc["top_n"]}}
 
 
+MAX_LISTED = 400   # rows of a list kept in summary.json; the CSV files hold every row
+
+
 def gen_stage(sc, cfg: dict, crit: Criteria, out: Path, quick: bool = False) -> dict:
     gc = cfg["gen_interconnect"]
     scen = gc["scenarios"][: cfg["quick"]["gen_scenarios"]] if quick else gc["scenarios"]
@@ -205,7 +231,22 @@ def gen_stage(sc, cfg: dict, crit: Criteria, out: Path, quick: bool = False) -> 
         cnt = v[v.counts & v.impact] if len(v) else v
         rounds.append({"round": rd["round"], "upgrades": rd["upgrades"], "table": rd["table"].to_dict("records"),
                        "n_new": int(len(cnt)), "n_set_aside": int((v.counts & ~v.impact).sum()) if len(v) else 0,
-                       "violations": cnt.head(40).to_dict("records") if len(cnt) else []})
+                       "n_review_flags": int((v.review_flag & v.impact).sum()) if len(v) else 0,
+                       "violations": cnt.to_dict("records") if len(cnt) else [],
+                       "set_aside": v[v.counts & ~v.impact].head(MAX_LISTED).to_dict("records") if len(v) else [],
+                       "review_flags": v[v.review_flag & v.impact].to_dict("records") if len(v) else []})
+    # non-convergent events new with the project on the existing network: plant MW at which they stop solving
+    collapse = []
+    v0 = r["rounds"][0]["violations"]
+    if len(v0):
+        new_col = v0[(v0.vtype == "diverged") & v0.counts & (v0.category == "P1")]
+        for (sk, cid), _ in new_col.groupby(["scenario", "cid"]):
+            scd = next(s for s in scen if s["key"] == sk)
+            x = st.collapse_threshold(scd, cid)
+            x["label"] = str(new_col[(new_col.scenario == sk) & (new_col.cid == cid)].label.iloc[0])
+            collapse.append(x)
+            print(f"  collapse sweep {sk} {cid}: solves to {x['last_solved_mw']} MW, fails at {x['first_failed_mw']} MW",
+                  flush=True)
     # short circuit at the POI: existing network, and with the recommended upgrades in place
     rating = gc["plant"]["solar_mw"] + gc["plant"]["bess_mw"]
     proj_mva = rating / gc["plant"]["pf"]
@@ -219,10 +260,49 @@ def gen_stage(sc, cfg: dict, crit: Criteria, out: Path, quick: bool = False) -> 
              "with_upgrades": {**sc_upg, "scr": sc_upg["sk_mva_sync"] / rating, "upgrades": [h.description for h in hist]},
              "project_mva": proj_mva, "rating_mw": rating}
     return {"poi": {**poi, "kv": float(sc.kv[bus])}, "plant": gc["plant"], "scenarios": scen,
-            "rounds": rounds, "final_upgrades": r["upgrades"], "short_circuit": short, "runtime_s": time.time() - t0}
+            "rounds": rounds, "final_upgrades": r["upgrades"], "short_circuit": short, "collapse": collapse,
+            "runtime_s": time.time() - t0}
 
 
-def run_study(cfg_path: Path, out: Path, quick: bool = False, stages=("base", "n1", "large_load", "gen")) -> dict:
+def sensitivity_stage(cfg: dict, crit: Criteria, out: Path, main_ll: dict | None, quick: bool = False) -> dict:
+    """Strict and attributable limits on the existing network (round 0) at other load levels."""
+    lc = cfg["large_load"]
+    pois = lc["pois"][: cfg["quick"]["large_load_pois"]] if quick else lc["pois"]
+    levels = cfg.get("sensitivity", {}).get("load_factors", [1.00, 1.03])
+    if quick:
+        levels = levels[:1]
+    keys = ("strict_mw", "strict_type", "strict_element", "strict_event", "strict_value", "attributable_mw",
+            "attr_type", "attr_element", "attr_event", "attr_value", "monotonic")
+    rows = []
+    t0 = time.time()
+    for lf in levels:
+        g = load_activsg2000()
+        scale_load(g, lf)
+        eng = ContingencyEngine(g, crit, balance_slack(g))
+        s0, v0, _ = eng.run(None)
+        print(f"sensitivity x{lf:.2f}: N-1 reference", flush=True)
+        _, viol, _ = eng.run_many(p1_contingencies(g))
+        viol["element"] = viol["element"].fillna("")
+        study = LargeLoadStudy(g, crit, pd.DataFrame(v0, columns=VIOL_COLS), viol, pf=lc["pf"],
+                               step_mw=cfg["quick"]["large_load_step_mw"] if quick else lc["step_mw"],
+                               max_mw=lc["max_mw"], hops=lc["hops"], top_n=lc["top_n"])
+        for poi in pois:
+            poi = {**poi, "bus": g.bus_pos(poi["bus_id"])}
+            print(f"  x{lf:.2f} {poi['key']}", flush=True)
+            st = study.run_poi(poi, rounds=0)["stages"][0]
+            rows.append({"load_factor": lf, "poi": poi["key"], "load_mw": float(g.ld_p[g.ld_on].sum()),
+                         "slack_pg_mw": s0["slack_pg_mw"], **{k: st.get(k) for k in keys}})
+    for p in (main_ll or {}).get("pois", []):
+        st = p["stages"][0]
+        rows.append({"load_factor": cfg["study_case"]["load_factor"], "poi": p["poi"]["key"],
+                     **{k: st.get(k) for k in keys}})
+    df = pd.DataFrame(rows).sort_values(["poi", "load_factor"])
+    df.round(5).to_csv(out / "load_sensitivity.csv", index=False)
+    return {"rows": df.to_dict("records"), "runtime_s": time.time() - t0}
+
+
+def run_study(cfg_path: Path, out: Path, quick: bool = False,
+              stages=("base", "n1", "large_load", "gen", "sensitivity")) -> dict:
     cfg = json.loads(Path(cfg_path).read_text())
     crit = DEFAULT
     out.mkdir(parents=True, exist_ok=True)
@@ -253,9 +333,14 @@ def run_study(cfg_path: Path, out: Path, quick: bool = False, stages=("base", "n
         summary["gen_interconnect"] = gen_stage(sc, cfg, crit, out, quick)
     elif "gen_interconnect" in previous:
         summary["gen_interconnect"] = previous["gen_interconnect"]
+    if "sensitivity" in stages:
+        summary["sensitivity"] = sensitivity_stage(cfg, crit, out, summary.get("large_load"), quick)
+        write_json(out / "summary.json", {**previous, **summary})
+    elif "sensitivity" in previous:
+        summary["sensitivity"] = previous["sensitivity"]
     stage_time = sum(summary.get(k, {}).get(t, 0.0) or 0.0 for k, t in
                      (("n1", "ac_seconds"), ("n1", "dc_seconds"), ("large_load", "runtime_s"),
-                      ("gen_interconnect", "runtime_s")))
+                      ("gen_interconnect", "runtime_s"), ("sensitivity", "runtime_s")))
     summary["runtime_s"] = stage_time
     summary["runtime_this_invocation_s"] = time.time() - t0
     write_json(out / "summary.json", summary)

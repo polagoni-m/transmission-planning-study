@@ -93,6 +93,9 @@
       }
     ]
   },
+  "sensitivity": {
+    "load_factors": [1.0, 1.03]
+  },
   "quick": {
     "n1_ac_top_n": 300,
     "large_load_pois": 1,

@@ -11,7 +11,7 @@ from tps.contingency import ContingencyEngine, p1_contingencies
 from tps.criteria import Criteria
 from tps.grid import Grid
 from tps.interconnect import GenInterconnectStudy, add_plant, switch_shunts_for_voltage
-from tps.large_load import (BANK_V_IN, RECONDUCTOR_R_FACTOR, RECONDUCTOR_RATE_FACTOR, LargeLoadStudy,
+from tps.large_load import (BANK_V_IN, BANK_V_OUT, RECONDUCTOR_R_FACTOR, RECONDUCTOR_RATE_FACTOR, LargeLoadStudy,
                             add_switched_bank, strengthen_branch)
 from tps.network import monitored_buses
 from tps.powerflow import solve
@@ -143,6 +143,11 @@ def test_gen_interconnect_study_runs_both_categories():
                 "p0_new", "p1_new"):
         assert t[col].notna().all()
     assert (t.p0_max_loading_post != t.p0_max_loading_pre).all()        # the plant changes the flows
+    for s in sc:                                                          # full N-1, before and after the plant
+        pre, _, _ = st._pre(s, [])
+        row = t[t.scenario == s["key"]].iloc[0]
+        assert row.events_run_pre == len(p1_contingencies(pre))
+        assert row.events_run >= row.events_run_pre
 
 
 def test_capacitor_switching_rule_clears_high_voltage():
@@ -191,3 +196,30 @@ def test_determinism_quick_n1(activsg, tmp_path):
     pd.testing.assert_frame_equal(pd.read_csv(tmp_path / "a" / "n1_results.csv"),
                                   pd.read_csv(tmp_path / "b" / "n1_results.csv"))
     assert a["study_case"] == b["study_case"]
+
+
+def test_switched_capacitor_switches_out_above_its_upper_setting():
+    g = load_builtin("case14")
+    bus = 3                                                      # 1.018 pu without the bank
+    add_switched_bank(g, bus)
+    j = len(g.sh_bus) - 1
+    g.sh_mvar[j] = 60.0
+    stuck = g.copy()
+    stuck.sh_auto[j] = False
+    stuck.sh_on[j] = True
+    assert solve(stuck).vm[bus] > BANK_V_OUT                     # with the bank held in, voltage is high
+    g.sh_on[j] = True
+    r = solve(g)
+    assert not r.sh_on[j] and r.vm[bus] < BANK_V_OUT             # the bank switches itself out
+
+
+def test_switching_rule_only_restores_capacitors_at_low_voltage_buses():
+    """A switched-out capacitor goes back in only where its own bus is low, so the rule cannot
+    cycle between a high-voltage area and a low-voltage area elsewhere."""
+    g = load_builtin("case14")
+    g.add_shunt(3, 30.0, "test capacitor")                     # bus at 1.018 pu
+    j = len(g.sh_bus) - 1
+    g.sh_on[j] = False
+    crit = Criteria(monitor_kv=0.0, v_max_normal=1.10, v_min_normal=1.02)   # some buses read as "low"
+    info = switch_shunts_for_voltage(g, crit)
+    assert not g.sh_on[j] and info["caps_switched_out"] == 1

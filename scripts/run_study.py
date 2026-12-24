@@ -16,7 +16,7 @@ def main() -> None:
     ap.add_argument("--config", default=str(ROOT / "config" / "study.json"))
     ap.add_argument("--out", default=None, help="output folder (default results/, or results_quick/ with --quick)")
     ap.add_argument("--quick", action="store_true", help="reduced study: AC on the DC top-N events, one POI, one scenario")
-    ap.add_argument("--stages", default="base,n1,large_load,gen")
+    ap.add_argument("--stages", default="base,n1,large_load,gen,sensitivity")
     a = ap.parse_args()
     out = Path(a.out) if a.out else ROOT / ("results_quick" if a.quick else "results")
     s = run_study(Path(a.config), out, quick=a.quick, stages=tuple(a.stages.split(",")))

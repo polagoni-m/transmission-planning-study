@@ -2,17 +2,24 @@
 
 For each candidate point of interconnection (POI) a constant-power load (0.98 pf lagging) is
 stepped up in fixed increments from the first step. At each step the case is redispatched
-(participation factors), P0 is solved, and a screened P1 set (DC-flagged events, DC top-N, every
-outage within two buses of the POI, plus every event that violated in the pre-project N-1) is
-solved in full AC. Each with-project violation is compared with the pre-project reference
+(participation factors) and the slack unit is brought back inside its limits
+(tps.dispatch.balance_slack), P0 is solved, and a screened P1 set (DC-flagged events, DC top-N,
+every outage within two buses of the POI, plus every event that violated in the pre-project N-1)
+is solved in full AC. Each with-project violation is compared with the pre-project reference
 (tps.contingency.attributable) and with the project impact screen (tps.dcscreen.impact_filter).
 
 Two limits are reported for every round:
-  * strict limit: the largest step below the first step with ANY new or worsened violation
-    (thermal, voltage, voltage deviation or non-convergence, anywhere in the monitored system);
+  * strict limit: the highest step below the first step with ANY new or worsened violation
+    (thermal, voltage or non-convergence, anywhere in the monitored system);
   * attributable limit: the same, counting only violations the project materially affects
-    (post-outage distribution factor >= 3% for overloads, within five buses of the POI for
-    voltage and non-convergence). Violations set aside by this screen are listed.
+    (post-outage distribution factor >= 3% for overloads; within five buses of the POI or a
+    distribution factor >= 3% on the outaged branch for voltage; every new non-convergence).
+    Violations set aside by this screen are listed.
+
+Voltage-deviation review flags are counted and listed but never decide a limit. The distribution
+factor is (DC flow with the project - flow without) / project MW, taken from the actual dispatch
+difference. The search continues two steps past the first attributable failure and reports
+whether pass/fail is monotonic in MW; the limit is always the highest step below the first failure.
 
 The governing attributable violation at the first failing step selects an upgrade; the search
 then restarts from the first step with the upgrade in place, so every lower load is rechecked.
@@ -27,7 +34,7 @@ import pandas as pd
 from .contingency import ContingencyEngine, attributable, concat, p1_contingencies, worst_violation
 from .criteria import Criteria
 from .dcscreen import DCScreen, dc_matrices, impact_filter, project_dfax, select_events
-from .dispatch import redispatch
+from .dispatch import balance_slack, redispatch
 from .grid import Grid
 from .powerflow import solve_robust
 from .shortcircuit import fault_level
@@ -57,6 +64,11 @@ class StepResult:
     vmin_pu: float
     vmax_pu: float
     violations: pd.DataFrame = field(default_factory=pd.DataFrame)
+    slack_pg_mw: float = np.nan
+    slack_pmax_mw: float = np.nan
+    max_event_slack_pg_mw: float = np.nan
+    flag_cap_bound: bool = False
+    attr_ok_old_rule: bool = True
 
 
 def bank_size_mvar(g: Grid, bus: int) -> float:
@@ -134,13 +146,14 @@ def _parallel(g: Grid, k: int) -> Upgrade:
 class LargeLoadStudy:
     def __init__(self, base: Grid, crit: Criteria, ref_p0: pd.DataFrame, ref_p1: pd.DataFrame, pf: float = 0.98,
                  step_mw: float = 100.0, max_mw: float = 3000.0, hops: int = 2, top_n: int = 40,
-                 progress: bool = True):
+                 progress: bool = True, extra_steps: int = 2):
         self.base, self.crit = base, crit
         self.ref_p0, self.ref_p1 = ref_p0, ref_p1
         self.tanphi = float(np.tan(np.arccos(pf)))
         self.step, self.max_mw, self.hops, self.top_n = step_mw, max_mw, hops, top_n
         self.ref_cids = set(ref_p1.cid) if len(ref_p1) else set()
         self.progress = progress
+        self.extra_steps = extra_steps
         self._dc = None
 
     def evaluate(self, g: Grid, lidx: int, poi_bus: int, mw: float) -> StepResult:
@@ -149,20 +162,20 @@ class LargeLoadStudy:
         g.ld_p[lidx], g.ld_q[lidx] = mw, mw * self.tanphi
         redispatch(g, mw)
         try:
-            base = solve_robust(g)
+            base = balance_slack(g)
             if not base.converged:
                 v = attributable(pd.DataFrame([{"cid": "BASE", "label": "System intact (P0)", "vtype": "diverged",
                                                 "element": "", "value": np.nan, "limit": np.nan}]),
                                  self.ref_p0, self.crit)
                 v["dfax"], v["hops"], v["impact"] = np.nan, 0, True
-                return StepResult(mw, False, False, 0, np.nan, np.nan, np.nan, v)
+                return StepResult(mw, False, False, 0, np.nan, np.nan, np.nan, v, attr_ok_old_rule=False)
             eng = ContingencyEngine(g, self.crit, base)
             scr = DCScreen(g, base, self.crit.monitor_kv, matrices=self._dc)
-            dfax = project_dfax(scr, g, poi_bus, inject=False)
+            dfax = project_dfax(scr, g, saved, poi_bus, mw, inject=False)
             s0, v0, _ = eng.run(None)
             ctgs = p1_contingencies(g)
             by_cid = {c.cid: c for c in ctgs}
-            sel, _ = select_events(g, scr, ctgs, self.crit, poi_bus, self.hops, self.top_n, self.ref_cids)
+            sel, dc = select_events(g, scr, ctgs, self.crit, poi_bus, self.hops, self.top_n, self.ref_cids)
             res, viol, _ = eng.run_many(sel)
             att = concat([attributable(pd.DataFrame(v0), self.ref_p0, self.crit),
                           attributable(viol, self.ref_p1, self.crit)])
@@ -171,42 +184,68 @@ class LargeLoadStudy:
             conv = res[res.converged]
             return StepResult(mw, not len(counted), not counted.impact.any(), len(sel),
                               float(max(conv.max_loading_pct.max(), s0["max_loading_pct"])),
-                              float(min(conv.vmin.min(), s0["vmin"])), float(max(conv.vmax.max(), s0["vmax"])), att)
+                              float(min(conv.vmin.min(), s0["vmin"])), float(max(conv.vmax.max(), s0["vmax"])), att,
+                              slack_pg_mw=s0.get("slack_pg_mw", np.nan), slack_pmax_mw=s0.get("slack_pmax_mw", np.nan),
+                              max_event_slack_pg_mw=float(conv.slack_pg_mw.max()) if len(conv) else np.nan,
+                              flag_cap_bound=bool(dc.attrs.get("flag_cap_bound", False)),
+                              attr_ok_old_rule=not counted.impact_old_rule.astype(bool).any() if len(counted) else True)
         finally:
             g.ld_p[lidx], g.ld_q[lidx] = 0.0, 0.0
             g.g_p = saved
 
     def search(self, g: Grid, lidx: int, poi_bus: int, rnd: int, curve: list, filtered: list):
-        """Step up from the first step. Returns (strict limit, attributable limit, first strict-failing step,
-        first attributable-failing step)."""
+        """Step up from the first step. Each limit is the highest step below the first failing step.
+        After the first attributable failure, `extra_steps` more steps are run to check whether
+        pass/fail is monotonic in MW. Returns (strict limit, attributable limit, first strict-failing
+        step, first attributable-failing step, monotonic)."""
         self._dc = dc_matrices(g, solve_robust(g).ref)
         strict = attr = 0.0
         strict_fail = attr_fail = None
+        monotonic = True
         mw = self.step
+        after = 0
         while mw <= self.max_mw + 1e-9:
             r = self.evaluate(g, lidx, poi_bus, mw)
-            cnt = r.violations[r.violations.counts] if len(r.violations) else r.violations
+            v = r.violations
+            cnt = v[v.counts] if len(v) else v
+            flags = int(v.review_flag.sum()) if len(v) and "review_flag" in v else 0
             curve.append({"round": rnd, "mw": mw, "strict_ok": r.strict_ok, "attr_ok": r.attr_ok,
+                          "attr_ok_old_rule": r.attr_ok_old_rule,
+                          "after_first_failure": attr_fail is not None,
                           "max_loading_pct": r.max_loading_pct, "vmin_pu": r.vmin_pu, "vmax_pu": r.vmax_pu,
                           "events_run": r.events_run, "n_new": int(len(cnt)),
-                          "n_new_project_related": int(cnt.impact.sum()) if len(cnt) else 0})
-            if len(cnt):
+                          "n_new_project_related": int(cnt.impact.sum()) if len(cnt) else 0,
+                          "n_review_flags": flags, "slack_pg_mw": r.slack_pg_mw, "slack_pmax_mw": r.slack_pmax_mw,
+                          "max_event_slack_pg_mw": r.max_event_slack_pg_mw, "flag_cap_bound": r.flag_cap_bound})
+            if len(cnt) and attr_fail is None:
                 aside = cnt[~cnt.impact.astype(bool)]
                 filtered.extend(aside.assign(round=rnd, mw=mw).to_dict("records"))
             if self.progress:
                 print(f"    round {rnd} {mw:6.0f} MW strict={r.strict_ok} attributable={r.attr_ok} "
                       f"events={r.events_run} new={len(cnt)}", flush=True)
+            if attr_fail is not None:
+                if r.attr_ok:
+                    monotonic = False
+                after += 1
+                if after >= self.extra_steps:
+                    break
+                mw += self.step
+                continue
             if strict_fail is None:
                 if r.strict_ok:
                     strict = mw
                 else:
                     strict_fail = r
+            elif r.strict_ok:
+                monotonic = False
             if not r.attr_ok:
                 attr_fail = r
-                break
-            attr = mw
+                if self.extra_steps <= 0:
+                    break
+            else:
+                attr = mw
             mw += self.step
-        return strict, attr, strict_fail, attr_fail
+        return strict, attr, strict_fail, attr_fail, monotonic
 
     def run_poi(self, poi: dict, rounds: int = 3) -> dict:
         g = self.base.copy()
@@ -215,9 +254,9 @@ class LargeLoadStudy:
         history: list[Upgrade] = []
         stages, curve, filtered = [], [], []
         for rnd in range(rounds + 1):
-            strict, attr, sfail, afail = self.search(g, lidx, bus, rnd, curve, filtered)
+            strict, attr, sfail, afail, mono = self.search(g, lidx, bus, rnd, curve, filtered)
             stage = {"round": rnd, "upgrades": [u.description for u in history], "strict_mw": strict,
-                     "attributable_mw": attr}
+                     "attributable_mw": attr, "monotonic": mono, **_old_rule_limit(curve, rnd)}
             if sfail is not None:
                 v = sfail.violations[sfail.violations.counts]
                 w = worst_violation(v)
@@ -242,6 +281,16 @@ class LargeLoadStudy:
                 print(f"  upgrade: {up.description}", flush=True)
         return {"poi": poi, "stages": stages, "curve": curve, "filtered": filtered,
                 "upgrades": [{"kind": u.kind, "description": u.description} for u in history]}
+
+
+def _old_rule_limit(curve: list, rnd: int) -> dict:
+    """Attributable limit under the earlier impact rule (voltage: within the hop radius only; collapse: outaged
+    element within the radius or DFAX >= threshold), from the steps run in this round. Comparison only."""
+    rows = [c for c in curve if c["round"] == rnd]
+    bad = [c["mw"] for c in rows if not c.get("attr_ok_old_rule", True)]
+    first = min(bad) if bad else None
+    ok = [c["mw"] for c in rows if c.get("attr_ok_old_rule", True) and (first is None or c["mw"] < first)]
+    return {"attributable_mw_old_rule": max(ok) if ok else 0.0, "old_rule_failed_in_run": first is not None}
 
 
 def _num(x):
