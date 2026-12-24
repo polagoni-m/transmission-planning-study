@@ -147,7 +147,8 @@ def test_study_case_slack_within_limits_with_reserve(activsg):
     r = balance_slack(g)
     at = np.flatnonzero(g.g_on & (g.g_bus == r.ref))
     assert r.converged
-    assert r.pg[at].sum() <= (1 - SLACK_RESERVE_FRAC) * g.g_pmax[at].sum() + 0.5
+    assert SLACK_RESERVE_FRAC == pytest.approx(0.10)           # the stated reserve assumption
+    assert r.pg[at].sum() <= 0.90 * g.g_pmax[at].sum() + 0.5    # literal, so a changed reserve is caught
     assert r.pg[at].sum() >= g.g_pmin[at].sum() - 1e-6
     assert units_outside_limits(g) == 0
 
