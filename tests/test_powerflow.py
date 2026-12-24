@@ -179,3 +179,57 @@ def test_redispatch_commit_decommits_gas_first_never_slack():
     assert abs(rem) < 1e-6 and off
     assert not any(g.g_bus[k] == g.ref for k in off)
     assert units_outside_limits(g) == 0
+
+
+def test_slack_stats_counts_events_above_pmax_and_below_pmin():
+    import pandas as pd
+
+    from tps.study import slack_stats
+    ac = pd.DataFrame({"cid": ["a", "b", "c", "d"], "label": ["A", "B", "C", "D"], "converged": [True] * 4,
+                       "slack_moved": [False] * 4, "slack_pg_mw": [900.0, 1400.0, 1360.0, 300.0],
+                       "slack_pmax_mw": [1354.3] * 4, "slack_pmin_mw": [406.3] * 4})
+    d = slack_stats(ac)
+    assert d["events_slack_above_pmax"] == 2 and d["events_slack_below_pmin"] == 1
+    assert d["max_event_slack_pg_mw"] == 1400.0
+    assert [e["cid"] for e in d["slack_above_pmax_events"]] == ["b", "c"]
+
+
+def test_units_outside_limits_counts_a_unit_above_pmax_and_below_pmin():
+    g = load_builtin("case9")
+    assert units_outside_limits(g) == 0
+    k = int(np.flatnonzero(g.g_bus != g.ref)[0])
+    g.g_p[k] = g.g_pmax[k] + 5.0
+    assert units_outside_limits(g) == 1
+    g.g_pmin[k] = 10.0
+    j = int(np.flatnonzero(g.g_bus != g.ref)[1])
+    g.g_pmin[j], g.g_p[j] = 50.0, 20.0
+    assert units_outside_limits(g) == 2
+
+
+def _three_unit_case(fuels):
+    g = load_builtin("case9")
+    g.g_fuel = np.array(fuels, dtype=object)
+    g.g_pmin = np.array([10.0, 60.0, 60.0])
+    return g
+
+
+def test_decommitment_never_takes_the_slack_unit():
+    g = _three_unit_case(["ng", "ng", "ng"])
+    slack = int(np.flatnonzero(g.g_bus == g.ref)[0])
+    g.g_pmax[slack] = 50.0                                 # the slack is the smallest gas unit
+    rem, off = redispatch_commit(g, -float(g.g_p.sum()) + 80.0)
+    assert off and slack not in off and g.g_on[slack]
+
+
+def test_decommitment_takes_gas_before_coal():
+    g = load_builtin("case9")
+    slack = int(np.flatnonzero(g.g_bus == g.ref)[0])
+    coal, gas = [k for k in range(3) if k != slack]
+    fuels = np.array(["ng"] * 3, dtype=object)
+    fuels[coal] = "coal"
+    g.g_fuel = fuels
+    g.g_pmax[coal] = min(g.g_pmax[coal], g.g_pmax[gas]) - 1.0   # coal is the smaller unit: order, not size, decides
+    g.g_p = np.minimum(g.g_p, g.g_pmax)
+    g.g_pmin = g.g_p.copy()                                     # every unit at Pmin: any reduction needs a decommitment
+    rem, off = redispatch_commit(g, -10.0)
+    assert off and off[0] == gas and g.g_on[coal]

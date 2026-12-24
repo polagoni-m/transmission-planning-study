@@ -115,6 +115,26 @@ def test_large_load_search_case9_strict_limit_and_upgrade():
     # every round restarts from the first step, so lower loads are rechecked after the upgrade
     curve = pd.DataFrame(r["curve"])
     assert curve[curve["round"] == 1].mw.min() == 10
+    # every reported limit was checked with every P1 event and passed there
+    n_all = len(p1_contingencies(g))
+    for st in r["stages"]:
+        for kind, key in (("strict", "strict_mw"), ("attributable", "attributable_mw")):
+            if st[key] > 0:
+                ok = [c for c in st["confirmations"] if c["limit"] == kind and c["mw"] == st[key]]
+                assert len(ok) == 1 and ok[0]["ok"] and ok[0]["events_run"] >= n_all
+
+
+def test_full_evaluation_solves_every_p1_event():
+    g = load_builtin("case30")
+    eng = ContingencyEngine(g, CRIT0)
+    _, v0, _ = eng.run(None)
+    _, ref1, _ = eng.run_many(p1_contingencies(g), workers=1)
+    st = LargeLoadStudy(g, CRIT0, pd.DataFrame(v0), ref1, step_mw=5, max_mw=40, top_n=3, hops=1, progress=False)
+    h = g.copy()
+    lidx = h.add_load(18, 0.0, 0.0, "DC")
+    screened = st.evaluate(h, lidx, 18, 10.0)
+    full = st.evaluate(h, lidx, 18, 10.0, full=True)
+    assert full.events_run == len(p1_contingencies(h)) > screened.events_run
 
 
 def test_add_plant_injects_rated_output_with_reactive_range():
@@ -181,7 +201,19 @@ def test_committed_results_are_internally_consistent():
             rows = c[c["round"] == st["round"]]
             ok = rows[rows.strict_ok]
             first_bad = rows[~rows.strict_ok].mw.min() if (~rows.strict_ok).any() else np.inf
-            assert st["strict_mw"] == (ok[ok.mw < first_bad].mw.max() if len(ok[ok.mw < first_bad]) else 0)
+            screened = st.get("strict_mw_screened", st["strict_mw"])
+            assert screened == (ok[ok.mw < first_bad].mw.max() if len(ok[ok.mw < first_bad]) else 0)
+            assert st["strict_mw"] <= screened and st["attributable_mw"] <= st.get("attributable_mw_screened", 1e9)
+    conf = res / "large_load_confirmations.csv"
+    if conf.exists():                                    # every reported limit passed a full N-1 check
+        c = pd.read_csv(conf)
+        for p in s["large_load"]["pois"]:
+            for st in p["stages"]:
+                for kind, key in (("strict", "strict_mw"), ("attributable", "attributable_mw")):
+                    if st[key] > 0:
+                        hit = c[(c.poi == p["poi"]["key"]) & (c["round"] == st["round"]) & (c["limit"] == kind)
+                                & (c.mw == st[key])]
+                        assert len(hit) == 1 and bool(hit.ok.iloc[0]) and hit.events_run.iloc[0] >= s["n1"]["events_total"]
 
 
 def test_determinism_quick_n1(activsg, tmp_path):
@@ -223,3 +255,155 @@ def test_switching_rule_only_restores_capacitors_at_low_voltage_buses():
     crit = Criteria(monitor_kv=0.0, v_max_normal=1.10, v_min_normal=1.02)   # some buses read as "low"
     info = switch_shunts_for_voltage(g, crit)
     assert not g.sh_on[j] and info["caps_switched_out"] == 1
+
+
+# ---------------- solar + BESS study mechanics
+
+def _gen_study(bus=18, mw=40.0, scen=None):
+    g = load_builtin("case30")
+    sc = scen or [{"key": "DIS", "load_factor": 1.0, "solar_frac": 1.0, "bess_frac": 1.0}]
+    return GenInterconnectStudy(g, CRIT0, {"key": "B", "bus": bus, "name": str(g.bus_name[bus])},
+                                {"solar_mw": mw * 2 / 3, "bess_mw": mw / 3, "pf": 0.95}, sc, progress=False), sc
+
+
+def test_gen_study_compares_with_the_case_without_the_plant():
+    """A 40 MW plant on a 30-bus case creates overloads that the same case without it does not have."""
+    st, sc = _gen_study()
+    out = st.run(rounds=0)
+    t = out["rounds"][0]["table"].iloc[0]
+    v = out["rounds"][0]["violations"]
+    assert t.p1_new > 0 and t.n_new_thermal > 0
+    new = v[v.counts & v.impact & (v.vtype == "thermal")]
+    pre, _, _ = st._pre(sc[0], [])
+    eng = ContingencyEngine(pre, CRIT0)
+    _, va, _ = eng.run_many(p1_contingencies(pre), workers=1)
+    for r in new.itertuples():                             # each one is new or worse than without the plant
+        before = va[(va.cid == r.cid) & (va.element == r.element) & (va.vtype == "thermal")]
+        assert not len(before) or r.value > before.value.max() + 1e-6
+
+
+def test_gen_study_replays_upgrades_on_each_scenario():
+    st, sc = _gen_study()
+    calls = []
+
+    def up(g, hist):
+        calls.append(g.nl)
+        k = int(np.flatnonzero(g.br_kind == "line")[0])
+        return strengthen_branch(g, k, hist)
+    pre0, _, _ = st._pre(sc[0], [])
+    pre1, _, log = st._pre(sc[0], [up])
+    assert calls and len(log) == 1
+    k = int(np.flatnonzero(pre0.br_kind == "line")[0])
+    assert pre1.br_rate_a[k] == pytest.approx(pre0.br_rate_a[k] * RECONDUCTOR_RATE_FACTOR)
+    pre2, _, _ = st._pre(sc[0], [up])                      # replayed on a fresh copy, not stacked
+    assert pre2.br_rate_a[k] == pytest.approx(pre1.br_rate_a[k])
+
+
+def test_capacitors_are_reswitched_after_the_plant(monkeypatch):
+    import tps.interconnect as ic
+    seen = []
+    real = ic.switch_shunts_for_voltage
+
+    def spy(g, crit, *a, **k):
+        seen.append(g.ng)
+        return real(g, crit, *a, **k)
+    monkeypatch.setattr(ic, "switch_shunts_for_voltage", spy)
+    st, sc = _gen_study()
+    pre, _, _ = st._pre(sc[0], [])
+    r_pre = ic.balance_slack(pre)
+    post, gi, r, _ = st._post(pre, r_pre, 40.0)
+    assert r.converged and seen and seen[-1] == post.ng == pre.ng + 1   # applied to the grid with the plant
+
+
+class _SweepStudy(GenInterconnectStudy):
+    """Event solves below 110 MW of plant output; lowest voltage falls 0.001 pu per MW."""
+    def _event_at(self, pre, r_pre, mw, cid):
+        return {"mw": mw, "converged": mw < 110, "vmin": 1.0 - mw / 1000, "vmin_bus": "X"}
+
+
+def test_collapse_sweep_reports_last_solved_and_first_failed_step():
+    g = load_builtin("case30")
+    sc = [{"key": "DIS", "load_factor": 1.0, "solar_frac": 1.0, "bess_frac": 1.0}]
+    st = _SweepStudy(g, CRIT0, {"key": "B", "bus": 18, "name": str(g.bus_name[18])},
+                     {"solar_mw": 200, "bess_mw": 100, "pf": 0.95}, sc, progress=False)
+    x = st.collapse_threshold(sc[0], "B1", step=25.0, v_floor=0.95)
+    assert x["last_solved_mw"] == 100 and x["first_failed_mw"] == 125
+    assert [p["mw"] for p in x["sweep"]] == [0, 25, 50, 75, 100, 125]
+    assert x["vmin_at_last_solved_pu"] == pytest.approx(0.9)
+    assert x["first_mw_below_floor"] == 75
+
+
+# ---------------- large-load search logic (synthetic pass/fail patterns)
+
+class _FakeLL(LargeLoadStudy):
+    def __init__(self, pattern, full_pattern=None):
+        g = load_builtin("case9")
+        super().__init__(g, CRIT0, pd.DataFrame(), pd.DataFrame(columns=["cid"]), step_mw=10, max_mw=100,
+                         progress=False)
+        self.pattern, self.full_pattern = pattern, full_pattern or {}
+
+    def evaluate(self, g, lidx, poi_bus, mw, full=False):
+        from tps.large_load import StepResult
+        s, a = (self.full_pattern if full and mw in self.full_pattern else self.pattern).get(mw, (False, False))
+        return StepResult(mw, s, a, 0, 0.0, 1.0, 1.0)
+
+
+def _search(st):
+    g = st.base.copy()
+    lidx = g.add_load(4, 0.0, 0.0, "DC")
+    return st.search(g, lidx, 4, 0, [], [])
+
+
+def test_search_flags_non_monotonic_attributable_result():
+    st = _FakeLL({10: (True, True), 20: (False, False), 30: (True, True), 40: (True, True)})
+    strict, attr, sfail, afail, mono = _search(st)
+    assert attr == 10 and afail.mw == 20 and not mono      # passes again above the first failure
+
+
+def test_strict_limit_does_not_rise_past_its_first_failure():
+    pat = {10: (True, True), 20: (False, True), 30: (True, True), 40: (True, True), 50: (False, False)}
+    st = _FakeLL(pat)
+    strict, attr, sfail, afail, mono = _search(st)
+    assert strict == 10 and sfail.mw == 20 and attr == 40 and not mono
+
+
+def test_full_n1_confirmation_steps_a_limit_down():
+    pat = {10: (True, True), 20: (True, True), 30: (True, True), 40: (False, False)}
+    st = _FakeLL(pat, full_pattern={30: (False, False), 20: (True, False)})
+    g = st.base.copy()
+    lidx = g.add_load(4, 0.0, 0.0, "DC")
+    checks: list = []
+    assert st.confirm(g, lidx, 4, 30, "strict", 0, {}, checks) == 20
+    assert st.confirm(g, lidx, 4, 30, "attributable", 0, {}, checks) == 10
+    assert [c["mw"] for c in checks] == [30, 20, 30, 20, 10]
+
+
+def test_large_load_step_is_slack_balanced(monkeypatch):
+    import tps.large_load as ll
+    calls = []
+    real = ll.balance_slack
+    monkeypatch.setattr(ll, "balance_slack", lambda g, *a, **k: calls.append(1) or real(g, *a, **k))
+    g = load_builtin("case9")
+    eng = ContingencyEngine(g, CRIT0)
+    _, v0, _ = eng.run(None)
+    _, ref1, _ = eng.run_many(p1_contingencies(g), workers=1)
+    st = LargeLoadStudy(g, CRIT0, pd.DataFrame(v0), ref1, step_mw=10, max_mw=40, progress=False)
+    h = g.copy()
+    lidx = h.add_load(5, 0.0, 0.0, "DC")
+    st._dc = None
+    r = st.evaluate(h, lidx, 5, 20.0)
+    assert calls and np.isfinite(r.slack_pg_mw)
+
+
+def test_sensitivity_applies_each_load_factor(tmp_path):
+    from tps.study import sensitivity_stage
+    base = load_builtin("case30")
+    cfg = {"large_load": {"pois": [{"key": "B19", "bus_id": int(base.bus_id[18]), "name": str(base.bus_name[18])}],
+                          "pf": 0.98, "step_mw": 10, "max_mw": 60, "hops": 2, "top_n": 20},
+           "quick": {"large_load_pois": 1, "large_load_step_mw": 10},
+           "sensitivity": {"load_factors": [0.8, 0.9]}, "study_case": {"load_factor": 1.0}}
+    out = sensitivity_stage(cfg, CRIT0, tmp_path, None, loader=lambda: load_builtin("case30"))
+    rows = pd.DataFrame(out["rows"]).sort_values("load_factor")
+    total = float(base.ld_p[base.ld_on].sum())
+    assert rows.load_mw.tolist() == pytest.approx([0.8 * total, 0.9 * total])
+    assert (tmp_path / "sensitivity_confirmations.csv").exists()

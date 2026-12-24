@@ -351,6 +351,19 @@ def test_deviation_flags_a_voltage_rise():
     assert len(d) == int(monitored_buses_count(g, up)) and (d.value > 0.08).all()
 
 
+def test_deviation_flags_a_voltage_drop():
+    import dataclasses
+
+    from tps.network import deviation_violations
+    g = load_builtin("case14")
+    r = solve(g)
+    down = dataclasses.replace(r, V=r.V * 0.90)
+    load_bus = np.ones(g.nb, bool)
+    radial = np.zeros(g.nb, bool)
+    d = deviation_violations(g, down, r.vm, 0.08, 0.0, load_bus, radial)
+    assert len(d) == int(monitored_buses_count(g, down)) and (d.value > 0.08).all()
+
+
 def monitored_buses_count(g, r):
     from tps.network import monitored_buses
     return monitored_buses(g, r, 0.0).sum()
