@@ -7,13 +7,13 @@ Steady-state reliability assessment with TPL-001-style P0/P1 events, a large-loa
 ## 1. Executive summary
 
 * **Base case.** Re-solving the published case reproduces its stored voltages to a median of 4.0e-06 pu (maximum 6.6e-05 pu) with 164 units at a reactive limit and none on the wrong side of its setpoint. The study case (published loads x1.05) carries 70,465 MW of load with 1,751 MW of losses (2.48% of load); P0 has 0 thermal and 0 voltage exceedances (highest loading 88.6% of Rate A, voltages 0.965-1.040 pu). The slack unit (WADSWORTH 3 unit 1) solves at 1,218.6 MW against Pmin 406.3 / Pmax 1,354.3 MW; 0 online units are outside Pmin/Pmax.
-* **N-1 (P1).** 3,785 single-element events solved in full AC (3,206 branch, 430 generating unit, 149 shunt): 0 events with thermal violations, 75 with voltages outside 0.90-1.05 pu, 0 non-convergent, 450 island-forming. Highest post-contingency loading 108.5% of Rate A; voltages 0.822-1.096 pu. Separately, 37 events carry a voltage-stability review flag (deviation above 8%; not a violation). The slack output stays between 1,130.2 and 1,382.9 MW over every converged event (Pmin 406.3 / Pmax 1,354.3 MW; 2 events above Pmax).
-* **DC screening vs AC.** PTDF/LODF screening of every event took 1.8 seconds versus 42 seconds for full AC on 4 worker processes. Worst-loading correlation r = 0.967, mean absolute difference 0.38 percentage points (times measured on a shared laptop, indicative); the DC flag set (>= 90% of the limit) contains nothing to recall: AC finds no thermal-violation events in the study case.
-* **Large load at ABILENE 230** (230 kV): strict limit 100 MW on the existing network (overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.06% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1"); attributable limit 200 MW. With tested upgrades: attributable 800 MW after 3 upgrades; best strict 100 MW (round 0). Pass/fail monotonic in MW: yes.
-* **Large load at ROUND ROCK 230** (230 kV): strict limit 300 MW on the existing network (overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.34% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1"); attributable limit 900 MW. With tested upgrades: attributable 1,500 MW after 3 upgrades; best strict 300 MW (round 0). Pass/fail monotonic in MW: yes.
-* **Large load at DALLAS 500** (500 kV): strict limit 200 MW on the existing network (low voltage on NACOGDOCHES 3 0 (115 kV) (0.883 pu, 0.894 pu before the load) for "Open GARRISON 0 - HENDERSON 1 0 ckt 1"); attributable limit 600 MW. With tested upgrades: attributable 900 MW after 2 upgrades; best strict 200 MW (round 0). Pass/fail monotonic in MW: yes.
+* **N-1 (P1).** 3,785 single-element events solved in full AC (3,206 branch, 430 generating unit, 149 shunt): 0 events with thermal violations, 75 with voltages outside 0.90-1.05 pu, 0 non-convergent in the study case (LL_DIS: 1 pre-existing non-convergent event, LL_CHG: 1 pre-existing non-convergent event; section 7), 450 island-forming. Highest post-contingency loading 108.5% of Rate A; voltages 0.822-1.096 pu. Separately, 37 events carry a voltage-stability review flag (deviation above 8%; not a violation). The slack output stays between 1,130.2 and 1,382.9 MW over every converged event (Pmin 406.3 / Pmax 1,354.3 MW; 2 events above Pmax).
+* **DC screening vs AC.** PTDF/LODF screening of every event took 2.4 seconds versus 43 seconds for full AC on 4 worker processes. Worst-loading correlation r = 0.967, mean absolute difference 0.38 percentage points (times measured on a shared laptop, indicative); the DC flag set (>= 90% of the limit) contains nothing to recall: AC finds no thermal-violation events in the study case.
+* **Large load at ABILENE 230** (230 kV): strict limit 100 MW on the existing network (overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.06% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1"); attributable limit 200 MW. With tested upgrades: attributable 800 MW after 3 upgrades; best strict 100 MW (round 0). Pass/fail monotonic in MW: yes. Every limit is confirmed with full N-1.
+* **Large load at ROUND ROCK 230** (230 kV): strict limit 300 MW on the existing network (overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.34% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1"); attributable limit 900 MW. With tested upgrades: attributable 1,500 MW after 3 upgrades; best strict 300 MW (round 0). Pass/fail monotonic in MW: yes. Every limit is confirmed with full N-1.
+* **Large load at DALLAS 500** (500 kV): strict limit 200 MW on the existing network (low voltage on NACOGDOCHES 3 0 (115 kV) (0.883 pu, 0.894 pu before the load) for "Open GARRISON 0 - HENDERSON 1 0 ckt 1"); attributable limit 600 MW. With tested upgrades: attributable 900 MW after 2 upgrades; best strict 200 MW (round 0). Pass/fail monotonic in MW: yes. Every limit is confirmed with full N-1.
 * **Load-level sensitivity** (strict limit on the existing network at load x1.00 / x1.03 / x1.05): ABILENE 230 200 / 200 / 100 MW; DALLAS 500 600 / 300 / 200 MW; ROUND ROCK 230 900 / 900 / 300 MW. The strict limits depend on the load level; the attributable limits are in section 6.
-* **Solar + BESS: non-convergent outages.** With the project on the existing network, "Open ODESSA 1 8 - ODESSA 1 0 ckt 1" in LL_DIS no longer solves from 525 MW of plant output (solves up to 500 MW, full output 600 MW); "Open ODESSA 1 8 - ODESSA 1 0 ckt 1" in SP_DIS no longer solves from 550 MW of plant output (solves up to 525 MW, full output 600 MW).
+* **Solar + BESS: non-convergent outages.** With the project on the existing network, "Open ODESSA 1 8 - ODESSA 1 0 ckt 1" in LL_DIS no longer solves from 525 MW of plant output; at 500 MW it still solves but with DEL RIO 1 (115 kV) at 0.766 pu, and the event first falls below 0.90 pu at 175 MW (full output 600 MW); "Open ODESSA 1 8 - ODESSA 1 0 ckt 1" in SP_DIS no longer solves from 550 MW of plant output; at 525 MW it still solves but with DEL RIO 1 (115 kV) at 0.770 pu, and the event first falls below 0.90 pu at 225 MW (full output 600 MW).
 * **Solar + BESS at ODESSA 230** (400 MW solar + 200 MW BESS), full N-1 before and after the plant in every scenario: 0 new P0 and 20 new P1 project-related violations across 4 dispatch scenarios on the existing network (SP_DIS 11, SP_CHG 0, LL_DIS 8, LL_CHG 1); 2 after 3 tested upgrade(s) (SP_DIS 2, SP_CHG 0, LL_DIS 0, LL_CHG 0). Short-circuit ratio from synchronous sources: 5.1 on the existing network, 7.4 with the recommended upgrades.
 
 ![Study overview](figures/hero.png)
@@ -57,6 +57,7 @@ Licence and credit: ACTIVSg2000 by A.B. Birchfield, T. Xu, K.M. Gegner, K.S. She
 | Shunts | case shunts fixed in P1 (no post-contingency switching); light-load scenarios set case capacitors by the switching rule in section 7, and the same rule is applied again after the solar + BESS plant is added; new project banks switch automatically (in below 0.97 pu, out above 1.03 pu) |
 | Project attribution | new violation, or pre-existing violation worsened by > 2 pp loading / > 0.01 pu (review flags: > 1 points); new voltage violations counted beyond 0.005 pu of the limit; any event that solved before the project and does not with it is a new collapse |
 | Strict limit (headline) | highest load step below the first step with any counted violation (thermal, voltage, non-convergence), anywhere in the monitored system |
+| Limit confirmation | the search solves a screened P1 set at each step; every reported limit (strict and attributable, every POI, load level and round) is then checked with full N-1 (every P1 event in AC) at its last passing step, and lowered one step at a time until a step passes the full check |
 | Project distribution factor (DFAX) | (DC flow with the project - DC flow without it) / project MW, from the actual redispatch (units at a limit take no share); after an outage: DFAX + LODF x DFAX of the outaged branch |
 | Project-impact screen (attributable limit) | an overload counts if the project's post-outage DFAX on the branch is >= 3%; a voltage violation or review flag counts if the bus is within 5 buses of the POI or the outaged branch carries a DFAX >= 3%; every non-convergence that is new with the project counts, wherever it is |
 
@@ -102,7 +103,7 @@ Case validation: re-solving the published case gives median / 95th-percentile / 
 | Distinct overloaded elements / buses with a voltage violation | 0 / 141 |
 | Highest post-contingency loading | 108.5% of Rate A |
 | Lowest / highest post-contingency voltage | 0.822 / 1.096 pu |
-| AC solve time (shared laptop, indicative) | 42 s (11 ms per event, parallel workers) |
+| AC solve time (shared laptop, indicative) | 43 s (11 ms per event, parallel workers) |
 
 Worst 12 events by post-contingency loading:
 
@@ -169,7 +170,7 @@ The complete P1 violation list is in Appendix B and `results/n1_violations.csv`.
 | Worst-loading Pearson r / mean abs. difference | 0.967 / 0.38 pp |
 | Branch-flow points compared | 9,165,174 |
 | Flow mean abs. error / 95th pct abs. error / R^2 | 0.04 MW / 0.14 MW / 1.00000 |
-| Screening time vs AC time | 1.8 seconds vs 42 seconds |
+| Screening time vs AC time | 2.4 seconds vs 43 seconds |
 
 The linear screen is applied to the solved AC base case with each branch's base Mvar held constant, so it follows active-power redistribution; voltage violations and non-convergence are AC effects it does not see, which is why every screened event set is re-solved in full AC.
 
@@ -177,7 +178,7 @@ The linear screen is applied to the solved AC base case with each branch's base 
 
 ## 6. Large-load (data-center) interconnection study
 
-A constant-power load at 0.98 power factor (lagging) is added at each candidate POI in 100 MW steps up to 3000 MW. Each step is redispatched and solved for P0 and for a screened P1 set (DC-flagged events, DC top-40, every outage within 2 buses of the POI, and every event that violated before the project) in full AC. Two limits are reported: the **strict limit** (no new or worsened thermal or voltage violation and no new non-convergence, anywhere) and the **attributable limit** (violations the project materially affects, section 3); both are the highest step below the first failing step. Voltage-stability review flags are counted but never set a limit. The search continues two steps past the first attributable failure to check whether pass/fail is monotonic in MW. After each round the governing attributable violation selects one upgrade and the search restarts from the first step, so every lower load is rechecked with the upgrade in place. Upgrade options (assumed): reconductor every circuit of an overloaded corridor once (Rate A x1.5, R x0.7), then one more circuit or transformer; one more circuit for a non-convergent branch outage; a switched shunt capacitor (reactor for high voltage) sized at 3% of the bus's synchronous fault MVA, rounded to 25 Mvar (25-300 Mvar), switching in below 0.97 pu and out above 1.03 pu.
+A constant-power load at 0.98 power factor (lagging) is added at each candidate POI in 100 MW steps up to 3000 MW. Each step is redispatched and solved for P0 and for a screened P1 set (DC-flagged events, DC top-40, every outage within 2 buses of the POI, and every event that violated before the project) in full AC. Two limits are reported: the **strict limit** (no new or worsened thermal or voltage violation and no new non-convergence, anywhere) and the **attributable limit** (violations the project materially affects, section 3); both are the highest step below the first failing step. Each limit found by the screened search is then confirmed with full N-1 at that step; if the full check fails, the limit is lowered one step and checked again, and the reported limiting violation is the one the full check found. Voltage-stability review flags are counted but never set a limit. The search continues two steps past the first attributable failure to check whether pass/fail is monotonic in MW. After each round the governing attributable violation selects one upgrade and the search restarts from the first step, so every lower load is rechecked with the upgrade in place. Upgrade options (assumed): reconductor every circuit of an overloaded corridor once (Rate A x1.5, R x0.7), then one more circuit or transformer; one more circuit for a non-convergent branch outage; a switched shunt capacitor (reactor for high voltage) sized at 3% of the bus's synchronous fault MVA, rounded to 25 Mvar (25-300 Mvar), switching in below 0.97 pu and out above 1.03 pu.
 
 ### POI ABILENE 230: ABILENE 2 0 (230 kV, West-central Texas)
 
@@ -187,6 +188,21 @@ A constant-power load at 0.98 power factor (lagging) is added at each candidate 
 | 1 | Add circuit 2 between ABILENE 2 0 - ALBANY 1 1 | 100 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.06% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" at 200 MW | 600 | overload on ABILENE 2 0 - ALBANY 1 1 ckt 1 (new) (121.73% of Rate A) for "Open ABILENE 2 0 - ALBANY 1 1 ckt 1" at 700 MW | yes |
 | 2 | Add circuit 2 between ABILENE 2 0 - ALBANY 1 1; Reconductor ABILENE 2 0 - ALBANY 1 1 (2 circuits): Rate A x1.5 | 100 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.06% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" at 200 MW | 700 | overload on WACO 3 0 - RIESEL 1 1 ckt 1 (110.03% of Rate A) for "Open RIESEL 1 0 - CORSICANA 2 0 ckt 1" at 800 MW | yes |
 | 3 | Add circuit 2 between ABILENE 2 0 - ALBANY 1 1; Reconductor ABILENE 2 0 - ALBANY 1 1 (2 circuits): Rate A x1.5; Reconductor WACO 3 0 - RIESEL 1 1 (1 circuit): Rate A x1.5 | 100 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.06% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" at 200 MW | 800 | overload on ABILENE 2 0 - ALBANY 1 1 ckt 1 (new) (111.85% of Rate A) for "Open ABILENE 2 0 - ALBANY 1 1 ckt 1" at 900 MW | yes |
+
+Full N-1 confirmation (3,786 events per check):
+
+| Round | Limit | Screened (MW) | Checked at (MW) | Events | Result | Largest slack output over the events (MW) |
+|---|---|---|---|---|---|---|
+| 0 | strict | 100 | 100 | 3,785 | pass | 1,384.9 |
+| 0 | attributable | 200 | 200 | 3,785 | pass | 1,387.4 |
+| 1 | strict | 100 | 100 | 3,786 | pass | 1,384.8 |
+| 1 | attributable | 600 | 600 | 3,786 | pass | 1,393.4 |
+| 2 | strict | 100 | 100 | 3,786 | pass | 1,384.8 |
+| 2 | attributable | 700 | 700 | 3,786 | pass | 1,394.9 |
+| 3 | strict | 100 | 100 | 3,786 | pass | 1,385.2 |
+| 3 | attributable | 800 | 800 | 3,786 | pass | 1,396.4 |
+
+Margin at the strict limit: the governing overload reaches 110.06% of Rate A at 200 MW against the 110% P1 limit, 0.06 percentage points over.
 
 The strict limit is set by an overload of WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1", which is already at 108.5% of Rate A under that outage before any load is added (limit 110%); at 200 MW it reaches 110.06% of Rate A. The project's distribution factor on it is below the impact-screen threshold, so it marks a near-limit element of the existing system that the load's redispatch pushes over, rather than a constraint specific to this POI.
 
@@ -204,6 +220,21 @@ Largest set-aside voltage effect: NACOGDOCHES 3 0 (115 kV) at 0.868 pu for "Open
 | 2 | Reconductor PFLUGERVILLE 1 - ROUND ROCK 3 1 (1 circuit): Rate A x1.5; Reconductor ROUND ROCK 3 1 - AUSTIN 1 1 (1 circuit): Rate A x1.5 | 300 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.34% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" at 400 MW | 1,100 | overload on PFLUGERVILLE 1 - AUSTIN 2 1 ckt 1 (110.13% of Rate A) for "Open ROCKDALE 1 0 - PFLUGERVILLE 0 ckt 1" at 1,200 MW | yes |
 | 3 | Reconductor PFLUGERVILLE 1 - ROUND ROCK 3 1 (1 circuit): Rate A x1.5; Reconductor ROUND ROCK 3 1 - AUSTIN 1 1 (1 circuit): Rate A x1.5; Reconductor PFLUGERVILLE 1 - AUSTIN 2 1 (1 circuit): Rate A x1.5 | 300 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.33% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" at 400 MW | 1,500 | overload on WINCHESTER 2 - WINCHESTER 1 ckt 1 (110.77% of Rate A) for "Open WINCHESTER 1 - BASTROP 1 ckt 1" at 1,600 MW | yes |
 
+Full N-1 confirmation (3,785 events per check):
+
+| Round | Limit | Screened (MW) | Checked at (MW) | Events | Result | Largest slack output over the events (MW) |
+|---|---|---|---|---|---|---|
+| 0 | strict | 300 | 300 | 3,785 | pass | 1,389.9 |
+| 0 | attributable | 900 | 900 | 3,785 | pass | 1,400.1 |
+| 1 | strict | 300 | 300 | 3,785 | pass | 1,389.9 |
+| 1 | attributable | 1,000 | 1,000 | 3,785 | pass | 1,401.9 |
+| 2 | strict | 300 | 300 | 3,785 | pass | 1,389.9 |
+| 2 | attributable | 1,100 | 1,100 | 3,785 | pass | 1,404.0 |
+| 3 | strict | 300 | 300 | 3,785 | pass | 1,390.0 |
+| 3 | attributable | 1,500 | 1,500 | 3,785 | pass | 1,411.7 |
+
+Margin at the strict limit: the governing overload reaches 110.34% of Rate A at 400 MW against the 110% P1 limit, 0.34 percentage points over.
+
 The strict limit is set by an overload of WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1", which is already at 108.5% of Rate A under that outage before any load is added (limit 110%); at 400 MW it reaches 110.34% of Rate A. The project's distribution factor on it is below the impact-screen threshold, so it marks a near-limit element of the existing system that the load's redispatch pushes over, rather than a constraint specific to this POI.
 
 Slack unit over every load step: P0 output at most 1,219.3 MW; largest post-contingency output 1,418.2 MW against a Pmax of 1,354.3 MW (the excess, where there is one, is the post-outage loss change beyond the assumed 10% reserve). Steps where the 150-event DC flag cap bound: 7.
@@ -219,6 +250,19 @@ Largest set-aside voltage effect: NACOGDOCHES 3 0 (115 kV) at 0.879 pu for "Open
 | 1 | Reconductor WACO 3 0 - RIESEL 1 1 (1 circuit): Rate A x1.5 | 200 | low voltage on NACOGDOCHES 3 0 (115 kV) (0.883 pu, 0.894 pu before the load) for "Open GARRISON 0 - HENDERSON 1 0 ckt 1" at 300 MW | 800 | overload on MANSFIELD 0 - GLEN ROSE 1 0 ckt 1 (110.11% of Rate A) for "Open GRANBURY 1 0 - GLEN ROSE 1 0 ckt 1" at 900 MW | yes |
 | 2 | Reconductor WACO 3 0 - RIESEL 1 1 (1 circuit): Rate A x1.5; Reconductor MANSFIELD 0 - GLEN ROSE 1 0 (1 circuit): Rate A x1.5 | 200 | low voltage on NACOGDOCHES 3 0 (115 kV) (0.883 pu, 0.894 pu before the load) for "Open GARRISON 0 - HENDERSON 1 0 ckt 1" at 300 MW | 900 | overload on WACO 1 1 - WACO 3 0 ckt 1 (110.81% of Rate A) for "Open RIESEL 1 0 - CORSICANA 2 0 ckt 1" at 1,000 MW | yes |
 | 3 | Reconductor WACO 3 0 - RIESEL 1 1 (1 circuit): Rate A x1.5; Reconductor MANSFIELD 0 - GLEN ROSE 1 0 (1 circuit): Rate A x1.5; Reconductor WACO 3 0 - WACO 1 1 (1 circuit): Rate A x1.5 | 200 | low voltage on NACOGDOCHES 3 0 (115 kV) (0.883 pu, 0.894 pu before the load) for "Open GARRISON 0 - HENDERSON 1 0 ckt 1" at 300 MW | 900 | low voltage on TEMPLE 1 1 (161 kV) (0.895 pu) for "Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1" at 1,000 MW | yes |
+
+Full N-1 confirmation (3,785 events per check):
+
+| Round | Limit | Screened (MW) | Checked at (MW) | Events | Result | Largest slack output over the events (MW) |
+|---|---|---|---|---|---|---|
+| 0 | strict | 200 | 200 | 3,785 | pass | 1,387.4 |
+| 0 | attributable | 600 | 600 | 3,785 | pass | 1,394.2 |
+| 1 | strict | 200 | 200 | 3,785 | pass | 1,387.4 |
+| 1 | attributable | 800 | 800 | 3,785 | pass | 1,396.9 |
+| 2 | strict | 200 | 200 | 3,785 | pass | 1,387.4 |
+| 2 | attributable | 900 | 900 | 3,785 | pass | 1,398.7 |
+| 3 | strict | 200 | 200 | 3,785 | pass | 1,387.4 |
+| 3 | attributable | 900 | 900 | 3,785 | pass | 1,398.7 |
 
 The strict limit is set by NACOGDOCHES 3 0 (115 kV) for "Open GARRISON 0 - HENDERSON 1 0 ckt 1"; at 300 MW it reaches 0.883 pu. The project's distribution factor on it is below the impact-screen threshold, so it marks a near-limit element of the existing system that the load's redispatch pushes over, rather than a constraint specific to this POI.
 
@@ -238,14 +282,33 @@ Round 0 (existing network) limits with the whole system load scaled from the pub
 | ABILENE 230 | x1.00 | 200 | non-convergence for "Open ABILENE 2 0 - ALBANY 1 1 ckt 1" | 200 | non-convergence for "Open ABILENE 2 0 - ALBANY 1 1 ckt 1" | yes |
 | ABILENE 230 | x1.03 | 200 | non-convergence for "Open ABILENE 2 0 - ALBANY 1 1 ckt 1" | 200 | non-convergence for "Open ABILENE 2 0 - ALBANY 1 1 ckt 1" | yes |
 | ABILENE 230 | x1.05 | 100 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.06% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" | 200 | non-convergence for "Open ABILENE 2 0 - ALBANY 1 1 ckt 1" | yes |
-| DALLAS 500 | x1.00 | 600 | high voltage on QUEMADO 0 (115 kV) (1.055 pu) for "Open BRACKETTVILLE 2 0 - LAUGHLIN A F B 0 ckt 1" | 1,400 | overload on WACO 3 0 - RIESEL 1 1 ckt 1 (110.80% of Rate A) for "Open RIESEL 1 0 - CORSICANA 2 0 ckt 1" | yes |
+| DALLAS 500 | x1.00 | 600 | high voltage on QUEMADO 0 (115 kV) (1.055 pu) for "Open BRACKETTVILLE 2 0 - LAUGHLIN A F B 0 ckt 1" | 1,300 (screened search 1,400) | high voltage on DEL RIO 0 (230 kV) (1.055 pu) for "Open GLEN ROSE 1 3 - GLEN ROSE 1 0 ckt 1" | yes |
 | DALLAS 500 | x1.03 | 300 | low voltage on TEAGUE 0 (115 kV) (0.895 pu) for "Open TEAGUE 0 - STREETMAN 0 ckt 1" | 900 | overload on WACO 3 0 - RIESEL 1 1 ckt 1 (110.62% of Rate A) for "Open RIESEL 1 0 - CORSICANA 2 0 ckt 1" | yes |
 | DALLAS 500 | x1.05 | 200 | low voltage on NACOGDOCHES 3 0 (115 kV) (0.883 pu) for "Open GARRISON 0 - HENDERSON 1 0 ckt 1" | 600 | overload on WACO 3 0 - RIESEL 1 1 ckt 1 (110.72% of Rate A) for "Open RIESEL 1 0 - CORSICANA 2 0 ckt 1" | yes |
 | ROUND ROCK 230 | x1.00 | 900 | overload on PFLUGERVILLE 1 - ROUND ROCK 3 1 ckt 1 (114.68% of Rate A) for "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 ckt 1" | 900 | overload on PFLUGERVILLE 1 - ROUND ROCK 3 1 ckt 1 (114.68% of Rate A) for "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 ckt 1" | yes |
 | ROUND ROCK 230 | x1.03 | 900 | overload on PFLUGERVILLE 1 - ROUND ROCK 3 1 ckt 1 (115.07% of Rate A) for "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 ckt 1" | 900 | overload on PFLUGERVILLE 1 - ROUND ROCK 3 1 ckt 1 (115.07% of Rate A) for "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 ckt 1" | yes |
 | ROUND ROCK 230 | x1.05 | 300 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.34% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" | 900 | overload on PFLUGERVILLE 1 - ROUND ROCK 3 1 ckt 1 (115.29% of Rate A) for "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 ckt 1" | yes |
 
-The strict limits depend on the load level: they are set by near-limit elements of the existing system whose loading moves with the background load.
+The strict limits depend on the load level: they are set by near-limit elements of the existing system whose loading moves with the background load. Every limit in this table is confirmed with full N-1 (`results/sensitivity_confirmations.csv`).
+
+### Slack-reserve sensitivity
+
+The slack unit is scheduled at or below (1 - reserve) x Pmax; the study uses a 10% reserve (an assumption). `scripts/slack_reserve_sensitivity.py` rebuilds the study case for each reserve, re-runs its pre-project N-1, and finds the round-0 limits with the same method as above (screened search, then full N-1 confirmation of each limit).
+
+| POI | Slack reserve | Slack output, study case (MW) | Strict (MW) | Strict limiting violation | Attributable (MW) |
+|---|---|---|---|---|---|
+| ABILENE 230 | 0% | 1,353.9 | 200 | non-convergence for "Open ABILENE 2 0 - ALBANY 1 1 ckt 1" | 200 |
+| ABILENE 230 | 5% | 1,286.3 | 200 | non-convergence for "Open ABILENE 2 0 - ALBANY 1 1 ckt 1" | 200 |
+| ABILENE 230 | 10% | 1,218.6 | 100 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.06% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" | 200 |
+| ABILENE 230 | 20% | 1,083.2 | 100 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.61% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" | 200 |
+| DALLAS 500 | 0% | 1,353.9 | 100 | low voltage on ALTO 0 (115 kV) (0.894 pu) for "Open GARRISON 0 - HENDERSON 1 0 ckt 1" | 600 |
+| DALLAS 500 | 5% | 1,286.3 | 100 | low voltage on ALTO 0 (115 kV) (0.895 pu) for "Open GARRISON 0 - HENDERSON 1 0 ckt 1" | 600 |
+| DALLAS 500 | 10% | 1,218.6 | 200 | low voltage on NACOGDOCHES 3 0 (115 kV) (0.883 pu) for "Open GARRISON 0 - HENDERSON 1 0 ckt 1" | 600 |
+| DALLAS 500 | 20% | 1,083.2 | 200 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.26% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" | 600 |
+| ROUND ROCK 230 | 0% | 1,353.9 | 400 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.26% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" | 900 |
+| ROUND ROCK 230 | 5% | 1,286.3 | 300 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.04% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" | 900 |
+| ROUND ROCK 230 | 10% | 1,218.6 | 300 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.34% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" | 900 |
+| ROUND ROCK 230 | 20% | 1,083.2 | 200 | overload on WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1 (110.43% of Rate A) for "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1" | 900 |
 
 ## 7. Solar + BESS interconnection impact study
 
@@ -262,19 +325,24 @@ Light-load capacitor switching rule (stated assumption): load is lowered from th
 
 **Non-convergent outages with the project (existing network).** These events solve without the project and do not solve with it. The plant output (solar and BESS scaled together) was stepped in 25 MW increments to find where each event stops solving:
 
-| Event | Scenario | Solves up to (MW) | First failing output (MW) | Full plant output (MW) |
-|---|---|---|---|---|
-| Open ODESSA 1 8 - ODESSA 1 0 ckt 1 | LL_DIS | 500 | 525 | 600 |
-| Open ODESSA 1 8 - ODESSA 1 0 ckt 1 | SP_DIS | 525 | 550 | 600 |
+| Event | Scenario | Lowest voltage for the event without the plant (pu) | First output with the event below 0.90 pu (MW) | Solves up to (MW) | Lowest voltage at that output (pu) | First failing output (MW) | Full plant output (MW) |
+|---|---|---|---|---|---|---|---|
+| Open ODESSA 1 8 - ODESSA 1 0 ckt 1 | LL_DIS | 0.929 (DEL RIO 1 (115 kV)) | 175 | 500 | 0.766 (DEL RIO 1 (115 kV)) | 525 | 600 |
+| Open ODESSA 1 8 - ODESSA 1 0 ckt 1 | SP_DIS | 0.941 (DEL RIO 1 (115 kV)) | 225 | 525 | 0.770 (DEL RIO 1 (115 kV)) | 550 | 600 |
+
+A solved case is not an acceptable one: the event's voltages fall below the P1 floor at a lower plant output than the one where it stops solving.
+Each sweep step is in `results/gen_collapse_sweep_*.csv`.
+
+**Non-convergent event without the project (light load): "Open BRUNI 1 0 - LAREDO 2 0 ckt 1".** In LL_DIS it does not solve without the plant in round(s) 0, 1, 2, 3; with the plant it still does not solve in round(s) 2, 3 and solves in round(s) 0, 1; in LL_CHG it does not solve without the plant in round(s) 0, 1, 2, 3; with the plant it still does not solve in round(s) 0, 1, 2, 3. It is not new with the project and is not counted against it (column 'P1 non-convergent pre / post' in the round tables). The light-load switching rule has 4 case capacitors out within six buses of the outaged element; restoring them one at a time, nearest first (LL_DIS): FREER 0 (115 kV) 24 Mvar (2 buses away): the event solves, lowest voltage 0.948 pu at THREE RIVERS 0 (115 kV); OILTON 2 (115 kV) 4 Mvar (2 buses away): still does not solve; LAREDO 4 1 (115 kV) 100 Mvar (3 buses away): still does not solve; SARITA 1 1 (115 kV) 86 Mvar (5 buses away): still does not solve. Restoring a capacitor the light-load switching rule had taken out makes the event solve, so the non-convergence is a reactive shortage created by that rule, which does not look ahead to contingencies.
 
 **Round 0**: network existing; new project-related violations 20; set aside by the impact screen 22 (Appendix D); voltage-stability review flags 11.
 
-| Scenario | Load MW | Wind+solar MW | Caps out | Caps re-switched with plant | Units decommitted (scenario + plant) | Plant MW | Plant Mvar | P0 max load pre / post (%) | P1 max load pre / post (%) | P1 V range pre / post (pu) | New P0 / P1 | P1 events pre / post | Slack MW P0 (max over events) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SP_DIS | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 600 | 104 | 88.6 / 88.3 | 108.5 / 139.9 | 0.822-1.096 / 0.822-1.088 | 0 / 11 | 3785 / 3786 | 1,209 (1,358) |
-| SP_CHG | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 200 | 20 | 88.6 / 88.5 | 108.5 / 108.7 | 0.822-1.096 / 0.822-1.093 | 0 / 0 | 3785 / 3786 | 1,215 (1,374) |
-| LL_DIS | 49,325 | 9,364 | 77 | 2 | 0 + 0 | 600 | 86 | 94.3 / 97.1 | 126.2 / 147.2 | 0.824-1.112 / 0.823-1.116 | 0 / 8 | 3708 / 3711 | 777 (919) |
-| LL_CHG | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 200 | 23 | 94.3 / 94.1 | 126.2 / 130.8 | 0.824-1.112 / 0.823-1.108 | 0 / 1 | 3708 / 3709 | 785 (918) |
+| Scenario | Load MW | Wind+solar MW | Caps out | Caps re-switched with plant | Units decommitted (scenario + plant) | Plant MW | Plant Mvar | P0 max load pre / post (%) | P1 max load pre / post (%) | P1 V range pre / post (pu) | P1 non-convergent pre / post | New P0 / P1 | P1 events pre / post | Slack MW P0 (max over events) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SP_DIS | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 600 | 104 | 88.6 / 88.3 | 108.5 / 139.9 | 0.822-1.096 / 0.822-1.088 | 0 / 1 | 0 / 11 | 3785 / 3786 | 1,209 (1,358) |
+| SP_CHG | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 200 | 20 | 88.6 / 88.5 | 108.5 / 108.7 | 0.822-1.096 / 0.822-1.093 | 0 / 0 | 0 / 0 | 3785 / 3786 | 1,215 (1,374) |
+| LL_DIS | 49,325 | 9,364 | 77 | 2 | 0 + 0 | 600 | 86 | 94.3 / 97.1 | 126.2 / 147.2 | 0.824-1.112 / 0.823-1.116 | 1 / 1 | 0 / 8 | 3708 / 3711 | 777 (919) |
+| LL_CHG | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 200 | 23 | 94.3 / 94.1 | 126.2 / 130.8 | 0.824-1.112 / 0.823-1.108 | 1 / 1 | 0 / 1 | 3708 / 3709 | 785 (918) |
 
 Slack unit limits: Pmin 406.3 MW, Pmax 1,354.3 MW. Online units outside Pmin/Pmax with the plant: 0.
 
@@ -305,12 +373,12 @@ New project-related violations (round 0, all 20):
 
 **Round 1**: network Add transformer 2 between ODESSA 1 0 - ODESSA 1 10; new project-related violations 9; set aside by the impact screen 17 (Appendix D); voltage-stability review flags 9.
 
-| Scenario | Load MW | Wind+solar MW | Caps out | Caps re-switched with plant | Units decommitted (scenario + plant) | Plant MW | Plant Mvar | P0 max load pre / post (%) | P1 max load pre / post (%) | P1 V range pre / post (pu) | New P0 / P1 | P1 events pre / post | Slack MW P0 (max over events) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SP_DIS | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 600 | 105 | 88.6 / 88.3 | 108.5 / 109.2 | 0.822-1.096 / 0.822-1.088 | 0 / 6 | 3786 / 3787 | 1,209 (1,358) |
-| SP_CHG | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 200 | 23 | 88.6 / 88.5 | 108.5 / 108.5 | 0.822-1.096 / 0.822-1.093 | 0 / 0 | 3786 / 3787 | 1,215 (1,374) |
-| LL_DIS | 49,325 | 9,364 | 77 | 2 | 0 + 0 | 600 | 82 | 94.3 / 94.1 | 125.8 / 138.5 | 0.824-1.110 / 0.823-1.116 | 0 / 2 | 3709 / 3712 | 777 (918) |
-| LL_CHG | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 200 | 24 | 94.3 / 94.3 | 125.8 / 130.3 | 0.824-1.110 / 0.823-1.106 | 0 / 1 | 3709 / 3710 | 785 (917) |
+| Scenario | Load MW | Wind+solar MW | Caps out | Caps re-switched with plant | Units decommitted (scenario + plant) | Plant MW | Plant Mvar | P0 max load pre / post (%) | P1 max load pre / post (%) | P1 V range pre / post (pu) | P1 non-convergent pre / post | New P0 / P1 | P1 events pre / post | Slack MW P0 (max over events) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SP_DIS | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 600 | 105 | 88.6 / 88.3 | 108.5 / 109.2 | 0.822-1.096 / 0.822-1.088 | 0 / 1 | 0 / 6 | 3786 / 3787 | 1,209 (1,358) |
+| SP_CHG | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 200 | 23 | 88.6 / 88.5 | 108.5 / 108.5 | 0.822-1.096 / 0.822-1.093 | 0 / 0 | 0 / 0 | 3786 / 3787 | 1,215 (1,374) |
+| LL_DIS | 49,325 | 9,364 | 77 | 2 | 0 + 0 | 600 | 82 | 94.3 / 94.1 | 125.8 / 138.5 | 0.824-1.110 / 0.823-1.116 | 1 / 1 | 0 / 2 | 3709 / 3712 | 777 (918) |
+| LL_CHG | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 200 | 24 | 94.3 / 94.3 | 125.8 / 130.3 | 0.824-1.110 / 0.823-1.106 | 1 / 1 | 0 / 1 | 3709 / 3710 | 785 (917) |
 
 Slack unit limits: Pmin 406.3 MW, Pmax 1,354.3 MW. Online units outside Pmin/Pmax with the plant: 0.
 
@@ -330,12 +398,12 @@ New project-related violations (round 1, all 9):
 
 **Round 2**: network Add transformer 2 between ODESSA 1 0 - ODESSA 1 10; Add transformer 2 between ODESSA 1 0 - ODESSA 1 8; new project-related violations 4; set aside by the impact screen 14 (Appendix D); voltage-stability review flags 3.
 
-| Scenario | Load MW | Wind+solar MW | Caps out | Caps re-switched with plant | Units decommitted (scenario + plant) | Plant MW | Plant Mvar | P0 max load pre / post (%) | P1 max load pre / post (%) | P1 V range pre / post (pu) | New P0 / P1 | P1 events pre / post | Slack MW P0 (max over events) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SP_DIS | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 600 | 81 | 88.6 / 88.3 | 108.0 / 111.0 | 0.821-1.098 / 0.822-1.090 | 0 / 2 | 3787 / 3788 | 1,209 (1,357) |
-| SP_CHG | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 200 | 18 | 88.6 / 88.5 | 108.0 / 108.9 | 0.821-1.098 / 0.822-1.095 | 0 / 0 | 3787 / 3788 | 1,215 (1,374) |
-| LL_DIS | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 600 | 87 | 93.5 / 91.9 | 123.2 / 135.3 | 0.824-1.115 / 0.823-1.106 | 0 / 2 | 3710 / 3711 | 777 (913) |
-| LL_CHG | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 200 | 20 | 93.5 / 92.4 | 123.2 / 127.3 | 0.824-1.115 / 0.824-1.111 | 0 / 0 | 3710 / 3711 | 785 (915) |
+| Scenario | Load MW | Wind+solar MW | Caps out | Caps re-switched with plant | Units decommitted (scenario + plant) | Plant MW | Plant Mvar | P0 max load pre / post (%) | P1 max load pre / post (%) | P1 V range pre / post (pu) | P1 non-convergent pre / post | New P0 / P1 | P1 events pre / post | Slack MW P0 (max over events) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SP_DIS | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 600 | 81 | 88.6 / 88.3 | 108.0 / 111.0 | 0.821-1.098 / 0.822-1.090 | 0 / 0 | 0 / 2 | 3787 / 3788 | 1,209 (1,357) |
+| SP_CHG | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 200 | 18 | 88.6 / 88.5 | 108.0 / 108.9 | 0.821-1.098 / 0.822-1.095 | 0 / 0 | 0 / 0 | 3787 / 3788 | 1,215 (1,374) |
+| LL_DIS | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 600 | 87 | 93.5 / 91.9 | 123.2 / 135.3 | 0.824-1.115 / 0.823-1.106 | 1 / 1 | 0 / 2 | 3710 / 3711 | 777 (913) |
+| LL_CHG | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 200 | 20 | 93.5 / 92.4 | 123.2 / 127.3 | 0.824-1.115 / 0.824-1.111 | 1 / 1 | 0 / 0 | 3710 / 3711 | 785 (915) |
 
 Slack unit limits: Pmin 406.3 MW, Pmax 1,354.3 MW. Online units outside Pmin/Pmax with the plant: 0.
 
@@ -350,12 +418,12 @@ New project-related violations (round 2, all 4):
 
 **Round 3**: network Add transformer 2 between ODESSA 1 0 - ODESSA 1 10; Add transformer 2 between ODESSA 1 0 - ODESSA 1 8; Add transformer 3 between ODESSA 1 0 - ODESSA 1 10; new project-related violations 2; set aside by the impact screen 10 (Appendix D); voltage-stability review flags 3.
 
-| Scenario | Load MW | Wind+solar MW | Caps out | Caps re-switched with plant | Units decommitted (scenario + plant) | Plant MW | Plant Mvar | P0 max load pre / post (%) | P1 max load pre / post (%) | P1 V range pre / post (pu) | New P0 / P1 | P1 events pre / post | Slack MW P0 (max over events) |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| SP_DIS | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 600 | 81 | 88.6 / 88.3 | 108.1 / 109.5 | 0.821-1.098 / 0.822-1.090 | 0 / 2 | 3788 / 3789 | 1,209 (1,357) |
-| SP_CHG | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 200 | 19 | 88.6 / 88.5 | 108.1 / 108.0 | 0.821-1.098 / 0.822-1.095 | 0 / 0 | 3788 / 3789 | 1,215 (1,374) |
-| LL_DIS | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 600 | 85 | 95.4 / 92.0 | 122.9 / 134.7 | 0.824-1.113 / 0.823-1.106 | 0 / 0 | 3711 / 3712 | 777 (913) |
-| LL_CHG | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 200 | 21 | 95.4 / 92.4 | 122.9 / 126.9 | 0.824-1.113 / 0.824-1.110 | 0 / 0 | 3711 / 3712 | 784 (915) |
+| Scenario | Load MW | Wind+solar MW | Caps out | Caps re-switched with plant | Units decommitted (scenario + plant) | Plant MW | Plant Mvar | P0 max load pre / post (%) | P1 max load pre / post (%) | P1 V range pre / post (pu) | P1 non-convergent pre / post | New P0 / P1 | P1 events pre / post | Slack MW P0 (max over events) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| SP_DIS | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 600 | 81 | 88.6 / 88.3 | 108.1 / 109.5 | 0.821-1.098 / 0.822-1.090 | 0 / 0 | 0 / 2 | 3788 / 3789 | 1,209 (1,357) |
+| SP_CHG | 70,465 | 9,364 | 0 | 0 | 0 + 0 | 200 | 19 | 88.6 / 88.5 | 108.1 / 108.0 | 0.821-1.098 / 0.822-1.095 | 0 / 0 | 0 / 0 | 3788 / 3789 | 1,215 (1,374) |
+| LL_DIS | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 600 | 85 | 95.4 / 92.0 | 122.9 / 134.7 | 0.824-1.113 / 0.823-1.106 | 1 / 1 | 0 / 0 | 3711 / 3712 | 777 (913) |
+| LL_CHG | 49,325 | 9,364 | 77 | 0 | 0 + 0 | 200 | 21 | 95.4 / 92.4 | 122.9 / 126.9 | 0.824-1.113 / 0.824-1.110 | 1 / 1 | 0 / 0 | 3711 / 3712 | 784 (915) |
 
 Slack unit limits: Pmin 406.3 MW, Pmax 1,354.3 MW. Online units outside Pmin/Pmax with the plant: 0.
 
@@ -386,7 +454,7 @@ Method: Thevenin impedance of the positive-sequence network (series impedances, 
 ## 8. Conclusions
 
 * The study case meets the P0 criteria (highest loading 88.6% of Rate A, 0 voltage exceedances). P1 analysis of 3,785 events finds 0 thermal-violation events, 75 voltage-range events and 0 non-convergent events, plus 37 events with a voltage-stability review flag.
-* PTDF/LODF screening tracks the AC worst loading with r = 0.967 (mean difference 0.38 pp) in 1.8 seconds against 42 seconds of AC, which supports DC ranking with AC verification in the repeated project studies; voltage and convergence problems still need AC.
+* PTDF/LODF screening tracks the AC worst loading with r = 0.967 (mean difference 0.38 pp) in 2.4 seconds against 43 seconds of AC, which supports DC ranking with AC verification in the repeated project studies; voltage and convergence problems still need AC.
 * ABILENE 230: strict limit 100 MW and attributable limit 200 MW on the existing network; with Add circuit 2 between ABILENE 2 0 - ALBANY 1 1; Reconductor ABILENE 2 0 - ALBANY 1 1 (2 circuits): Rate A x1.5; Reconductor WACO 3 0 - RIESEL 1 1 (1 circuit): Rate A x1.5 the attributable limit is 800 MW (strict 100 MW).
 * ROUND ROCK 230: strict limit 300 MW and attributable limit 900 MW on the existing network; with Reconductor PFLUGERVILLE 1 - ROUND ROCK 3 1 (1 circuit): Rate A x1.5; Reconductor ROUND ROCK 3 1 - AUSTIN 1 1 (1 circuit): Rate A x1.5; Reconductor PFLUGERVILLE 1 - AUSTIN 2 1 (1 circuit): Rate A x1.5 the attributable limit is 1,500 MW (strict 300 MW).
 * DALLAS 500: strict limit 200 MW and attributable limit 600 MW on the existing network; with Reconductor WACO 3 0 - RIESEL 1 1 (1 circuit): Rate A x1.5; Reconductor MANSFIELD 0 - GLEN ROSE 1 0 (1 circuit): Rate A x1.5 the attributable limit is 900 MW (strict 200 MW).
@@ -401,18 +469,20 @@ Method: Thevenin impedance of the positive-sequence network (series impedances, 
 * Event categories: P0 and P1 (loss of one branch, one generating unit or one shunt device). Not studied: P2 (bus section, breaker or opening of a line section without a fault), P3 (unit outage followed by another single element), P4 (stuck breaker), P5 (protection failure), P6 (two overlapping single contingencies) and P7 (common-structure double circuit).
 * Shunts do not switch after a contingency (except the new project banks, which switch automatically).
 * Dispatch by participation factors, not security-constrained economic dispatch; commitment by a fixed decommitment order, not a unit-commitment optimisation.
-* Large-load P1 sets are screened (DC ranking, local events and every event that violated before the load); the solar + BESS study solves every P1 event.
+* The large-load search solves a screened P1 set at each step (DC ranking, local events and every event that violated before the load); every reported limit is then confirmed with full N-1. The solar + BESS study solves every P1 event.
+* The study load level (published loads x1.05) is a load-growth assumption, not a forecast; section 6 shows how the limits move with it.
+* The project distribution factors come from the actual redispatch, which also carries the change in losses; in the DC model that remainder (0.0-12.9% of the project MW over 152 large-load steps and solar + BESS scenarios) is taken at the slack bus (WADSWORTH 3 unit 1), so factors on paths to it carry an error of that order. Withdrawing the remainder at the load buses instead changes a branch factor by at most 12.92 percentage points, and changes the impact decision for 0 counted violation records.
 * The 8% voltage-deviation review flag is reported, but the further voltage-stability analysis it calls for is not performed.
 * Upgrade options are tested electrically; costs, routing and outage scheduling are out of scope.
 * Short-circuit values are a Thevenin estimate with assumed machine reactances, not a full IEC 60909 study.
 
 ## Appendix A. Reproducibility
 
-Run `python scripts/run_study.py` then `python scripts/make_report.py`. Total stage runtime 53.5 min on a laptop with four worker processes, measured while other work shared the machine, so times are indicative only. Per-event results: `results/n1_results.csv`; violations: `results/n1_violations.csv`; large-load search steps: `results/large_load_curve_*.csv`; solar + BESS tables: `results/gen_round*_table.csv`; all headline values: `results/summary.json`.
+Run `python scripts/run_study.py` then `python scripts/make_report.py`. Total stage runtime 72.3 min on a laptop with four worker processes, measured while other work shared the machine, so times are indicative. Per-event results: `results/n1_results.csv`; violations: `results/n1_violations.csv`; large-load search steps: `results/large_load_curve_*.csv`; full N-1 limit checks: `results/large_load_confirmations.csv` and `results/sensitivity_confirmations.csv`; solar + BESS tables: `results/gen_round*_table.csv`; all headline values: `results/summary.json`. The slack-reserve sensitivity is run separately with `python scripts/slack_reserve_sensitivity.py`.
 
 ## Appendix B. P1 violations (pre-project study case)
 
-All 253 violations:
+All 161 violations (0 thermal, 48 low voltage, 113 high voltage) and 92 voltage-stability review flags (8% deviation, not violations):
 
 | Event | Type | Element | Value |
 |---|---|---|---|

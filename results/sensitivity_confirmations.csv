@@ -1,0 +1,14 @@
+load_factor,poi,round,limit,screened_mw,mw,events_run,ok,max_event_slack_pg_mw,vtype,element,event,value,ref_value,dfax,n_counted,impact,hops
+1.0,ABILENE_230,0,strict,200,200,3785,True,1383.95994,,,,,,,,,
+1.0,ABILENE_230,0,attributable,200,200,3785,True,1383.95994,,,,,,,,,
+1.0,ROUND_ROCK_230,0,strict,900,900,3785,True,1400.10887,,,,,,,,,
+1.0,ROUND_ROCK_230,0,attributable,900,900,3785,True,1400.10887,,,,,,,,,
+1.0,DALLAS_500,0,strict,600,600,3785,True,1391.31987,,,,,,,,,
+1.0,DALLAS_500,0,attributable,1400,1400,3785,False,1407.34695,high_v,DEL RIO 0 (230 kV),Open GLEN ROSE 1 3 - GLEN ROSE 1 0 ckt 1,1.0551,,0.04452,1.0,True,99.0
+1.0,DALLAS_500,0,attributable,1400,1300,3785,True,1405.13947,,,,,,,,,
+1.03,ABILENE_230,0,strict,200,200,3785,True,1385.23306,,,,,,,,,
+1.03,ABILENE_230,0,attributable,200,200,3785,True,1385.23306,,,,,,,,,
+1.03,ROUND_ROCK_230,0,strict,900,900,3785,True,1401.91449,,,,,,,,,
+1.03,ROUND_ROCK_230,0,attributable,900,900,3785,True,1401.91449,,,,,,,,,
+1.03,DALLAS_500,0,strict,300,300,3785,True,1387.27705,,,,,,,,,
+1.03,DALLAS_500,0,attributable,900,900,3785,True,1399.38903,,,,,,,,,

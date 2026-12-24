@@ -1,180 +1,180 @@
-cid,label,vtype,element,value,limit,row,bus,ref_value,basis,counts,review_flag,dfax,hops,impact,impact_old_rule,round,mw
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.05688,110.0,170.0,,,new,True,False,-0.01443,5,False,False,0,200
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.87215,110.0,170.0,,,new,True,False,-0.0146,5,False,False,0,300
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.06076,110.0,170.0,,,new,True,False,-0.01469,5,False,False,1,200
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.88542,110.0,170.0,,,new,True,False,-0.01485,5,False,False,1,300
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.76032,110.0,170.0,,,new,True,False,-0.01512,5,False,False,1,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88635,0.9,,1860.0,0.89732,worsened,True,False,0.00986,99,False,False,1,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88585,0.9,,1880.0,0.89691,worsened,True,False,0.00986,99,False,False,1,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88348,0.9,,1902.0,0.89409,worsened,True,False,0.00986,99,False,False,1,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89287,0.9,,1940.0,,new,True,False,0.00986,99,False,False,1,400
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.64669,110.0,170.0,,,new,True,False,-0.0153,5,False,False,1,500
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89432,0.9,,1976.0,,new,True,False,-0.00298,99,False,False,1,500
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89423,0.9,,1880.0,,new,True,False,-0.00645,99,False,False,1,500
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89417,0.9,,1902.0,,new,True,False,-0.00645,99,False,False,1,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88361,0.9,,1860.0,0.89732,worsened,True,False,0.0097,99,False,False,1,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88308,0.9,,1880.0,0.89691,worsened,True,False,0.0097,99,False,False,1,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88082,0.9,,1902.0,0.89409,worsened,True,False,0.0097,99,False,False,1,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89039,0.9,,1940.0,,new,True,False,0.0097,99,False,False,1,500
-B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05501,1.05,,273.0,,new,True,False,-0.0,99,False,False,1,600
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.53995,110.0,170.0,,,new,True,False,-0.01542,5,False,False,1,600
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89304,0.9,,1976.0,,new,True,False,-0.00295,99,False,False,1,600
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.8918,0.9,,1880.0,,new,True,False,-0.00638,99,False,False,1,600
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89186,0.9,,1902.0,,new,True,False,-0.00638,99,False,False,1,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88074,0.9,,1860.0,0.89732,worsened,True,False,0.0096,99,False,False,1,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88019,0.9,,1880.0,0.89691,worsened,True,False,0.0096,99,False,False,1,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87805,0.9,,1902.0,0.89409,worsened,True,False,0.0096,99,False,False,1,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88781,0.9,,1940.0,,new,True,False,0.0096,99,False,False,1,600
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89436,0.9,,1931.0,,new,True,False,0.00303,99,False,False,1,600
-G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05501,1.05,,273.0,,new,True,False,,99,False,False,1,600
-B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05642,1.05,,273.0,,new,True,False,-0.0,99,False,False,1,700
-B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05522,1.05,,32.0,,new,True,False,0.00025,99,False,False,1,700
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.44252,110.0,170.0,,,new,True,False,-0.01552,5,False,False,1,700
-B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,111.92627,110.0,457.0,,,new,True,False,0.02504,2,False,False,1,700
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89173,0.9,,1976.0,,new,True,False,-0.00292,99,False,False,1,700
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88929,0.9,,1880.0,,new,True,False,-0.00632,99,False,False,1,700
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88948,0.9,,1902.0,,new,True,False,-0.00632,99,False,False,1,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.87777,0.9,,1860.0,0.89732,worsened,True,False,0.00952,99,False,False,1,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87719,0.9,,1880.0,0.89691,worsened,True,False,0.00952,99,False,False,1,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87518,0.9,,1902.0,0.89409,worsened,True,False,0.00952,99,False,False,1,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88513,0.9,,1940.0,,new,True,False,0.00952,99,False,False,1,700
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89294,0.9,,1931.0,,new,True,False,0.00301,99,False,False,1,700
-G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.06224,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,1,700
-G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05642,1.05,,273.0,,new,True,False,,99,False,False,1,700
-G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.0562,1.05,,273.0,,new,True,False,,99,False,False,1,700
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.06067,110.0,170.0,,,new,True,False,-0.01469,5,False,False,2,200
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.8846,110.0,170.0,,,new,True,False,-0.01484,5,False,False,2,300
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.75816,110.0,170.0,,,new,True,False,-0.01511,5,False,False,2,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88636,0.9,,1860.0,0.89732,worsened,True,False,0.00986,99,False,False,2,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88585,0.9,,1880.0,0.89691,worsened,True,False,0.00986,99,False,False,2,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88348,0.9,,1902.0,0.89409,worsened,True,False,0.00986,99,False,False,2,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89288,0.9,,1940.0,,new,True,False,0.00986,99,False,False,2,400
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.64253,110.0,170.0,,,new,True,False,-0.01529,5,False,False,2,500
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89433,0.9,,1976.0,,new,True,False,-0.00298,99,False,False,2,500
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89424,0.9,,1880.0,,new,True,False,-0.00645,99,False,False,2,500
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89417,0.9,,1902.0,,new,True,False,-0.00645,99,False,False,2,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88362,0.9,,1860.0,0.89732,worsened,True,False,0.00971,99,False,False,2,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88309,0.9,,1880.0,0.89691,worsened,True,False,0.00971,99,False,False,2,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88083,0.9,,1902.0,0.89409,worsened,True,False,0.00971,99,False,False,2,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.8904,0.9,,1940.0,,new,True,False,0.00971,99,False,False,2,500
-B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.055,1.05,,273.0,,new,True,False,-0.0,99,False,False,2,600
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.53323,110.0,170.0,,,new,True,False,-0.01541,5,False,False,2,600
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89305,0.9,,1976.0,,new,True,False,-0.00295,99,False,False,2,600
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89181,0.9,,1880.0,,new,True,False,-0.00638,99,False,False,2,600
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89187,0.9,,1902.0,,new,True,False,-0.00638,99,False,False,2,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88076,0.9,,1860.0,0.89732,worsened,True,False,0.00961,99,False,False,2,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88021,0.9,,1880.0,0.89691,worsened,True,False,0.00961,99,False,False,2,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87807,0.9,,1902.0,0.89409,worsened,True,False,0.00961,99,False,False,2,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88782,0.9,,1940.0,,new,True,False,0.00961,99,False,False,2,600
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89437,0.9,,1931.0,,new,True,False,0.00304,99,False,False,2,600
-G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.055,1.05,,273.0,,new,True,False,,99,False,False,2,600
-B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05641,1.05,,273.0,,new,True,False,-0.0,99,False,False,2,700
-B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05521,1.05,,32.0,,new,True,False,0.00025,99,False,False,2,700
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.43231,110.0,170.0,,,new,True,False,-0.01551,5,False,False,2,700
-B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,112.01642,110.0,457.0,,,new,True,False,0.02504,2,False,False,2,700
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89175,0.9,,1976.0,,new,True,False,-0.00292,99,False,False,2,700
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88932,0.9,,1880.0,,new,True,False,-0.00633,99,False,False,2,700
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88951,0.9,,1902.0,,new,True,False,-0.00633,99,False,False,2,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.8778,0.9,,1860.0,0.89732,worsened,True,False,0.00953,99,False,False,2,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87722,0.9,,1880.0,0.89691,worsened,True,False,0.00953,99,False,False,2,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87521,0.9,,1902.0,0.89409,worsened,True,False,0.00953,99,False,False,2,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88516,0.9,,1940.0,,new,True,False,0.00953,99,False,False,2,700
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89295,0.9,,1931.0,,new,True,False,0.00301,99,False,False,2,700
-G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.06223,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,2,700
-G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05641,1.05,,273.0,,new,True,False,,99,False,False,2,700
-G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.05618,1.05,,273.0,,new,True,False,,99,False,False,2,700
-B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05779,1.05,,273.0,,new,True,False,-0.0,99,False,False,2,800
-B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05579,1.05,,32.0,,new,True,False,0.00025,99,False,False,2,800
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,115.35195,110.0,170.0,,,new,True,False,-0.01562,5,False,False,2,800
-B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,114.04684,110.0,457.0,,,new,True,False,0.02503,2,False,False,2,800
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89041,0.9,,1976.0,,new,True,False,-0.0029,99,False,False,2,800
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88673,0.9,,1880.0,,new,True,False,-0.00628,99,False,False,2,800
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88706,0.9,,1902.0,,new,True,False,-0.00628,99,False,False,2,800
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.87448,0.9,,1860.0,0.89732,worsened,True,False,0.00945,99,False,False,2,800
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ETOILE 0 (115 kV),0.89411,0.9,,1861.0,,new,True,False,0.00945,99,False,False,2,800
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87387,0.9,,1880.0,0.89691,worsened,True,False,0.00945,99,False,False,2,800
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.872,0.9,,1902.0,0.89409,worsened,True,False,0.00945,99,False,False,2,800
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88216,0.9,,1940.0,,new,True,False,0.00945,99,False,False,2,800
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,BUFFALO 0 (115 kV),0.87971,0.9,,1893.0,0.89081,worsened,True,False,0.00299,99,False,False,2,800
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.8915,0.9,,1931.0,,new,True,False,0.00299,99,False,False,2,800
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,TEAGUE 0 (115 kV),0.87147,0.9,,1971.0,0.8827,worsened,True,False,0.00299,99,False,False,2,800
-G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.06345,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,2,800
-G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05779,1.05,,273.0,,new,True,False,,99,False,False,2,800
-G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.05756,1.05,,273.0,,new,True,False,,99,False,False,2,800
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.06047,110.0,170.0,,,new,True,False,-0.01469,5,False,False,3,200
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.88301,110.0,170.0,,,new,True,False,-0.01484,5,False,False,3,300
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.75639,110.0,170.0,,,new,True,False,-0.01511,5,False,False,3,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88636,0.9,,1860.0,0.89732,worsened,True,False,0.00987,99,False,False,3,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88585,0.9,,1880.0,0.89691,worsened,True,False,0.00987,99,False,False,3,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88348,0.9,,1902.0,0.89409,worsened,True,False,0.00987,99,False,False,3,400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89287,0.9,,1940.0,,new,True,False,0.00987,99,False,False,3,400
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.64076,110.0,170.0,,,new,True,False,-0.01528,5,False,False,3,500
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89433,0.9,,1976.0,,new,True,False,-0.00298,99,False,False,3,500
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89424,0.9,,1880.0,,new,True,False,-0.00645,99,False,False,3,500
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89417,0.9,,1902.0,,new,True,False,-0.00645,99,False,False,3,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88362,0.9,,1860.0,0.89732,worsened,True,False,0.00972,99,False,False,3,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88309,0.9,,1880.0,0.89691,worsened,True,False,0.00972,99,False,False,3,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88083,0.9,,1902.0,0.89409,worsened,True,False,0.00972,99,False,False,3,500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.8904,0.9,,1940.0,,new,True,False,0.00972,99,False,False,3,500
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.53147,110.0,170.0,,,new,True,False,-0.01541,5,False,False,3,600
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89305,0.9,,1976.0,,new,True,False,-0.00295,99,False,False,3,600
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89181,0.9,,1880.0,,new,True,False,-0.00639,99,False,False,3,600
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89187,0.9,,1902.0,,new,True,False,-0.00639,99,False,False,3,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88076,0.9,,1860.0,0.89732,worsened,True,False,0.00961,99,False,False,3,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88021,0.9,,1880.0,0.89691,worsened,True,False,0.00961,99,False,False,3,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87807,0.9,,1902.0,0.89409,worsened,True,False,0.00961,99,False,False,3,600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88782,0.9,,1940.0,,new,True,False,0.00961,99,False,False,3,600
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89437,0.9,,1931.0,,new,True,False,0.00304,99,False,False,3,600
-B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05641,1.05,,273.0,,new,True,False,-0.0,99,False,False,3,700
-B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05521,1.05,,32.0,,new,True,False,0.00025,99,False,False,3,700
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.43047,110.0,170.0,,,new,True,False,-0.01551,5,False,False,3,700
-B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,112.01632,110.0,457.0,,,new,True,False,0.02504,2,False,False,3,700
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89175,0.9,,1976.0,,new,True,False,-0.00292,99,False,False,3,700
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88932,0.9,,1880.0,,new,True,False,-0.00633,99,False,False,3,700
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88951,0.9,,1902.0,,new,True,False,-0.00633,99,False,False,3,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.8778,0.9,,1860.0,0.89732,worsened,True,False,0.00953,99,False,False,3,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87722,0.9,,1880.0,0.89691,worsened,True,False,0.00953,99,False,False,3,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87521,0.9,,1902.0,0.89409,worsened,True,False,0.00953,99,False,False,3,700
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88516,0.9,,1940.0,,new,True,False,0.00953,99,False,False,3,700
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89295,0.9,,1931.0,,new,True,False,0.00301,99,False,False,3,700
-G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.06223,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,3,700
-G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05641,1.05,,273.0,,new,True,False,,99,False,False,3,700
-G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.05618,1.05,,273.0,,new,True,False,,99,False,False,3,700
-B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05779,1.05,,273.0,,new,True,False,-0.0,99,False,False,3,800
-B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05579,1.05,,32.0,,new,True,False,0.00025,99,False,False,3,800
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,115.34996,110.0,170.0,,,new,True,False,-0.01562,5,False,False,3,800
-B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,114.04669,110.0,457.0,,,new,True,False,0.02503,2,False,False,3,800
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89041,0.9,,1976.0,,new,True,False,-0.0029,99,False,False,3,800
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88673,0.9,,1880.0,,new,True,False,-0.00628,99,False,False,3,800
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88706,0.9,,1902.0,,new,True,False,-0.00628,99,False,False,3,800
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.87448,0.9,,1860.0,0.89732,worsened,True,False,0.00946,99,False,False,3,800
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ETOILE 0 (115 kV),0.89411,0.9,,1861.0,,new,True,False,0.00946,99,False,False,3,800
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87387,0.9,,1880.0,0.89691,worsened,True,False,0.00946,99,False,False,3,800
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87199,0.9,,1902.0,0.89409,worsened,True,False,0.00946,99,False,False,3,800
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88216,0.9,,1940.0,,new,True,False,0.00946,99,False,False,3,800
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,BUFFALO 0 (115 kV),0.8797,0.9,,1893.0,0.89081,worsened,True,False,0.00299,99,False,False,3,800
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89149,0.9,,1931.0,,new,True,False,0.00299,99,False,False,3,800
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,TEAGUE 0 (115 kV),0.87147,0.9,,1971.0,0.8827,worsened,True,False,0.00299,99,False,False,3,800
-G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.06344,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,3,800
-G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05779,1.05,,273.0,,new,True,False,,99,False,False,3,800
-G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.05756,1.05,,273.0,,new,True,False,,99,False,False,3,800
-B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05909,1.05,,273.0,,new,True,False,-0.0,99,False,False,3,900
-B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05634,1.05,,32.0,,new,True,False,0.00028,99,False,False,3,900
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,116.31763,110.0,170.0,,,new,True,False,-0.01576,5,False,False,3,900
-B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,116.07208,110.0,457.0,,,new,True,False,0.02504,2,False,False,3,900
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.88895,0.9,,1976.0,,new,True,False,-0.0029,99,False,False,3,900
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88391,0.9,,1880.0,,new,True,False,-0.00628,99,False,False,3,900
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88438,0.9,,1902.0,,new,True,False,-0.00628,99,False,False,3,900
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,ALTO 0 (115 kV),0.89455,0.9,,1940.0,,new,True,False,-0.00628,99,False,False,3,900
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.87075,0.9,,1860.0,0.89732,worsened,True,False,0.00945,99,False,False,3,900
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ETOILE 0 (115 kV),0.89058,0.9,,1861.0,,new,True,False,0.00945,99,False,False,3,900
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87011,0.9,,1880.0,0.89691,worsened,True,False,0.00945,99,False,False,3,900
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.86839,0.9,,1902.0,0.89409,worsened,True,False,0.00945,99,False,False,3,900
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.8788,0.9,,1940.0,,new,True,False,0.00945,99,False,False,3,900
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,BUFFALO 0 (115 kV),0.87808,0.9,,1893.0,0.89081,worsened,True,False,0.00298,99,False,False,3,900
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.8899,0.9,,1931.0,,new,True,False,0.00298,99,False,False,3,900
-B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,TEAGUE 0 (115 kV),0.86983,0.9,,1971.0,0.8827,worsened,True,False,0.00298,99,False,False,3,900
-G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.0646,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,3,900
-G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05909,1.05,,273.0,,new,True,False,,99,False,False,3,900
-G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,SANDERSON 0 (115 kV),1.05574,1.05,,11.0,,new,True,False,,99,False,False,3,900
-G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.05887,1.05,,273.0,,new,True,False,,99,False,False,3,900
+cid,label,vtype,element,value,limit,row,bus,ref_value,basis,counts,review_flag,dfax,hops,impact,impact_old_rule,impact_loss_alt,round,mw
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.05688,110.0,170.0,,,new,True,False,-0.01443,5,False,False,False,0,200
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.87215,110.0,170.0,,,new,True,False,-0.0146,5,False,False,False,0,300
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.06076,110.0,170.0,,,new,True,False,-0.01469,5,False,False,False,1,200
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.88542,110.0,170.0,,,new,True,False,-0.01485,5,False,False,False,1,300
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.76032,110.0,170.0,,,new,True,False,-0.01512,5,False,False,False,1,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88635,0.9,,1860.0,0.89732,worsened,True,False,0.00986,99,False,False,False,1,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88585,0.9,,1880.0,0.89691,worsened,True,False,0.00986,99,False,False,False,1,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88348,0.9,,1902.0,0.89409,worsened,True,False,0.00986,99,False,False,False,1,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89287,0.9,,1940.0,,new,True,False,0.00986,99,False,False,False,1,400
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.64669,110.0,170.0,,,new,True,False,-0.0153,5,False,False,False,1,500
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89432,0.9,,1976.0,,new,True,False,-0.00298,99,False,False,False,1,500
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89423,0.9,,1880.0,,new,True,False,-0.00645,99,False,False,False,1,500
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89417,0.9,,1902.0,,new,True,False,-0.00645,99,False,False,False,1,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88361,0.9,,1860.0,0.89732,worsened,True,False,0.0097,99,False,False,False,1,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88308,0.9,,1880.0,0.89691,worsened,True,False,0.0097,99,False,False,False,1,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88082,0.9,,1902.0,0.89409,worsened,True,False,0.0097,99,False,False,False,1,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89039,0.9,,1940.0,,new,True,False,0.0097,99,False,False,False,1,500
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05501,1.05,,273.0,,new,True,False,-0.0,99,False,False,False,1,600
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.53995,110.0,170.0,,,new,True,False,-0.01542,5,False,False,False,1,600
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89304,0.9,,1976.0,,new,True,False,-0.00295,99,False,False,False,1,600
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.8918,0.9,,1880.0,,new,True,False,-0.00638,99,False,False,False,1,600
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89186,0.9,,1902.0,,new,True,False,-0.00638,99,False,False,False,1,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88074,0.9,,1860.0,0.89732,worsened,True,False,0.0096,99,False,False,False,1,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88019,0.9,,1880.0,0.89691,worsened,True,False,0.0096,99,False,False,False,1,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87805,0.9,,1902.0,0.89409,worsened,True,False,0.0096,99,False,False,False,1,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88781,0.9,,1940.0,,new,True,False,0.0096,99,False,False,False,1,600
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89436,0.9,,1931.0,,new,True,False,0.00303,99,False,False,False,1,600
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05501,1.05,,273.0,,new,True,False,,99,False,False,False,1,600
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05642,1.05,,273.0,,new,True,False,-0.0,99,False,False,False,1,700
+B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05522,1.05,,32.0,,new,True,False,0.00025,99,False,False,False,1,700
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.44252,110.0,170.0,,,new,True,False,-0.01552,5,False,False,False,1,700
+B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,111.92627,110.0,457.0,,,new,True,False,0.02504,2,False,False,False,1,700
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89173,0.9,,1976.0,,new,True,False,-0.00292,99,False,False,False,1,700
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88929,0.9,,1880.0,,new,True,False,-0.00632,99,False,False,False,1,700
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88948,0.9,,1902.0,,new,True,False,-0.00632,99,False,False,False,1,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.87777,0.9,,1860.0,0.89732,worsened,True,False,0.00952,99,False,False,False,1,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87719,0.9,,1880.0,0.89691,worsened,True,False,0.00952,99,False,False,False,1,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87518,0.9,,1902.0,0.89409,worsened,True,False,0.00952,99,False,False,False,1,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88513,0.9,,1940.0,,new,True,False,0.00952,99,False,False,False,1,700
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89294,0.9,,1931.0,,new,True,False,0.00301,99,False,False,False,1,700
+G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.06224,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,False,1,700
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05642,1.05,,273.0,,new,True,False,,99,False,False,False,1,700
+G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.0562,1.05,,273.0,,new,True,False,,99,False,False,False,1,700
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.06067,110.0,170.0,,,new,True,False,-0.01469,5,False,False,False,2,200
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.8846,110.0,170.0,,,new,True,False,-0.01484,5,False,False,False,2,300
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.75816,110.0,170.0,,,new,True,False,-0.01511,5,False,False,False,2,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88636,0.9,,1860.0,0.89732,worsened,True,False,0.00986,99,False,False,False,2,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88585,0.9,,1880.0,0.89691,worsened,True,False,0.00986,99,False,False,False,2,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88348,0.9,,1902.0,0.89409,worsened,True,False,0.00986,99,False,False,False,2,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89288,0.9,,1940.0,,new,True,False,0.00986,99,False,False,False,2,400
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.64253,110.0,170.0,,,new,True,False,-0.01529,5,False,False,False,2,500
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89433,0.9,,1976.0,,new,True,False,-0.00298,99,False,False,False,2,500
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89424,0.9,,1880.0,,new,True,False,-0.00645,99,False,False,False,2,500
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89417,0.9,,1902.0,,new,True,False,-0.00645,99,False,False,False,2,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88362,0.9,,1860.0,0.89732,worsened,True,False,0.00971,99,False,False,False,2,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88309,0.9,,1880.0,0.89691,worsened,True,False,0.00971,99,False,False,False,2,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88083,0.9,,1902.0,0.89409,worsened,True,False,0.00971,99,False,False,False,2,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.8904,0.9,,1940.0,,new,True,False,0.00971,99,False,False,False,2,500
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.055,1.05,,273.0,,new,True,False,-0.0,99,False,False,False,2,600
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.53323,110.0,170.0,,,new,True,False,-0.01541,5,False,False,False,2,600
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89305,0.9,,1976.0,,new,True,False,-0.00295,99,False,False,False,2,600
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89181,0.9,,1880.0,,new,True,False,-0.00638,99,False,False,False,2,600
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89187,0.9,,1902.0,,new,True,False,-0.00638,99,False,False,False,2,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88076,0.9,,1860.0,0.89732,worsened,True,False,0.00961,99,False,False,False,2,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88021,0.9,,1880.0,0.89691,worsened,True,False,0.00961,99,False,False,False,2,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87807,0.9,,1902.0,0.89409,worsened,True,False,0.00961,99,False,False,False,2,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88782,0.9,,1940.0,,new,True,False,0.00961,99,False,False,False,2,600
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89437,0.9,,1931.0,,new,True,False,0.00304,99,False,False,False,2,600
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.055,1.05,,273.0,,new,True,False,,99,False,False,False,2,600
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05641,1.05,,273.0,,new,True,False,-0.0,99,False,False,False,2,700
+B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05521,1.05,,32.0,,new,True,False,0.00025,99,False,False,False,2,700
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.43231,110.0,170.0,,,new,True,False,-0.01551,5,False,False,False,2,700
+B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,112.01642,110.0,457.0,,,new,True,False,0.02504,2,False,False,False,2,700
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89175,0.9,,1976.0,,new,True,False,-0.00292,99,False,False,False,2,700
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88932,0.9,,1880.0,,new,True,False,-0.00633,99,False,False,False,2,700
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88951,0.9,,1902.0,,new,True,False,-0.00633,99,False,False,False,2,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.8778,0.9,,1860.0,0.89732,worsened,True,False,0.00953,99,False,False,False,2,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87722,0.9,,1880.0,0.89691,worsened,True,False,0.00953,99,False,False,False,2,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87521,0.9,,1902.0,0.89409,worsened,True,False,0.00953,99,False,False,False,2,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88516,0.9,,1940.0,,new,True,False,0.00953,99,False,False,False,2,700
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89295,0.9,,1931.0,,new,True,False,0.00301,99,False,False,False,2,700
+G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.06223,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,False,2,700
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05641,1.05,,273.0,,new,True,False,,99,False,False,False,2,700
+G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.05618,1.05,,273.0,,new,True,False,,99,False,False,False,2,700
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05779,1.05,,273.0,,new,True,False,-0.0,99,False,False,False,2,800
+B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05579,1.05,,32.0,,new,True,False,0.00025,99,False,False,False,2,800
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,115.35195,110.0,170.0,,,new,True,False,-0.01562,5,False,False,False,2,800
+B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,114.04684,110.0,457.0,,,new,True,False,0.02503,2,False,False,False,2,800
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89041,0.9,,1976.0,,new,True,False,-0.0029,99,False,False,False,2,800
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88673,0.9,,1880.0,,new,True,False,-0.00628,99,False,False,False,2,800
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88706,0.9,,1902.0,,new,True,False,-0.00628,99,False,False,False,2,800
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.87448,0.9,,1860.0,0.89732,worsened,True,False,0.00945,99,False,False,False,2,800
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ETOILE 0 (115 kV),0.89411,0.9,,1861.0,,new,True,False,0.00945,99,False,False,False,2,800
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87387,0.9,,1880.0,0.89691,worsened,True,False,0.00945,99,False,False,False,2,800
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.872,0.9,,1902.0,0.89409,worsened,True,False,0.00945,99,False,False,False,2,800
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88216,0.9,,1940.0,,new,True,False,0.00945,99,False,False,False,2,800
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,BUFFALO 0 (115 kV),0.87971,0.9,,1893.0,0.89081,worsened,True,False,0.00299,99,False,False,False,2,800
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.8915,0.9,,1931.0,,new,True,False,0.00299,99,False,False,False,2,800
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,TEAGUE 0 (115 kV),0.87147,0.9,,1971.0,0.8827,worsened,True,False,0.00299,99,False,False,False,2,800
+G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.06345,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,False,2,800
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05779,1.05,,273.0,,new,True,False,,99,False,False,False,2,800
+G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.05756,1.05,,273.0,,new,True,False,,99,False,False,False,2,800
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.06047,110.0,170.0,,,new,True,False,-0.01469,5,False,False,False,3,200
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.88301,110.0,170.0,,,new,True,False,-0.01484,5,False,False,False,3,300
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.75639,110.0,170.0,,,new,True,False,-0.01511,5,False,False,False,3,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88636,0.9,,1860.0,0.89732,worsened,True,False,0.00987,99,False,False,False,3,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88585,0.9,,1880.0,0.89691,worsened,True,False,0.00987,99,False,False,False,3,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88348,0.9,,1902.0,0.89409,worsened,True,False,0.00987,99,False,False,False,3,400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89287,0.9,,1940.0,,new,True,False,0.00987,99,False,False,False,3,400
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.64076,110.0,170.0,,,new,True,False,-0.01528,5,False,False,False,3,500
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89433,0.9,,1976.0,,new,True,False,-0.00298,99,False,False,False,3,500
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89424,0.9,,1880.0,,new,True,False,-0.00645,99,False,False,False,3,500
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89417,0.9,,1902.0,,new,True,False,-0.00645,99,False,False,False,3,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88362,0.9,,1860.0,0.89732,worsened,True,False,0.00972,99,False,False,False,3,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88309,0.9,,1880.0,0.89691,worsened,True,False,0.00972,99,False,False,False,3,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88083,0.9,,1902.0,0.89409,worsened,True,False,0.00972,99,False,False,False,3,500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.8904,0.9,,1940.0,,new,True,False,0.00972,99,False,False,False,3,500
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.53147,110.0,170.0,,,new,True,False,-0.01541,5,False,False,False,3,600
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89305,0.9,,1976.0,,new,True,False,-0.00295,99,False,False,False,3,600
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89181,0.9,,1880.0,,new,True,False,-0.00639,99,False,False,False,3,600
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89187,0.9,,1902.0,,new,True,False,-0.00639,99,False,False,False,3,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88076,0.9,,1860.0,0.89732,worsened,True,False,0.00961,99,False,False,False,3,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88021,0.9,,1880.0,0.89691,worsened,True,False,0.00961,99,False,False,False,3,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87807,0.9,,1902.0,0.89409,worsened,True,False,0.00961,99,False,False,False,3,600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88782,0.9,,1940.0,,new,True,False,0.00961,99,False,False,False,3,600
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89437,0.9,,1931.0,,new,True,False,0.00304,99,False,False,False,3,600
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05641,1.05,,273.0,,new,True,False,-0.0,99,False,False,False,3,700
+B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05521,1.05,,32.0,,new,True,False,0.00025,99,False,False,False,3,700
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.43047,110.0,170.0,,,new,True,False,-0.01551,5,False,False,False,3,700
+B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,112.01632,110.0,457.0,,,new,True,False,0.02504,2,False,False,False,3,700
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89175,0.9,,1976.0,,new,True,False,-0.00292,99,False,False,False,3,700
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88932,0.9,,1880.0,,new,True,False,-0.00633,99,False,False,False,3,700
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88951,0.9,,1902.0,,new,True,False,-0.00633,99,False,False,False,3,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.8778,0.9,,1860.0,0.89732,worsened,True,False,0.00953,99,False,False,False,3,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87722,0.9,,1880.0,0.89691,worsened,True,False,0.00953,99,False,False,False,3,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87521,0.9,,1902.0,0.89409,worsened,True,False,0.00953,99,False,False,False,3,700
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88516,0.9,,1940.0,,new,True,False,0.00953,99,False,False,False,3,700
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89295,0.9,,1931.0,,new,True,False,0.00301,99,False,False,False,3,700
+G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.06223,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,False,3,700
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05641,1.05,,273.0,,new,True,False,,99,False,False,False,3,700
+G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.05618,1.05,,273.0,,new,True,False,,99,False,False,False,3,700
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05779,1.05,,273.0,,new,True,False,-0.0,99,False,False,False,3,800
+B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05579,1.05,,32.0,,new,True,False,0.00025,99,False,False,False,3,800
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,115.34996,110.0,170.0,,,new,True,False,-0.01562,5,False,False,False,3,800
+B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,114.04669,110.0,457.0,,,new,True,False,0.02503,2,False,False,False,3,800
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89041,0.9,,1976.0,,new,True,False,-0.0029,99,False,False,False,3,800
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88673,0.9,,1880.0,,new,True,False,-0.00628,99,False,False,False,3,800
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88706,0.9,,1902.0,,new,True,False,-0.00628,99,False,False,False,3,800
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.87448,0.9,,1860.0,0.89732,worsened,True,False,0.00946,99,False,False,False,3,800
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ETOILE 0 (115 kV),0.89411,0.9,,1861.0,,new,True,False,0.00946,99,False,False,False,3,800
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87387,0.9,,1880.0,0.89691,worsened,True,False,0.00946,99,False,False,False,3,800
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87199,0.9,,1902.0,0.89409,worsened,True,False,0.00946,99,False,False,False,3,800
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88216,0.9,,1940.0,,new,True,False,0.00946,99,False,False,False,3,800
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,BUFFALO 0 (115 kV),0.8797,0.9,,1893.0,0.89081,worsened,True,False,0.00299,99,False,False,False,3,800
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.89149,0.9,,1931.0,,new,True,False,0.00299,99,False,False,False,3,800
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,TEAGUE 0 (115 kV),0.87147,0.9,,1971.0,0.8827,worsened,True,False,0.00299,99,False,False,False,3,800
+G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.06344,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,False,3,800
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05779,1.05,,273.0,,new,True,False,,99,False,False,False,3,800
+G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.05756,1.05,,273.0,,new,True,False,,99,False,False,False,3,800
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05909,1.05,,273.0,,new,True,False,-0.0,99,False,False,False,3,900
+B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,high_v,MCCAMEY 1 1 (230 kV),1.05634,1.05,,32.0,,new,True,False,0.00028,99,False,False,False,3,900
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,116.31763,110.0,170.0,,,new,True,False,-0.01576,5,False,False,False,3,900
+B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,116.07208,110.0,457.0,,,new,True,False,0.02504,2,False,False,False,3,900
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.88895,0.9,,1976.0,,new,True,False,-0.0029,99,False,False,False,3,900
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88391,0.9,,1880.0,,new,True,False,-0.00628,99,False,False,False,3,900
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88438,0.9,,1902.0,,new,True,False,-0.00628,99,False,False,False,3,900
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,ALTO 0 (115 kV),0.89455,0.9,,1940.0,,new,True,False,-0.00628,99,False,False,False,3,900
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.87075,0.9,,1860.0,0.89732,worsened,True,False,0.00945,99,False,False,False,3,900
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ETOILE 0 (115 kV),0.89058,0.9,,1861.0,,new,True,False,0.00945,99,False,False,False,3,900
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.87011,0.9,,1880.0,0.89691,worsened,True,False,0.00945,99,False,False,False,3,900
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.86839,0.9,,1902.0,0.89409,worsened,True,False,0.00945,99,False,False,False,3,900
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.8788,0.9,,1940.0,,new,True,False,0.00945,99,False,False,False,3,900
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,BUFFALO 0 (115 kV),0.87808,0.9,,1893.0,0.89081,worsened,True,False,0.00298,99,False,False,False,3,900
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,OAKWOOD 0 (115 kV),0.8899,0.9,,1931.0,,new,True,False,0.00298,99,False,False,False,3,900
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,TEAGUE 0 (115 kV),0.86983,0.9,,1971.0,0.8827,worsened,True,False,0.00298,99,False,False,False,3,900
+G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,DEL RIO 0 (230 kV),1.0646,1.05,,273.0,1.05202,worsened,True,False,,99,False,False,False,3,900
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,DEL RIO 0 (230 kV),1.05909,1.05,,273.0,,new,True,False,,99,False,False,False,3,900
+G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,SANDERSON 0 (115 kV),1.05574,1.05,,11.0,,new,True,False,,99,False,False,False,3,900
+G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,DEL RIO 0 (230 kV),1.05887,1.05,,273.0,,new,True,False,,99,False,False,False,3,900

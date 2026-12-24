@@ -1,149 +1,149 @@
-cid,label,vtype,element,value,limit,row,bus,ref_value,basis,counts,review_flag,dfax,hops,impact,impact_old_rule,round,mw
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.34,110.0,170.0,,,new,True,False,-0.00753,99,False,False,0,400
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.84857,110.0,170.0,,,new,True,False,-0.00769,99,False,False,0,500
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.3583,110.0,170.0,,,new,True,False,-0.0078,99,False,False,0,600
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.8734,110.0,170.0,,,new,True,False,-0.00789,99,False,False,0,700
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.40879,110.0,170.0,,,new,True,False,-0.008,99,False,False,0,800
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.96676,110.0,170.0,,,new,True,False,-0.00813,99,False,False,0,900
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.52859,110.0,170.0,,,new,True,False,-0.00823,99,False,False,0,1000
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.8949,0.9,,844.0,,new,True,False,-0.0017,99,False,False,0,1000
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.19111,110.0,1721.0,,,new,True,False,-0.01656,3,False,False,0,1000
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.19111,110.0,1720.0,,,new,True,False,-0.01656,3,False,False,0,1000
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89465,0.9,,1940.0,,new,True,False,0.00167,99,False,False,0,1000
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.3394,110.0,170.0,,,new,True,False,-0.00753,99,False,False,1,400
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.84777,110.0,170.0,,,new,True,False,-0.00769,99,False,False,1,500
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.35729,110.0,170.0,,,new,True,False,-0.0078,99,False,False,1,600
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.8721,110.0,170.0,,,new,True,False,-0.00789,99,False,False,1,700
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.4071,110.0,170.0,,,new,True,False,-0.008,99,False,False,1,800
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.96473,110.0,170.0,,,new,True,False,-0.00812,99,False,False,1,900
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.52615,110.0,170.0,,,new,True,False,-0.00823,99,False,False,1,1000
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89494,0.9,,844.0,,new,True,False,-0.0017,99,False,False,1,1000
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.19442,110.0,1721.0,,,new,True,False,-0.01656,3,False,False,1,1000
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.19442,110.0,1720.0,,,new,True,False,-0.01656,3,False,False,1,1000
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89465,0.9,,1940.0,,new,True,False,0.00167,99,False,False,1,1000
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.09454,110.0,170.0,,,new,True,False,-0.00833,99,False,False,1,1100
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89399,0.9,,844.0,,new,True,False,-0.00173,99,False,False,1,1100
-B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,110.02702,110.0,1608.0,,,new,True,False,-0.02,99,False,False,1,1100
-B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,110.02702,110.0,1607.0,,,new,True,False,-0.02,99,False,False,1,1100
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.92257,110.0,1721.0,,,new,True,False,-0.01659,3,False,False,1,1100
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.92257,110.0,1720.0,,,new,True,False,-0.01659,3,False,False,1,1100
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88682,0.9,,1880.0,0.89691,worsened,True,False,0.00168,99,False,False,1,1100
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89372,0.9,,1940.0,,new,True,False,0.00168,99,False,False,1,1100
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.33676,110.0,170.0,,,new,True,False,-0.00752,99,False,False,2,400
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.84473,110.0,170.0,,,new,True,False,-0.00768,99,False,False,2,500
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.35381,110.0,170.0,,,new,True,False,-0.00779,99,False,False,2,600
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.86805,110.0,170.0,,,new,True,False,-0.00788,99,False,False,2,700
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.40224,110.0,170.0,,,new,True,False,-0.00799,99,False,False,2,800
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.95928,110.0,170.0,,,new,True,False,-0.00811,99,False,False,2,900
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.51997,110.0,170.0,,,new,True,False,-0.00822,99,False,False,2,1000
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.18365,110.0,1721.0,,,new,True,False,-0.01656,3,False,False,2,1000
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.18365,110.0,1720.0,,,new,True,False,-0.01656,3,False,False,2,1000
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89466,0.9,,1940.0,,new,True,False,0.00168,99,False,False,2,1000
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.08769,110.0,170.0,,,new,True,False,-0.00832,99,False,False,2,1100
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89407,0.9,,844.0,,new,True,False,-0.00172,99,False,False,2,1100
-B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,110.03155,110.0,1608.0,,,new,True,False,-0.02001,99,False,False,2,1100
-B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,110.03155,110.0,1607.0,,,new,True,False,-0.02001,99,False,False,2,1100
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.91089,110.0,1721.0,,,new,True,False,-0.01659,3,False,False,2,1100
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.91089,110.0,1720.0,,,new,True,False,-0.01659,3,False,False,2,1100
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88684,0.9,,1880.0,0.89691,worsened,True,False,0.00169,99,False,False,2,1100
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89374,0.9,,1940.0,,new,True,False,0.00169,99,False,False,2,1100
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.6569,110.0,170.0,,,new,True,False,-0.0084,99,False,False,2,1200
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89309,0.9,,844.0,,new,True,False,-0.00174,99,False,False,2,1200
-B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,110.72814,110.0,1608.0,,,new,True,False,-0.01998,99,False,False,2,1200
-B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,110.72814,110.0,1607.0,,,new,True,False,-0.01998,99,False,False,2,1200
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,111.64371,110.0,1721.0,,,new,True,False,-0.01661,3,False,False,2,1200
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,111.64371,110.0,1720.0,,,new,True,False,-0.01661,3,False,False,2,1200
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88629,0.9,,1860.0,0.89732,worsened,True,False,0.0017,99,False,False,2,1200
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88578,0.9,,1880.0,0.89691,worsened,True,False,0.0017,99,False,False,2,1200
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88341,0.9,,1902.0,0.89409,worsened,True,False,0.0017,99,False,False,2,1200
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89279,0.9,,1940.0,,new,True,False,0.0017,99,False,False,2,1200
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.33416,110.0,170.0,,,new,True,False,-0.00751,99,False,False,3,400
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.84189,110.0,170.0,,,new,True,False,-0.00767,99,False,False,3,500
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.35072,110.0,170.0,,,new,True,False,-0.00778,99,False,False,3,600
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.86461,110.0,170.0,,,new,True,False,-0.00787,99,False,False,3,700
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.39828,110.0,170.0,,,new,True,False,-0.00798,99,False,False,3,800
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.95499,110.0,170.0,,,new,True,False,-0.00811,99,False,False,3,900
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.51527,110.0,170.0,,,new,True,False,-0.00821,99,False,False,3,1000
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.15141,110.0,1721.0,,,new,True,False,-0.01656,3,False,False,3,1000
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.15141,110.0,1720.0,,,new,True,False,-0.01656,3,False,False,3,1000
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89468,0.9,,1940.0,,new,True,False,0.00168,99,False,False,3,1000
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.08262,110.0,170.0,,,new,True,False,-0.00831,99,False,False,3,1100
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89416,0.9,,844.0,,new,True,False,-0.00172,99,False,False,3,1100
-B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,110.03744,110.0,1608.0,,,new,True,False,-0.02001,99,False,False,3,1100
-B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,110.03744,110.0,1607.0,,,new,True,False,-0.02001,99,False,False,3,1100
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.87781,110.0,1721.0,,,new,True,False,-0.01659,3,False,False,3,1100
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.87781,110.0,1720.0,,,new,True,False,-0.01659,3,False,False,3,1100
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88686,0.9,,1880.0,0.89691,worsened,True,False,0.00169,99,False,False,3,1100
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89376,0.9,,1940.0,,new,True,False,0.00169,99,False,False,3,1100
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.65144,110.0,170.0,,,new,True,False,-0.0084,99,False,False,3,1200
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89318,0.9,,844.0,,new,True,False,-0.00174,99,False,False,3,1200
-B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,110.73412,110.0,1608.0,,,new,True,False,-0.01998,99,False,False,3,1200
-B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,110.73412,110.0,1607.0,,,new,True,False,-0.01998,99,False,False,3,1200
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,111.6097,110.0,1721.0,,,new,True,False,-0.01661,3,False,False,3,1200
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,111.6097,110.0,1720.0,,,new,True,False,-0.01661,3,False,False,3,1200
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88631,0.9,,1860.0,0.89732,worsened,True,False,0.0017,99,False,False,3,1200
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.8858,0.9,,1880.0,0.89691,worsened,True,False,0.0017,99,False,False,3,1200
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88343,0.9,,1902.0,0.89409,worsened,True,False,0.0017,99,False,False,3,1200
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89281,0.9,,1940.0,,new,True,False,0.0017,99,False,False,3,1200
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,115.22175,110.0,170.0,,,new,True,False,-0.00847,99,False,False,3,1300
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89216,0.9,,844.0,,new,True,False,-0.00176,99,False,False,3,1300
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 3 0 (161 kV),0.89488,0.9,,1025.0,,new,True,False,-0.00176,99,False,False,3,1300
-B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,111.427,110.0,1608.0,,,new,True,False,-0.01996,99,False,False,3,1300
-B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,111.427,110.0,1607.0,,,new,True,False,-0.01996,99,False,False,3,1300
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,112.34772,110.0,1721.0,,,new,True,False,-0.01663,3,False,False,3,1300
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,112.34772,110.0,1720.0,,,new,True,False,-0.01663,3,False,False,3,1300
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88524,0.9,,1860.0,0.89732,worsened,True,False,0.00171,99,False,False,3,1300
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88472,0.9,,1880.0,0.89691,worsened,True,False,0.00171,99,False,False,3,1300
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88239,0.9,,1902.0,0.89409,worsened,True,False,0.00171,99,False,False,3,1300
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89184,0.9,,1940.0,,new,True,False,0.00171,99,False,False,3,1300
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,115.7945,110.0,170.0,,,new,True,False,-0.00853,99,False,False,3,1400
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89111,0.9,,844.0,,new,True,False,-0.00177,99,False,False,3,1400
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 3 0 (161 kV),0.8939,0.9,,1025.0,,new,True,False,-0.00177,99,False,False,3,1400
-B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,112.11459,110.0,1608.0,,,new,True,False,-0.01993,99,False,False,3,1400
-B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,112.11459,110.0,1607.0,,,new,True,False,-0.01993,99,False,False,3,1400
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,113.09306,110.0,1721.0,,,new,True,False,-0.01665,3,False,False,3,1400
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,113.09306,110.0,1720.0,,,new,True,False,-0.01665,3,False,False,3,1400
-B1954,Open AUSTIN 8 0 - AUSTIN 9 0 ckt 1,thermal,AUSTIN 24 0 - AUSTIN 9 0 ckt 1,110.28489,110.0,2065.0,,,new,True,False,0.00453,4,False,False,3,1400
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89485,0.9,,1976.0,,new,True,False,-0.00062,99,False,False,3,1400
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89477,0.9,,1880.0,,new,True,False,-0.00116,99,False,False,3,1400
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89467,0.9,,1902.0,,new,True,False,-0.00116,99,False,False,3,1400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88416,0.9,,1860.0,0.89732,worsened,True,False,0.00171,99,False,False,3,1400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88363,0.9,,1880.0,0.89691,worsened,True,False,0.00171,99,False,False,3,1400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88135,0.9,,1902.0,0.89409,worsened,True,False,0.00171,99,False,False,3,1400
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89085,0.9,,1940.0,,new,True,False,0.00171,99,False,False,3,1400
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,116.3678,110.0,170.0,,,new,True,False,-0.00859,99,False,False,3,1500
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 2 0 (161 kV),0.8942,0.9,,842.0,,new,True,False,-0.00179,99,False,False,3,1500
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89002,0.9,,844.0,,new,True,False,-0.00179,99,False,False,3,1500
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 3 0 (161 kV),0.89289,0.9,,1025.0,,new,True,False,-0.00179,99,False,False,3,1500
-B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,112.79918,110.0,1608.0,,,new,True,False,-0.01991,99,False,False,3,1500
-B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,112.79918,110.0,1607.0,,,new,True,False,-0.01991,99,False,False,3,1500
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,113.84605,110.0,1721.0,,,new,True,False,-0.01666,3,False,False,3,1500
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,113.84605,110.0,1720.0,,,new,True,False,-0.01666,3,False,False,3,1500
-B1954,Open AUSTIN 8 0 - AUSTIN 9 0 ckt 1,thermal,AUSTIN 24 0 - AUSTIN 9 0 ckt 1,110.8047,110.0,2065.0,,,new,True,False,0.00454,4,False,False,3,1500
-B2060,Open AUSTIN 24 0 - AUSTIN 27 1 ckt 1,thermal,AUSTIN 24 0 - AUSTIN 27 1 ckt 2,110.20502,110.0,2060.0,,,new,True,False,-0.01196,3,False,False,3,1500
-B2061,Open AUSTIN 24 0 - AUSTIN 27 1 ckt 2,thermal,AUSTIN 24 0 - AUSTIN 27 1 ckt 1,110.20502,110.0,2059.0,,,new,True,False,-0.01196,3,False,False,3,1500
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89437,0.9,,1976.0,,new,True,False,-0.00062,99,False,False,3,1500
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89381,0.9,,1880.0,,new,True,False,-0.00116,99,False,False,3,1500
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89377,0.9,,1902.0,,new,True,False,-0.00116,99,False,False,3,1500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88304,0.9,,1860.0,0.89732,worsened,True,False,0.00172,99,False,False,3,1500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.8825,0.9,,1880.0,0.89691,worsened,True,False,0.00172,99,False,False,3,1500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88026,0.9,,1902.0,0.89409,worsened,True,False,0.00172,99,False,False,3,1500
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88984,0.9,,1940.0,,new,True,False,0.00172,99,False,False,3,1500
-B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,116.9426,110.0,170.0,,,new,True,False,-0.00864,99,False,False,3,1600
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 2 0 (161 kV),0.89302,0.9,,842.0,,new,True,False,-0.0018,99,False,False,3,1600
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.88889,0.9,,844.0,,new,True,False,-0.0018,99,False,False,3,1600
-B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 3 0 (161 kV),0.89183,0.9,,1025.0,,new,True,False,-0.0018,99,False,False,3,1600
-B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,113.48117,110.0,1608.0,,,new,True,False,-0.01989,99,False,False,3,1600
-B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,113.48117,110.0,1607.0,,,new,True,False,-0.01989,99,False,False,3,1600
-B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,114.60556,110.0,1721.0,,,new,True,False,-0.01668,3,False,False,3,1600
-B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,114.60556,110.0,1720.0,,,new,True,False,-0.01668,3,False,False,3,1600
-B1954,Open AUSTIN 8 0 - AUSTIN 9 0 ckt 1,thermal,AUSTIN 24 0 - AUSTIN 9 0 ckt 1,111.32869,110.0,2065.0,,,new,True,False,0.00455,4,False,False,3,1600
-B2060,Open AUSTIN 24 0 - AUSTIN 27 1 ckt 1,thermal,AUSTIN 24 0 - AUSTIN 27 1 ckt 2,110.77475,110.0,2060.0,,,new,True,False,-0.01197,3,False,False,3,1600
-B2061,Open AUSTIN 24 0 - AUSTIN 27 1 ckt 2,thermal,AUSTIN 24 0 - AUSTIN 27 1 ckt 1,110.77475,110.0,2059.0,,,new,True,False,-0.01197,3,False,False,3,1600
-B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89388,0.9,,1976.0,,new,True,False,-0.00062,99,False,False,3,1600
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89286,0.9,,1880.0,,new,True,False,-0.00117,99,False,False,3,1600
-B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89286,0.9,,1902.0,,new,True,False,-0.00117,99,False,False,3,1600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88191,0.9,,1860.0,0.89732,worsened,True,False,0.00172,99,False,False,3,1600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88136,0.9,,1880.0,0.89691,worsened,True,False,0.00172,99,False,False,3,1600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87917,0.9,,1902.0,0.89409,worsened,True,False,0.00172,99,False,False,3,1600
-B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88882,0.9,,1940.0,,new,True,False,0.00172,99,False,False,3,1600
+cid,label,vtype,element,value,limit,row,bus,ref_value,basis,counts,review_flag,dfax,hops,impact,impact_old_rule,impact_loss_alt,round,mw
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.34,110.0,170.0,,,new,True,False,-0.00753,99,False,False,False,0,400
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.84857,110.0,170.0,,,new,True,False,-0.00769,99,False,False,False,0,500
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.3583,110.0,170.0,,,new,True,False,-0.0078,99,False,False,False,0,600
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.8734,110.0,170.0,,,new,True,False,-0.00789,99,False,False,False,0,700
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.40879,110.0,170.0,,,new,True,False,-0.008,99,False,False,False,0,800
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.96676,110.0,170.0,,,new,True,False,-0.00813,99,False,False,False,0,900
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.52859,110.0,170.0,,,new,True,False,-0.00823,99,False,False,False,0,1000
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.8949,0.9,,844.0,,new,True,False,-0.0017,99,False,False,False,0,1000
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.19111,110.0,1721.0,,,new,True,False,-0.01656,3,False,False,False,0,1000
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.19111,110.0,1720.0,,,new,True,False,-0.01656,3,False,False,False,0,1000
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89465,0.9,,1940.0,,new,True,False,0.00167,99,False,False,False,0,1000
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.3394,110.0,170.0,,,new,True,False,-0.00753,99,False,False,False,1,400
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.84777,110.0,170.0,,,new,True,False,-0.00769,99,False,False,False,1,500
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.35729,110.0,170.0,,,new,True,False,-0.0078,99,False,False,False,1,600
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.8721,110.0,170.0,,,new,True,False,-0.00789,99,False,False,False,1,700
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.4071,110.0,170.0,,,new,True,False,-0.008,99,False,False,False,1,800
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.96473,110.0,170.0,,,new,True,False,-0.00812,99,False,False,False,1,900
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.52615,110.0,170.0,,,new,True,False,-0.00823,99,False,False,False,1,1000
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89494,0.9,,844.0,,new,True,False,-0.0017,99,False,False,False,1,1000
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.19442,110.0,1721.0,,,new,True,False,-0.01656,3,False,False,False,1,1000
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.19442,110.0,1720.0,,,new,True,False,-0.01656,3,False,False,False,1,1000
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89465,0.9,,1940.0,,new,True,False,0.00167,99,False,False,False,1,1000
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.09454,110.0,170.0,,,new,True,False,-0.00833,99,False,False,False,1,1100
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89399,0.9,,844.0,,new,True,False,-0.00173,99,False,False,False,1,1100
+B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,110.02702,110.0,1608.0,,,new,True,False,-0.02,99,False,False,False,1,1100
+B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,110.02702,110.0,1607.0,,,new,True,False,-0.02,99,False,False,False,1,1100
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.92257,110.0,1721.0,,,new,True,False,-0.01659,3,False,False,False,1,1100
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.92257,110.0,1720.0,,,new,True,False,-0.01659,3,False,False,False,1,1100
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88682,0.9,,1880.0,0.89691,worsened,True,False,0.00168,99,False,False,False,1,1100
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89372,0.9,,1940.0,,new,True,False,0.00168,99,False,False,False,1,1100
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.33676,110.0,170.0,,,new,True,False,-0.00752,99,False,False,False,2,400
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.84473,110.0,170.0,,,new,True,False,-0.00768,99,False,False,False,2,500
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.35381,110.0,170.0,,,new,True,False,-0.00779,99,False,False,False,2,600
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.86805,110.0,170.0,,,new,True,False,-0.00788,99,False,False,False,2,700
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.40224,110.0,170.0,,,new,True,False,-0.00799,99,False,False,False,2,800
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.95928,110.0,170.0,,,new,True,False,-0.00811,99,False,False,False,2,900
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.51997,110.0,170.0,,,new,True,False,-0.00822,99,False,False,False,2,1000
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.18365,110.0,1721.0,,,new,True,False,-0.01656,3,False,False,False,2,1000
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.18365,110.0,1720.0,,,new,True,False,-0.01656,3,False,False,False,2,1000
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89466,0.9,,1940.0,,new,True,False,0.00168,99,False,False,False,2,1000
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.08769,110.0,170.0,,,new,True,False,-0.00832,99,False,False,False,2,1100
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89407,0.9,,844.0,,new,True,False,-0.00172,99,False,False,False,2,1100
+B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,110.03155,110.0,1608.0,,,new,True,False,-0.02001,99,False,False,False,2,1100
+B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,110.03155,110.0,1607.0,,,new,True,False,-0.02001,99,False,False,False,2,1100
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.91089,110.0,1721.0,,,new,True,False,-0.01659,3,False,False,False,2,1100
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.91089,110.0,1720.0,,,new,True,False,-0.01659,3,False,False,False,2,1100
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88684,0.9,,1880.0,0.89691,worsened,True,False,0.00169,99,False,False,False,2,1100
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89374,0.9,,1940.0,,new,True,False,0.00169,99,False,False,False,2,1100
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.6569,110.0,170.0,,,new,True,False,-0.0084,99,False,False,False,2,1200
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89309,0.9,,844.0,,new,True,False,-0.00174,99,False,False,False,2,1200
+B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,110.72814,110.0,1608.0,,,new,True,False,-0.01998,99,False,False,False,2,1200
+B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,110.72814,110.0,1607.0,,,new,True,False,-0.01998,99,False,False,False,2,1200
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,111.64371,110.0,1721.0,,,new,True,False,-0.01661,3,False,False,False,2,1200
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,111.64371,110.0,1720.0,,,new,True,False,-0.01661,3,False,False,False,2,1200
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88629,0.9,,1860.0,0.89732,worsened,True,False,0.0017,99,False,False,False,2,1200
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88578,0.9,,1880.0,0.89691,worsened,True,False,0.0017,99,False,False,False,2,1200
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88341,0.9,,1902.0,0.89409,worsened,True,False,0.0017,99,False,False,False,2,1200
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89279,0.9,,1940.0,,new,True,False,0.0017,99,False,False,False,2,1200
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.33416,110.0,170.0,,,new,True,False,-0.00751,99,False,False,False,3,400
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,110.84189,110.0,170.0,,,new,True,False,-0.00767,99,False,False,False,3,500
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.35072,110.0,170.0,,,new,True,False,-0.00778,99,False,False,False,3,600
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,111.86461,110.0,170.0,,,new,True,False,-0.00787,99,False,False,False,3,700
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.39828,110.0,170.0,,,new,True,False,-0.00798,99,False,False,False,3,800
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,112.95499,110.0,170.0,,,new,True,False,-0.00811,99,False,False,False,3,900
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,113.51527,110.0,170.0,,,new,True,False,-0.00821,99,False,False,False,3,1000
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.15141,110.0,1721.0,,,new,True,False,-0.01656,3,False,False,False,3,1000
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.15141,110.0,1720.0,,,new,True,False,-0.01656,3,False,False,False,3,1000
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89468,0.9,,1940.0,,new,True,False,0.00168,99,False,False,False,3,1000
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.08262,110.0,170.0,,,new,True,False,-0.00831,99,False,False,False,3,1100
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89416,0.9,,844.0,,new,True,False,-0.00172,99,False,False,False,3,1100
+B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,110.03744,110.0,1608.0,,,new,True,False,-0.02001,99,False,False,False,3,1100
+B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,110.03744,110.0,1607.0,,,new,True,False,-0.02001,99,False,False,False,3,1100
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,110.87781,110.0,1721.0,,,new,True,False,-0.01659,3,False,False,False,3,1100
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,110.87781,110.0,1720.0,,,new,True,False,-0.01659,3,False,False,False,3,1100
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88686,0.9,,1880.0,0.89691,worsened,True,False,0.00169,99,False,False,False,3,1100
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89376,0.9,,1940.0,,new,True,False,0.00169,99,False,False,False,3,1100
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,114.65144,110.0,170.0,,,new,True,False,-0.0084,99,False,False,False,3,1200
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89318,0.9,,844.0,,new,True,False,-0.00174,99,False,False,False,3,1200
+B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,110.73412,110.0,1608.0,,,new,True,False,-0.01998,99,False,False,False,3,1200
+B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,110.73412,110.0,1607.0,,,new,True,False,-0.01998,99,False,False,False,3,1200
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,111.6097,110.0,1721.0,,,new,True,False,-0.01661,3,False,False,False,3,1200
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,111.6097,110.0,1720.0,,,new,True,False,-0.01661,3,False,False,False,3,1200
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88631,0.9,,1860.0,0.89732,worsened,True,False,0.0017,99,False,False,False,3,1200
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.8858,0.9,,1880.0,0.89691,worsened,True,False,0.0017,99,False,False,False,3,1200
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88343,0.9,,1902.0,0.89409,worsened,True,False,0.0017,99,False,False,False,3,1200
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89281,0.9,,1940.0,,new,True,False,0.0017,99,False,False,False,3,1200
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,115.22175,110.0,170.0,,,new,True,False,-0.00847,99,False,False,False,3,1300
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89216,0.9,,844.0,,new,True,False,-0.00176,99,False,False,False,3,1300
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 3 0 (161 kV),0.89488,0.9,,1025.0,,new,True,False,-0.00176,99,False,False,False,3,1300
+B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,111.427,110.0,1608.0,,,new,True,False,-0.01996,99,False,False,False,3,1300
+B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,111.427,110.0,1607.0,,,new,True,False,-0.01996,99,False,False,False,3,1300
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,112.34772,110.0,1721.0,,,new,True,False,-0.01663,3,False,False,False,3,1300
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,112.34772,110.0,1720.0,,,new,True,False,-0.01663,3,False,False,False,3,1300
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88524,0.9,,1860.0,0.89732,worsened,True,False,0.00171,99,False,False,False,3,1300
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88472,0.9,,1880.0,0.89691,worsened,True,False,0.00171,99,False,False,False,3,1300
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88239,0.9,,1902.0,0.89409,worsened,True,False,0.00171,99,False,False,False,3,1300
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89184,0.9,,1940.0,,new,True,False,0.00171,99,False,False,False,3,1300
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,115.7945,110.0,170.0,,,new,True,False,-0.00853,99,False,False,False,3,1400
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89111,0.9,,844.0,,new,True,False,-0.00177,99,False,False,False,3,1400
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 3 0 (161 kV),0.8939,0.9,,1025.0,,new,True,False,-0.00177,99,False,False,False,3,1400
+B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,112.11459,110.0,1608.0,,,new,True,False,-0.01993,99,False,False,False,3,1400
+B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,112.11459,110.0,1607.0,,,new,True,False,-0.01993,99,False,False,False,3,1400
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,113.09306,110.0,1721.0,,,new,True,False,-0.01665,3,False,False,False,3,1400
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,113.09306,110.0,1720.0,,,new,True,False,-0.01665,3,False,False,False,3,1400
+B1954,Open AUSTIN 8 0 - AUSTIN 9 0 ckt 1,thermal,AUSTIN 24 0 - AUSTIN 9 0 ckt 1,110.28489,110.0,2065.0,,,new,True,False,0.00453,4,False,False,False,3,1400
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89485,0.9,,1976.0,,new,True,False,-0.00062,99,False,False,False,3,1400
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89477,0.9,,1880.0,,new,True,False,-0.00116,99,False,False,False,3,1400
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89467,0.9,,1902.0,,new,True,False,-0.00116,99,False,False,False,3,1400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88416,0.9,,1860.0,0.89732,worsened,True,False,0.00171,99,False,False,False,3,1400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88363,0.9,,1880.0,0.89691,worsened,True,False,0.00171,99,False,False,False,3,1400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88135,0.9,,1902.0,0.89409,worsened,True,False,0.00171,99,False,False,False,3,1400
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.89085,0.9,,1940.0,,new,True,False,0.00171,99,False,False,False,3,1400
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,116.3678,110.0,170.0,,,new,True,False,-0.00859,99,False,False,False,3,1500
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 2 0 (161 kV),0.8942,0.9,,842.0,,new,True,False,-0.00179,99,False,False,False,3,1500
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.89002,0.9,,844.0,,new,True,False,-0.00179,99,False,False,False,3,1500
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 3 0 (161 kV),0.89289,0.9,,1025.0,,new,True,False,-0.00179,99,False,False,False,3,1500
+B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,112.79918,110.0,1608.0,,,new,True,False,-0.01991,99,False,False,False,3,1500
+B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,112.79918,110.0,1607.0,,,new,True,False,-0.01991,99,False,False,False,3,1500
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,113.84605,110.0,1721.0,,,new,True,False,-0.01666,3,False,False,False,3,1500
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,113.84605,110.0,1720.0,,,new,True,False,-0.01666,3,False,False,False,3,1500
+B1954,Open AUSTIN 8 0 - AUSTIN 9 0 ckt 1,thermal,AUSTIN 24 0 - AUSTIN 9 0 ckt 1,110.8047,110.0,2065.0,,,new,True,False,0.00454,4,False,False,False,3,1500
+B2060,Open AUSTIN 24 0 - AUSTIN 27 1 ckt 1,thermal,AUSTIN 24 0 - AUSTIN 27 1 ckt 2,110.20502,110.0,2060.0,,,new,True,False,-0.01196,3,False,False,False,3,1500
+B2061,Open AUSTIN 24 0 - AUSTIN 27 1 ckt 2,thermal,AUSTIN 24 0 - AUSTIN 27 1 ckt 1,110.20502,110.0,2059.0,,,new,True,False,-0.01196,3,False,False,False,3,1500
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89437,0.9,,1976.0,,new,True,False,-0.00062,99,False,False,False,3,1500
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89381,0.9,,1880.0,,new,True,False,-0.00116,99,False,False,False,3,1500
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89377,0.9,,1902.0,,new,True,False,-0.00116,99,False,False,False,3,1500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88304,0.9,,1860.0,0.89732,worsened,True,False,0.00172,99,False,False,False,3,1500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.8825,0.9,,1880.0,0.89691,worsened,True,False,0.00172,99,False,False,False,3,1500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.88026,0.9,,1902.0,0.89409,worsened,True,False,0.00172,99,False,False,False,3,1500
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88984,0.9,,1940.0,,new,True,False,0.00172,99,False,False,False,3,1500
+B220,Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1,thermal,WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1,116.9426,110.0,170.0,,,new,True,False,-0.00864,99,False,False,False,3,1600
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 2 0 (161 kV),0.89302,0.9,,842.0,,new,True,False,-0.0018,99,False,False,False,3,1600
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 1 1 (161 kV),0.88889,0.9,,844.0,,new,True,False,-0.0018,99,False,False,False,3,1600
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,low_v,TEMPLE 3 0 (161 kV),0.89183,0.9,,1025.0,,new,True,False,-0.0018,99,False,False,False,3,1600
+B1608,Open PAIGE 0 - BASTROP 2 ckt 1,thermal,PAIGE 0 - BASTROP 2 ckt 2,113.48117,110.0,1608.0,,,new,True,False,-0.01989,99,False,False,False,3,1600
+B1609,Open PAIGE 0 - BASTROP 2 ckt 2,thermal,PAIGE 0 - BASTROP 2 ckt 1,113.48117,110.0,1607.0,,,new,True,False,-0.01989,99,False,False,False,3,1600
+B1721,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 1,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 2,114.60556,110.0,1721.0,,,new,True,False,-0.01668,3,False,False,False,3,1600
+B1722,Open AUSTIN 3 2 - AUSTIN 3 1 ckt 2,thermal,AUSTIN 3 2 - AUSTIN 3 1 ckt 1,114.60556,110.0,1720.0,,,new,True,False,-0.01668,3,False,False,False,3,1600
+B1954,Open AUSTIN 8 0 - AUSTIN 9 0 ckt 1,thermal,AUSTIN 24 0 - AUSTIN 9 0 ckt 1,111.32869,110.0,2065.0,,,new,True,False,0.00455,4,False,False,False,3,1600
+B2060,Open AUSTIN 24 0 - AUSTIN 27 1 ckt 1,thermal,AUSTIN 24 0 - AUSTIN 27 1 ckt 2,110.77475,110.0,2060.0,,,new,True,False,-0.01197,3,False,False,False,3,1600
+B2061,Open AUSTIN 24 0 - AUSTIN 27 1 ckt 2,thermal,AUSTIN 24 0 - AUSTIN 27 1 ckt 1,110.77475,110.0,2059.0,,,new,True,False,-0.01197,3,False,False,False,3,1600
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,low_v,POLLOK 0 (115 kV),0.89388,0.9,,1976.0,,new,True,False,-0.00062,99,False,False,False,3,1600
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.89286,0.9,,1880.0,,new,True,False,-0.00117,99,False,False,False,3,1600
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89286,0.9,,1902.0,,new,True,False,-0.00117,99,False,False,False,3,1600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,GARRISON 0 (115 kV),0.88191,0.9,,1860.0,0.89732,worsened,True,False,0.00172,99,False,False,False,3,1600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 2 0 (115 kV),0.88136,0.9,,1880.0,0.89691,worsened,True,False,0.00172,99,False,False,False,3,1600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.87917,0.9,,1902.0,0.89409,worsened,True,False,0.00172,99,False,False,False,3,1600
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,ALTO 0 (115 kV),0.88882,0.9,,1940.0,,new,True,False,0.00172,99,False,False,False,3,1600

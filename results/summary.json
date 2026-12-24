@@ -191,10 +191,10 @@
         "over_mw": 1.10323
       }
     ],
-    "ac_seconds": 42.425632,
-    "dc_seconds": 1.809629,
+    "ac_seconds": 43.027973,
+    "dc_seconds": 2.392467,
     "workers": 4,
-    "ac_ms_per_event": 11.208886,
+    "ac_ms_per_event": 11.368025,
     "dc_agreement": {
       "events_compared": 3335,
       "ac_thermal_events": 0,
@@ -609,7 +609,7 @@
     ]
   },
   "large_load": {
-    "runtime_s": 911.872531,
+    "runtime_s": 1954.813593,
     "pois": [
       {
         "poi": {
@@ -626,6 +626,28 @@
             "upgrades": [],
             "strict_mw": 100,
             "attributable_mw": 200,
+            "strict_mw_screened": 100,
+            "attributable_mw_screened": 200,
+            "confirmations": [
+              {
+                "round": 0,
+                "limit": "strict",
+                "screened_mw": 100,
+                "mw": 100,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1384.87266
+              },
+              {
+                "round": 0,
+                "limit": "attributable",
+                "screened_mw": 200,
+                "mw": 200,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1387.437183
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 200,
             "old_rule_failed_in_run": true,
@@ -645,6 +667,8 @@
             "attr_ref_value": null,
             "attr_dfax": -0.921092,
             "attr_n": 1,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1",
             "next_upgrade": "Add circuit 2 between ABILENE 2 0 - ALBANY 1 1"
           },
           {
@@ -654,6 +678,28 @@
             ],
             "strict_mw": 100,
             "attributable_mw": 600,
+            "strict_mw_screened": 100,
+            "attributable_mw_screened": 600,
+            "confirmations": [
+              {
+                "round": 1,
+                "limit": "strict",
+                "screened_mw": 100,
+                "mw": 100,
+                "events_run": 3786,
+                "ok": true,
+                "max_event_slack_pg_mw": 1384.812149
+              },
+              {
+                "round": 1,
+                "limit": "attributable",
+                "screened_mw": 600,
+                "mw": 600,
+                "events_run": 3786,
+                "ok": true,
+                "max_event_slack_pg_mw": 1393.360031
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 600,
             "old_rule_failed_in_run": true,
@@ -673,6 +719,8 @@
             "attr_ref_value": null,
             "attr_dfax": -0.921129,
             "attr_n": 2,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1",
             "next_upgrade": "Reconductor ABILENE 2 0 - ALBANY 1 1 (2 circuits): Rate A x1.5"
           },
           {
@@ -683,6 +731,28 @@
             ],
             "strict_mw": 100,
             "attributable_mw": 700,
+            "strict_mw_screened": 100,
+            "attributable_mw_screened": 700,
+            "confirmations": [
+              {
+                "round": 2,
+                "limit": "strict",
+                "screened_mw": 100,
+                "mw": 100,
+                "events_run": 3786,
+                "ok": true,
+                "max_event_slack_pg_mw": 1384.803442
+              },
+              {
+                "round": 2,
+                "limit": "attributable",
+                "screened_mw": 700,
+                "mw": 700,
+                "events_run": 3786,
+                "ok": true,
+                "max_event_slack_pg_mw": 1394.885059
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 700,
             "old_rule_failed_in_run": true,
@@ -702,6 +772,8 @@
             "attr_ref_value": null,
             "attr_dfax": -0.033157,
             "attr_n": 1,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1",
             "next_upgrade": "Reconductor WACO 3 0 - RIESEL 1 1 (1 circuit): Rate A x1.5"
           },
           {
@@ -713,6 +785,28 @@
             ],
             "strict_mw": 100,
             "attributable_mw": 800,
+            "strict_mw_screened": 100,
+            "attributable_mw_screened": 800,
+            "confirmations": [
+              {
+                "round": 3,
+                "limit": "strict",
+                "screened_mw": 100,
+                "mw": 100,
+                "events_run": 3786,
+                "ok": true,
+                "max_event_slack_pg_mw": 1385.231905
+              },
+              {
+                "round": 3,
+                "limit": "attributable",
+                "screened_mw": 800,
+                "mw": 800,
+                "events_run": 3786,
+                "ok": true,
+                "max_event_slack_pg_mw": 1396.413699
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 800,
             "old_rule_failed_in_run": true,
@@ -731,7 +825,9 @@
             "attr_value": 111.848947,
             "attr_ref_value": null,
             "attr_dfax": -0.92113,
-            "attr_n": 2
+            "attr_n": 2,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1"
           }
         ],
         "upgrades": [
@@ -765,6 +861,28 @@
             "upgrades": [],
             "strict_mw": 300,
             "attributable_mw": 900,
+            "strict_mw_screened": 300,
+            "attributable_mw_screened": 900,
+            "confirmations": [
+              {
+                "round": 0,
+                "limit": "strict",
+                "screened_mw": 300,
+                "mw": 300,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1389.87845
+              },
+              {
+                "round": 0,
+                "limit": "attributable",
+                "screened_mw": 900,
+                "mw": 900,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1400.091957
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 900,
             "old_rule_failed_in_run": true,
@@ -784,6 +902,8 @@
             "attr_ref_value": null,
             "attr_dfax": 0.399518,
             "attr_n": 2,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1",
             "next_upgrade": "Reconductor PFLUGERVILLE 1 - ROUND ROCK 3 1 (1 circuit): Rate A x1.5"
           },
           {
@@ -793,6 +913,28 @@
             ],
             "strict_mw": 300,
             "attributable_mw": 1000,
+            "strict_mw_screened": 300,
+            "attributable_mw_screened": 1000,
+            "confirmations": [
+              {
+                "round": 1,
+                "limit": "strict",
+                "screened_mw": 300,
+                "mw": 300,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1389.85379
+              },
+              {
+                "round": 1,
+                "limit": "attributable",
+                "screened_mw": 1000,
+                "mw": 1000,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1401.902518
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 1000,
             "old_rule_failed_in_run": true,
@@ -812,6 +954,8 @@
             "attr_ref_value": null,
             "attr_dfax": -0.197468,
             "attr_n": 1,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1",
             "next_upgrade": "Reconductor ROUND ROCK 3 1 - AUSTIN 1 1 (1 circuit): Rate A x1.5"
           },
           {
@@ -822,6 +966,28 @@
             ],
             "strict_mw": 300,
             "attributable_mw": 1100,
+            "strict_mw_screened": 300,
+            "attributable_mw_screened": 1100,
+            "confirmations": [
+              {
+                "round": 2,
+                "limit": "strict",
+                "screened_mw": 300,
+                "mw": 300,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1389.936173
+              },
+              {
+                "round": 2,
+                "limit": "attributable",
+                "screened_mw": 1100,
+                "mw": 1100,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1403.959455
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 1100,
             "old_rule_failed_in_run": true,
@@ -841,6 +1007,8 @@
             "attr_ref_value": null,
             "attr_dfax": -0.134281,
             "attr_n": 1,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1",
             "next_upgrade": "Reconductor PFLUGERVILLE 1 - AUSTIN 2 1 (1 circuit): Rate A x1.5"
           },
           {
@@ -852,6 +1020,28 @@
             ],
             "strict_mw": 300,
             "attributable_mw": 1500,
+            "strict_mw_screened": 300,
+            "attributable_mw_screened": 1500,
+            "confirmations": [
+              {
+                "round": 3,
+                "limit": "strict",
+                "screened_mw": 300,
+                "mw": 300,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1390.035494
+              },
+              {
+                "round": 3,
+                "limit": "attributable",
+                "screened_mw": 1500,
+                "mw": 1500,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1411.663935
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 1500,
             "old_rule_failed_in_run": true,
@@ -870,7 +1060,9 @@
             "attr_value": 110.772498,
             "attr_ref_value": null,
             "attr_dfax": -0.037369,
-            "attr_n": 2
+            "attr_n": 2,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1"
           }
         ],
         "upgrades": [
@@ -904,6 +1096,28 @@
             "upgrades": [],
             "strict_mw": 200,
             "attributable_mw": 600,
+            "strict_mw_screened": 200,
+            "attributable_mw_screened": 600,
+            "confirmations": [
+              {
+                "round": 0,
+                "limit": "strict",
+                "screened_mw": 200,
+                "mw": 200,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1387.391181
+              },
+              {
+                "round": 0,
+                "limit": "attributable",
+                "screened_mw": 600,
+                "mw": 600,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1394.160547
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 600,
             "old_rule_failed_in_run": true,
@@ -923,6 +1137,8 @@
             "attr_ref_value": null,
             "attr_dfax": -0.036731,
             "attr_n": 1,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1",
             "next_upgrade": "Reconductor WACO 3 0 - RIESEL 1 1 (1 circuit): Rate A x1.5"
           },
           {
@@ -932,6 +1148,28 @@
             ],
             "strict_mw": 200,
             "attributable_mw": 800,
+            "strict_mw_screened": 200,
+            "attributable_mw_screened": 800,
+            "confirmations": [
+              {
+                "round": 1,
+                "limit": "strict",
+                "screened_mw": 200,
+                "mw": 200,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1387.360988
+              },
+              {
+                "round": 1,
+                "limit": "attributable",
+                "screened_mw": 800,
+                "mw": 800,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1396.897548
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 800,
             "old_rule_failed_in_run": true,
@@ -951,6 +1189,8 @@
             "attr_ref_value": null,
             "attr_dfax": -0.121753,
             "attr_n": 1,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1",
             "next_upgrade": "Reconductor MANSFIELD 0 - GLEN ROSE 1 0 (1 circuit): Rate A x1.5"
           },
           {
@@ -961,6 +1201,28 @@
             ],
             "strict_mw": 200,
             "attributable_mw": 900,
+            "strict_mw_screened": 200,
+            "attributable_mw_screened": 900,
+            "confirmations": [
+              {
+                "round": 2,
+                "limit": "strict",
+                "screened_mw": 200,
+                "mw": 200,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1387.386883
+              },
+              {
+                "round": 2,
+                "limit": "attributable",
+                "screened_mw": 900,
+                "mw": 900,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1398.747384
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 900,
             "old_rule_failed_in_run": true,
@@ -980,6 +1242,8 @@
             "attr_ref_value": null,
             "attr_dfax": -0.037158,
             "attr_n": 2,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1",
             "next_upgrade": "Reconductor WACO 3 0 - WACO 1 1 (1 circuit): Rate A x1.5"
           },
           {
@@ -991,6 +1255,28 @@
             ],
             "strict_mw": 200,
             "attributable_mw": 900,
+            "strict_mw_screened": 200,
+            "attributable_mw_screened": 900,
+            "confirmations": [
+              {
+                "round": 3,
+                "limit": "strict",
+                "screened_mw": 200,
+                "mw": 200,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1387.375583
+              },
+              {
+                "round": 3,
+                "limit": "attributable",
+                "screened_mw": 900,
+                "mw": 900,
+                "events_run": 3785,
+                "ok": true,
+                "max_event_slack_pg_mw": 1398.734841
+              }
+            ],
             "monotonic": true,
             "attributable_mw_old_rule": 900,
             "old_rule_failed_in_run": true,
@@ -1009,7 +1295,9 @@
             "attr_value": 0.894921,
             "attr_ref_value": null,
             "attr_dfax": 0.001637,
-            "attr_n": 1
+            "attr_n": 1,
+            "strict_basis": "screened search, confirmed by full N-1",
+            "attr_basis": "screened search, confirmed by full N-1"
           }
         ],
         "upgrades": [
@@ -1125,6 +1413,11 @@
             "p1_vmax_post": 1.087779,
             "p1_diverged_pre": 0,
             "p1_diverged_post": 1,
+            "p1_diverged_pre_events": "",
+            "p1_diverged_post_events": "Open ODESSA 1 8 - ODESSA 1 0 ckt 1",
+            "loss_share": 0.088171,
+            "max_dfax_loss_diff": 0.088171,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 11,
             "n_new_thermal": 3,
@@ -1170,6 +1463,11 @@
             "p1_vmax_post": 1.093275,
             "p1_diverged_pre": 0,
             "p1_diverged_post": 0,
+            "p1_diverged_pre_events": "",
+            "p1_diverged_post_events": "",
+            "loss_share": 0.067499,
+            "max_dfax_loss_diff": 0.067499,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 0,
             "n_new_thermal": 0,
@@ -1215,6 +1513,11 @@
             "p1_vmax_post": 1.116274,
             "p1_diverged_pre": 1,
             "p1_diverged_post": 1,
+            "p1_diverged_pre_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "p1_diverged_post_events": "Open ODESSA 1 8 - ODESSA 1 0 ckt 1",
+            "loss_share": 0.129202,
+            "max_dfax_loss_diff": 0.129202,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 8,
             "n_new_thermal": 6,
@@ -1260,6 +1563,11 @@
             "p1_vmax_post": 1.108027,
             "p1_diverged_pre": 1,
             "p1_diverged_post": 1,
+            "p1_diverged_pre_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "p1_diverged_post_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "loss_share": 0.110679,
+            "max_dfax_loss_diff": 0.110679,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 1,
             "n_new_thermal": 0,
@@ -1293,6 +1601,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1313,6 +1622,7 @@
             "hops": 0,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1333,6 +1643,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1353,6 +1664,7 @@
             "hops": 1,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1373,6 +1685,7 @@
             "hops": 2,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1393,6 +1706,7 @@
             "hops": 0,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1413,6 +1727,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1433,6 +1748,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1453,6 +1769,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1473,6 +1790,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1493,6 +1811,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -1513,6 +1832,7 @@
             "hops": 0,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -1533,6 +1853,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -1553,6 +1874,7 @@
             "hops": 1,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -1573,6 +1895,7 @@
             "hops": 2,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -1593,6 +1916,7 @@
             "hops": 0,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -1613,6 +1937,7 @@
             "hops": 0,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -1633,6 +1958,7 @@
             "hops": 0,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -1653,6 +1979,7 @@
             "hops": 0,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -1673,6 +2000,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_CHG"
           }
         ],
@@ -1695,6 +2023,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -1715,6 +2044,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -1735,6 +2065,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -1755,6 +2086,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -1775,6 +2107,7 @@
             "hops": 2,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -1795,6 +2128,7 @@
             "hops": 2,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -1815,6 +2149,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -1835,6 +2170,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -1855,6 +2191,7 @@
             "hops": 5,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -1875,6 +2212,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -1895,6 +2233,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -1915,6 +2254,7 @@
             "hops": 3,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -1935,6 +2275,7 @@
             "hops": 3,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -1955,6 +2296,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -1975,6 +2317,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -1995,6 +2338,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2015,6 +2359,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2035,6 +2380,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2055,6 +2401,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2075,6 +2422,7 @@
             "hops": 5,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_CHG"
           },
           {
@@ -2095,6 +2443,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_CHG"
           },
           {
@@ -2115,6 +2464,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_CHG"
           }
         ],
@@ -2137,6 +2487,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2157,6 +2508,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2177,6 +2529,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2197,6 +2550,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2217,6 +2571,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2237,6 +2592,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2257,6 +2613,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_CHG"
           },
           {
@@ -2277,6 +2634,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -2297,6 +2655,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -2317,6 +2676,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -2337,6 +2697,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_CHG"
           }
         ]
@@ -2382,6 +2743,11 @@
             "p1_vmax_post": 1.087857,
             "p1_diverged_pre": 0,
             "p1_diverged_post": 1,
+            "p1_diverged_pre_events": "",
+            "p1_diverged_post_events": "Open ODESSA 1 8 - ODESSA 1 0 ckt 1",
+            "loss_share": 0.077483,
+            "max_dfax_loss_diff": 0.077483,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 6,
             "n_new_thermal": 0,
@@ -2427,6 +2793,11 @@
             "p1_vmax_post": 1.093312,
             "p1_diverged_pre": 0,
             "p1_diverged_post": 0,
+            "p1_diverged_pre_events": "",
+            "p1_diverged_post_events": "",
+            "loss_share": 0.060113,
+            "max_dfax_loss_diff": 0.060113,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 0,
             "n_new_thermal": 0,
@@ -2472,6 +2843,11 @@
             "p1_vmax_post": 1.11632,
             "p1_diverged_pre": 1,
             "p1_diverged_post": 1,
+            "p1_diverged_pre_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "p1_diverged_post_events": "Open ODESSA 1 8 - ODESSA 1 0 ckt 1",
+            "loss_share": 0.116838,
+            "max_dfax_loss_diff": 0.116838,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 2,
             "n_new_thermal": 0,
@@ -2517,6 +2893,11 @@
             "p1_vmax_post": 1.106008,
             "p1_diverged_pre": 1,
             "p1_diverged_post": 1,
+            "p1_diverged_pre_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "p1_diverged_post_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "loss_share": 0.103007,
+            "max_dfax_loss_diff": 0.103007,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 1,
             "n_new_thermal": 0,
@@ -2550,6 +2931,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2570,6 +2952,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2590,6 +2973,7 @@
             "hops": 1,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2610,6 +2994,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2630,6 +3015,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2650,6 +3036,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -2670,6 +3057,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -2690,6 +3078,7 @@
             "hops": 1,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -2710,6 +3099,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_CHG"
           }
         ],
@@ -2732,6 +3122,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -2752,6 +3143,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -2772,6 +3164,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -2792,6 +3185,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -2812,6 +3206,7 @@
             "hops": 5,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2832,6 +3227,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2852,6 +3248,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2872,6 +3269,7 @@
             "hops": 3,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2892,6 +3290,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2912,6 +3311,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2932,6 +3332,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2952,6 +3353,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2972,6 +3374,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -2992,6 +3395,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -3012,6 +3416,7 @@
             "hops": 5,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_CHG"
           },
           {
@@ -3032,6 +3437,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_CHG"
           },
           {
@@ -3052,6 +3458,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_CHG"
           }
         ],
@@ -3074,6 +3481,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -3094,6 +3502,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -3114,6 +3523,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -3134,6 +3544,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -3154,6 +3565,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -3174,6 +3586,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_CHG"
           },
           {
@@ -3194,6 +3607,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -3214,6 +3628,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -3234,6 +3649,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_CHG"
           }
         ]
@@ -3280,6 +3696,11 @@
             "p1_vmax_post": 1.090311,
             "p1_diverged_pre": 0,
             "p1_diverged_post": 0,
+            "p1_diverged_pre_events": "",
+            "p1_diverged_post_events": "",
+            "loss_share": 0.056786,
+            "max_dfax_loss_diff": 0.056786,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 2,
             "n_new_thermal": 0,
@@ -3325,6 +3746,11 @@
             "p1_vmax_post": 1.094891,
             "p1_diverged_pre": 0,
             "p1_diverged_post": 0,
+            "p1_diverged_pre_events": "",
+            "p1_diverged_post_events": "",
+            "loss_share": 0.042778,
+            "max_dfax_loss_diff": 0.042778,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 0,
             "n_new_thermal": 0,
@@ -3370,6 +3796,11 @@
             "p1_vmax_post": 1.106343,
             "p1_diverged_pre": 1,
             "p1_diverged_post": 1,
+            "p1_diverged_pre_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "p1_diverged_post_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "loss_share": 0.099685,
+            "max_dfax_loss_diff": 0.099685,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 2,
             "n_new_thermal": 2,
@@ -3415,6 +3846,11 @@
             "p1_vmax_post": 1.111088,
             "p1_diverged_pre": 1,
             "p1_diverged_post": 1,
+            "p1_diverged_pre_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "p1_diverged_post_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "loss_share": 0.087152,
+            "max_dfax_loss_diff": 0.087152,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 0,
             "n_new_thermal": 0,
@@ -3448,6 +3884,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -3468,6 +3905,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -3488,6 +3926,7 @@
             "hops": 0,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           },
           {
@@ -3508,6 +3947,7 @@
             "hops": 0,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           }
         ],
@@ -3530,6 +3970,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -3550,6 +3991,7 @@
             "hops": 2,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -3570,6 +4012,7 @@
             "hops": 2,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -3590,6 +4033,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -3610,6 +4054,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -3630,6 +4075,7 @@
             "hops": 5,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -3650,6 +4096,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -3670,6 +4117,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -3690,6 +4138,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -3710,6 +4159,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -3730,6 +4180,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -3750,6 +4201,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -3770,6 +4222,7 @@
             "hops": 5,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_CHG"
           },
           {
@@ -3790,6 +4243,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_CHG"
           }
         ],
@@ -3812,6 +4266,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -3832,6 +4287,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -3852,6 +4308,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           }
         ]
@@ -3899,6 +4356,11 @@
             "p1_vmax_post": 1.090426,
             "p1_diverged_pre": 0,
             "p1_diverged_post": 0,
+            "p1_diverged_pre_events": "",
+            "p1_diverged_post_events": "",
+            "loss_share": 0.05055,
+            "max_dfax_loss_diff": 0.05055,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 2,
             "n_new_thermal": 0,
@@ -3944,6 +4406,11 @@
             "p1_vmax_post": 1.094971,
             "p1_diverged_pre": 0,
             "p1_diverged_post": 0,
+            "p1_diverged_pre_events": "",
+            "p1_diverged_post_events": "",
+            "loss_share": 0.037867,
+            "max_dfax_loss_diff": 0.037867,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 0,
             "n_new_thermal": 0,
@@ -3989,6 +4456,11 @@
             "p1_vmax_post": 1.105884,
             "p1_diverged_pre": 1,
             "p1_diverged_post": 1,
+            "p1_diverged_pre_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "p1_diverged_post_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "loss_share": 0.092572,
+            "max_dfax_loss_diff": 0.092572,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 0,
             "n_new_thermal": 0,
@@ -4034,6 +4506,11 @@
             "p1_vmax_post": 1.110202,
             "p1_diverged_pre": 1,
             "p1_diverged_post": 1,
+            "p1_diverged_pre_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "p1_diverged_post_events": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+            "loss_share": 0.08162,
+            "max_dfax_loss_diff": 0.08162,
+            "n_loss_alt_flips": 0,
             "p0_new": 0,
             "p1_new": 0,
             "n_new_thermal": 0,
@@ -4067,6 +4544,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -4087,6 +4565,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           }
         ],
@@ -4109,6 +4588,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -4129,6 +4609,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "SP_DIS"
           },
           {
@@ -4149,6 +4630,7 @@
             "hops": 5,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -4169,6 +4651,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -4189,6 +4672,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -4209,6 +4693,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -4229,6 +4714,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -4249,6 +4735,7 @@
             "hops": 4,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_DIS"
           },
           {
@@ -4269,6 +4756,7 @@
             "hops": 5,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_CHG"
           },
           {
@@ -4289,6 +4777,7 @@
             "hops": 99,
             "impact": false,
             "impact_old_rule": false,
+            "impact_loss_alt": false,
             "scenario": "LL_CHG"
           }
         ],
@@ -4311,6 +4800,7 @@
             "hops": 5,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -4331,6 +4821,7 @@
             "hops": 4,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "SP_DIS"
           },
           {
@@ -4351,6 +4842,7 @@
             "hops": 3,
             "impact": true,
             "impact_old_rule": true,
+            "impact_loss_alt": true,
             "scenario": "LL_DIS"
           }
         ]
@@ -4400,6 +4892,147 @@
         "last_solved_mw": 500.0,
         "first_failed_mw": 525.0,
         "step_mw": 25.0,
+        "v_floor_pu": 0.9,
+        "vmin_at_last_solved_pu": 0.765827,
+        "vmin_bus_at_last_solved": "DEL RIO 1 (115 kV)",
+        "vmin_without_plant_pu": 0.929462,
+        "vmin_bus_without_plant": "DEL RIO 1 (115 kV)",
+        "first_mw_below_floor": 175.0,
+        "sweep": [
+          {
+            "mw": 0.0,
+            "converged": true,
+            "vmin": 0.929462,
+            "vmin_bus": "DEL RIO 1 (115 kV)",
+            "without_plant": true
+          },
+          {
+            "mw": 25.0,
+            "converged": true,
+            "vmin": 0.925951,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 50.0,
+            "converged": true,
+            "vmin": 0.921083,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 75.0,
+            "converged": true,
+            "vmin": 0.916093,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 100.0,
+            "converged": true,
+            "vmin": 0.910968,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 125.0,
+            "converged": true,
+            "vmin": 0.90569,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 150.0,
+            "converged": true,
+            "vmin": 0.900251,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 175.0,
+            "converged": true,
+            "vmin": 0.894704,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 200.0,
+            "converged": true,
+            "vmin": 0.889113,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 225.0,
+            "converged": true,
+            "vmin": 0.883348,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 250.0,
+            "converged": true,
+            "vmin": 0.876611,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 275.0,
+            "converged": true,
+            "vmin": 0.869426,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 300.0,
+            "converged": true,
+            "vmin": 0.862155,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 325.0,
+            "converged": true,
+            "vmin": 0.854567,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 350.0,
+            "converged": true,
+            "vmin": 0.846383,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 375.0,
+            "converged": true,
+            "vmin": 0.83782,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 400.0,
+            "converged": true,
+            "vmin": 0.825781,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 425.0,
+            "converged": true,
+            "vmin": 0.810941,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 450.0,
+            "converged": true,
+            "vmin": 0.793156,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 475.0,
+            "converged": true,
+            "vmin": 0.772106,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 500.0,
+            "converged": true,
+            "vmin": 0.765827,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 525.0,
+            "converged": false,
+            "vmin": null,
+            "vmin_bus": ""
+          }
+        ],
         "label": "Open ODESSA 1 8 - ODESSA 1 0 ckt 1"
       },
       {
@@ -4409,10 +5042,241 @@
         "last_solved_mw": 525.0,
         "first_failed_mw": 550.0,
         "step_mw": 25.0,
+        "v_floor_pu": 0.9,
+        "vmin_at_last_solved_pu": 0.769973,
+        "vmin_bus_at_last_solved": "DEL RIO 1 (115 kV)",
+        "vmin_without_plant_pu": 0.940882,
+        "vmin_bus_without_plant": "DEL RIO 1 (115 kV)",
+        "first_mw_below_floor": 225.0,
+        "sweep": [
+          {
+            "mw": 0.0,
+            "converged": true,
+            "vmin": 0.940882,
+            "vmin_bus": "DEL RIO 1 (115 kV)",
+            "without_plant": true
+          },
+          {
+            "mw": 25.0,
+            "converged": true,
+            "vmin": 0.945566,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 50.0,
+            "converged": true,
+            "vmin": 0.940609,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 75.0,
+            "converged": true,
+            "vmin": 0.935494,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 100.0,
+            "converged": true,
+            "vmin": 0.930062,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 125.0,
+            "converged": true,
+            "vmin": 0.924239,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 150.0,
+            "converged": true,
+            "vmin": 0.918218,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 175.0,
+            "converged": true,
+            "vmin": 0.911956,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 200.0,
+            "converged": true,
+            "vmin": 0.90548,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 225.0,
+            "converged": true,
+            "vmin": 0.899349,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 250.0,
+            "converged": true,
+            "vmin": 0.893476,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 275.0,
+            "converged": true,
+            "vmin": 0.887251,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 300.0,
+            "converged": true,
+            "vmin": 0.880874,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 325.0,
+            "converged": true,
+            "vmin": 0.874237,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 350.0,
+            "converged": true,
+            "vmin": 0.867359,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 375.0,
+            "converged": true,
+            "vmin": 0.860354,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 400.0,
+            "converged": true,
+            "vmin": 0.853027,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 425.0,
+            "converged": true,
+            "vmin": 0.845333,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 450.0,
+            "converged": true,
+            "vmin": 0.832278,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 475.0,
+            "converged": true,
+            "vmin": 0.816571,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 500.0,
+            "converged": true,
+            "vmin": 0.796134,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 525.0,
+            "converged": true,
+            "vmin": 0.769973,
+            "vmin_bus": "DEL RIO 1 (115 kV)"
+          },
+          {
+            "mw": 550.0,
+            "converged": false,
+            "vmin": null,
+            "vmin_bus": ""
+          }
+        ],
         "label": "Open ODESSA 1 8 - ODESSA 1 0 ckt 1"
       }
     ],
-    "runtime_s": 1717.809306
+    "pre_project_divergence": [
+      {
+        "scenario": "LL_DIS",
+        "label": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+        "cid": "B800",
+        "converged_as_studied": false,
+        "caps_out_nearby": 4,
+        "tries": [
+          {
+            "capacitor": "FREER 0 (115 kV)",
+            "mvar": 23.99,
+            "buses_away": 2,
+            "converged": true,
+            "vmin": 0.948105,
+            "vmin_bus": "THREE RIVERS 0 (115 kV)"
+          },
+          {
+            "capacitor": "OILTON 2 (115 kV)",
+            "mvar": 4.12,
+            "buses_away": 2,
+            "converged": false,
+            "vmin": null,
+            "vmin_bus": ""
+          },
+          {
+            "capacitor": "LAREDO 4 1 (115 kV)",
+            "mvar": 100.0,
+            "buses_away": 3,
+            "converged": false,
+            "vmin": null,
+            "vmin_bus": ""
+          },
+          {
+            "capacitor": "SARITA 1 1 (115 kV)",
+            "mvar": 86.25,
+            "buses_away": 5,
+            "converged": false,
+            "vmin": null,
+            "vmin_bus": ""
+          }
+        ]
+      },
+      {
+        "scenario": "LL_CHG",
+        "label": "Open BRUNI 1 0 - LAREDO 2 0 ckt 1",
+        "cid": "B800",
+        "converged_as_studied": false,
+        "caps_out_nearby": 4,
+        "tries": [
+          {
+            "capacitor": "FREER 0 (115 kV)",
+            "mvar": 23.99,
+            "buses_away": 2,
+            "converged": true,
+            "vmin": 0.948105,
+            "vmin_bus": "THREE RIVERS 0 (115 kV)"
+          },
+          {
+            "capacitor": "OILTON 2 (115 kV)",
+            "mvar": 4.12,
+            "buses_away": 2,
+            "converged": false,
+            "vmin": null,
+            "vmin_bus": ""
+          },
+          {
+            "capacitor": "LAREDO 4 1 (115 kV)",
+            "mvar": 100.0,
+            "buses_away": 3,
+            "converged": false,
+            "vmin": null,
+            "vmin_bus": ""
+          },
+          {
+            "capacitor": "SARITA 1 1 (115 kV)",
+            "mvar": 86.25,
+            "buses_away": 5,
+            "converged": false,
+            "vmin": null,
+            "vmin_bus": ""
+          }
+        ]
+      }
+    ],
+    "runtime_s": 1396.743052
   },
   "sensitivity": {
     "rows": [
@@ -4422,11 +5286,13 @@
         "load_mw": 67109.21,
         "slack_pg_mw": 1219.337551,
         "strict_mw": 200,
+        "strict_mw_screened": 200,
         "strict_type": "diverged",
         "strict_element": "",
         "strict_event": "Open ABILENE 2 0 - ALBANY 1 1 ckt 1",
         "strict_value": null,
         "attributable_mw": 200,
+        "attributable_mw_screened": 200,
         "attr_type": "diverged",
         "attr_element": "",
         "attr_event": "Open ABILENE 2 0 - ALBANY 1 1 ckt 1",
@@ -4439,11 +5305,13 @@
         "load_mw": 69122.4863,
         "slack_pg_mw": 1218.721132,
         "strict_mw": 200,
+        "strict_mw_screened": 200,
         "strict_type": "diverged",
         "strict_element": "",
         "strict_event": "Open ABILENE 2 0 - ALBANY 1 1 ckt 1",
         "strict_value": null,
         "attributable_mw": 200,
+        "attributable_mw_screened": 200,
         "attr_type": "diverged",
         "attr_element": "",
         "attr_event": "Open ABILENE 2 0 - ALBANY 1 1 ckt 1",
@@ -4456,11 +5324,13 @@
         "load_mw": null,
         "slack_pg_mw": null,
         "strict_mw": 100,
+        "strict_mw_screened": 100,
         "strict_type": "thermal",
         "strict_element": "WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1",
         "strict_event": "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1",
         "strict_value": 110.056877,
         "attributable_mw": 200,
+        "attributable_mw_screened": 200,
         "attr_type": "diverged",
         "attr_element": "",
         "attr_event": "Open ABILENE 2 0 - ALBANY 1 1 ckt 1",
@@ -4473,15 +5343,17 @@
         "load_mw": 67109.21,
         "slack_pg_mw": 1219.337551,
         "strict_mw": 600,
+        "strict_mw_screened": 600,
         "strict_type": "high_v",
         "strict_element": "QUEMADO 0 (115 kV)",
         "strict_event": "Open BRACKETTVILLE 2 0 - LAUGHLIN A F B 0 ckt 1",
         "strict_value": 1.055325,
-        "attributable_mw": 1400,
-        "attr_type": "thermal",
-        "attr_element": "WACO 3 0 - RIESEL 1 1 ckt 1",
-        "attr_event": "Open RIESEL 1 0 - CORSICANA 2 0 ckt 1",
-        "attr_value": 110.796407,
+        "attributable_mw": 1300,
+        "attributable_mw_screened": 1400,
+        "attr_type": "high_v",
+        "attr_element": "DEL RIO 0 (230 kV)",
+        "attr_event": "Open GLEN ROSE 1 3 - GLEN ROSE 1 0 ckt 1",
+        "attr_value": 1.055098,
         "monotonic": true
       },
       {
@@ -4490,11 +5362,13 @@
         "load_mw": 69122.4863,
         "slack_pg_mw": 1218.721132,
         "strict_mw": 300,
+        "strict_mw_screened": 300,
         "strict_type": "low_v",
         "strict_element": "TEAGUE 0 (115 kV)",
         "strict_event": "Open TEAGUE 0 - STREETMAN 0 ckt 1",
         "strict_value": 0.894852,
         "attributable_mw": 900,
+        "attributable_mw_screened": 900,
         "attr_type": "thermal",
         "attr_element": "WACO 3 0 - RIESEL 1 1 ckt 1",
         "attr_event": "Open RIESEL 1 0 - CORSICANA 2 0 ckt 1",
@@ -4507,11 +5381,13 @@
         "load_mw": null,
         "slack_pg_mw": null,
         "strict_mw": 200,
+        "strict_mw_screened": 200,
         "strict_type": "low_v",
         "strict_element": "NACOGDOCHES 3 0 (115 kV)",
         "strict_event": "Open GARRISON 0 - HENDERSON 1 0 ckt 1",
         "strict_value": 0.88319,
         "attributable_mw": 600,
+        "attributable_mw_screened": 600,
         "attr_type": "thermal",
         "attr_element": "WACO 3 0 - RIESEL 1 1 ckt 1",
         "attr_event": "Open RIESEL 1 0 - CORSICANA 2 0 ckt 1",
@@ -4524,11 +5400,13 @@
         "load_mw": 67109.21,
         "slack_pg_mw": 1219.337551,
         "strict_mw": 900,
+        "strict_mw_screened": 900,
         "strict_type": "thermal",
         "strict_element": "PFLUGERVILLE 1 - ROUND ROCK 3 1 ckt 1",
         "strict_event": "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 ckt 1",
         "strict_value": 114.683392,
         "attributable_mw": 900,
+        "attributable_mw_screened": 900,
         "attr_type": "thermal",
         "attr_element": "PFLUGERVILLE 1 - ROUND ROCK 3 1 ckt 1",
         "attr_event": "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 ckt 1",
@@ -4541,11 +5419,13 @@
         "load_mw": 69122.4863,
         "slack_pg_mw": 1218.721132,
         "strict_mw": 900,
+        "strict_mw_screened": 900,
         "strict_type": "thermal",
         "strict_element": "PFLUGERVILLE 1 - ROUND ROCK 3 1 ckt 1",
         "strict_event": "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 ckt 1",
         "strict_value": 115.071032,
         "attributable_mw": 900,
+        "attributable_mw_screened": 900,
         "attr_type": "thermal",
         "attr_element": "PFLUGERVILLE 1 - ROUND ROCK 3 1 ckt 1",
         "attr_event": "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 ckt 1",
@@ -4558,11 +5438,13 @@
         "load_mw": null,
         "slack_pg_mw": null,
         "strict_mw": 300,
+        "strict_mw_screened": 300,
         "strict_type": "thermal",
         "strict_element": "WICHITA FALLS 4 0 - WICHITA FALLS 1 1 ckt 1",
         "strict_event": "Open WICHITA FALLS 1 0 - OLNEY 1 0 ckt 1",
         "strict_value": 110.339998,
         "attributable_mw": 900,
+        "attributable_mw_screened": 900,
         "attr_type": "thermal",
         "attr_element": "PFLUGERVILLE 1 - ROUND ROCK 3 1 ckt 1",
         "attr_event": "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 ckt 1",
@@ -4570,8 +5452,8 @@
         "monotonic": true
       }
     ],
-    "runtime_s": 537.496043
+    "runtime_s": 943.687094
   },
-  "runtime_s": 3211.413141,
-  "runtime_this_invocation_s": 1718.423348
+  "runtime_s": 4340.664178,
+  "runtime_this_invocation_s": 4342.899091
 }
