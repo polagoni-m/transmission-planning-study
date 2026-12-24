@@ -203,8 +203,11 @@ def large_load_stage(sc, cfg: dict, crit: Criteria, out: Path, ref_p0, ref_p1, q
         pd.DataFrame(r["filtered"]).round(5).to_csv(out / f"large_load_set_aside_{poi['key']}.csv", index=False)
         r["n_set_aside"] = len(r["filtered"])
         res.append(r)
+    conf = [{"load_factor": cfg["study_case"]["load_factor"], "poi": r["poi"]["key"], **c}
+            for r in res for c in r["confirmations"]]
+    pd.DataFrame(conf).round(5).to_csv(out / "large_load_confirmations.csv", index=False)
     return {"runtime_s": time.time() - t0,
-            "pois": [{k: v for k, v in r.items() if k not in ("curve", "filtered")} for r in res],
+            "pois": [{k: v for k, v in r.items() if k not in ("curve", "filtered", "confirmations")} for r in res],
             "assumptions": {"pf": lc["pf"], "step_mw": study.step, "max_mw": lc["max_mw"], "hops": lc["hops"],
                             "top_n": lc["top_n"]}}
 
@@ -235,6 +238,17 @@ def gen_stage(sc, cfg: dict, crit: Criteria, out: Path, quick: bool = False) -> 
                        "violations": cnt.to_dict("records") if len(cnt) else [],
                        "set_aside": v[v.counts & ~v.impact].head(MAX_LISTED).to_dict("records") if len(v) else [],
                        "review_flags": v[v.review_flag & v.impact].to_dict("records") if len(v) else []})
+    # events that do not solve before the project (light load): restore nearby capacitors one at a time
+    diag = []
+    t0r = pd.DataFrame(r["rounds"][0]["table"])
+    for row in t0r.itertuples():
+        for lab in [x for x in str(getattr(row, "p1_diverged_pre_events", "") or "").split("; ") if x and x != "nan"]:
+            scd = next(s for s in scen if s["key"] == row.scenario)
+            d = st.diagnose_divergence(scd, lab)
+            diag.append(d)
+            print(f"  pre-project non-convergence {row.scenario} {lab}: "
+                  + "; ".join(f"{t['capacitor']} back in -> {'solves' if t['converged'] else 'fails'}" for t in d["tries"][:3]),
+                  flush=True)
     # non-convergent events new with the project on the existing network: plant MW at which they stop solving
     collapse = []
     v0 = r["rounds"][0]["violations"]
@@ -244,6 +258,7 @@ def gen_stage(sc, cfg: dict, crit: Criteria, out: Path, quick: bool = False) -> 
             scd = next(s for s in scen if s["key"] == sk)
             x = st.collapse_threshold(scd, cid)
             x["label"] = str(new_col[(new_col.scenario == sk) & (new_col.cid == cid)].label.iloc[0])
+            pd.DataFrame(x["sweep"]).round(5).to_csv(out / f"gen_collapse_sweep_{sk}_{cid}.csv", index=False)
             collapse.append(x)
             print(f"  collapse sweep {sk} {cid}: solves to {x['last_solved_mw']} MW, fails at {x['first_failed_mw']} MW",
                   flush=True)
@@ -261,37 +276,58 @@ def gen_stage(sc, cfg: dict, crit: Criteria, out: Path, quick: bool = False) -> 
              "project_mva": proj_mva, "rating_mw": rating}
     return {"poi": {**poi, "kv": float(sc.kv[bus])}, "plant": gc["plant"], "scenarios": scen,
             "rounds": rounds, "final_upgrades": r["upgrades"], "short_circuit": short, "collapse": collapse,
+            "pre_project_divergence": diag,
             "runtime_s": time.time() - t0}
 
 
-def sensitivity_stage(cfg: dict, crit: Criteria, out: Path, main_ll: dict | None, quick: bool = False) -> dict:
+def round0_limits(g, cfg: dict, crit: Criteria, pois: list, quick: bool = False, tag: str = "") -> tuple[list, list]:
+    """Round-0 (existing network) strict and attributable limits at every POI for the case `g`
+    (already scaled and dispatched), with its own pre-project N-1 as the attribution reference and
+    every limit confirmed with full N-1. Returns (rows, confirmation records)."""
+    lc = cfg["large_load"]
+    keys = ("strict_mw", "strict_mw_screened", "strict_type", "strict_element", "strict_event", "strict_value",
+            "attributable_mw", "attributable_mw_screened", "attr_type", "attr_element", "attr_event", "attr_value",
+            "monotonic")
+    eng = ContingencyEngine(g, crit, balance_slack(g))
+    s0, v0, _ = eng.run(None)
+    print(f"{tag}: N-1 reference", flush=True)
+    _, viol, _ = eng.run_many(p1_contingencies(g))
+    viol["element"] = viol["element"].fillna("")
+    study = LargeLoadStudy(g, crit, pd.DataFrame(v0, columns=VIOL_COLS), viol, pf=lc["pf"],
+                           step_mw=cfg["quick"]["large_load_step_mw"] if quick else lc["step_mw"],
+                           max_mw=lc["max_mw"], hops=lc["hops"], top_n=lc["top_n"])
+    rows, conf = [], []
+    for poi in pois:
+        poi = {**poi, "bus": g.bus_pos(poi["bus_id"])}
+        print(f"  {tag} {poi['key']}", flush=True)
+        rp = study.run_poi(poi, rounds=0)
+        st = rp["stages"][0]
+        rows.append({"poi": poi["key"], "load_mw": float(g.ld_p[g.ld_on].sum()), "slack_pg_mw": s0["slack_pg_mw"],
+                     **{k: st.get(k) for k in keys}})
+        conf += [{"poi": poi["key"], **c} for c in rp["confirmations"]]
+    return rows, conf
+
+
+def sensitivity_stage(cfg: dict, crit: Criteria, out: Path, main_ll: dict | None, quick: bool = False,
+                      loader=load_activsg2000) -> dict:
     """Strict and attributable limits on the existing network (round 0) at other load levels."""
     lc = cfg["large_load"]
     pois = lc["pois"][: cfg["quick"]["large_load_pois"]] if quick else lc["pois"]
     levels = cfg.get("sensitivity", {}).get("load_factors", [1.00, 1.03])
     if quick:
         levels = levels[:1]
-    keys = ("strict_mw", "strict_type", "strict_element", "strict_event", "strict_value", "attributable_mw",
-            "attr_type", "attr_element", "attr_event", "attr_value", "monotonic")
-    rows = []
+    keys = ("strict_mw", "strict_mw_screened", "strict_type", "strict_element", "strict_event", "strict_value",
+            "attributable_mw", "attributable_mw_screened", "attr_type", "attr_element", "attr_event", "attr_value",
+            "monotonic")
+    rows, conf = [], []
     t0 = time.time()
     for lf in levels:
-        g = load_activsg2000()
+        g = loader()
         scale_load(g, lf)
-        eng = ContingencyEngine(g, crit, balance_slack(g))
-        s0, v0, _ = eng.run(None)
-        print(f"sensitivity x{lf:.2f}: N-1 reference", flush=True)
-        _, viol, _ = eng.run_many(p1_contingencies(g))
-        viol["element"] = viol["element"].fillna("")
-        study = LargeLoadStudy(g, crit, pd.DataFrame(v0, columns=VIOL_COLS), viol, pf=lc["pf"],
-                               step_mw=cfg["quick"]["large_load_step_mw"] if quick else lc["step_mw"],
-                               max_mw=lc["max_mw"], hops=lc["hops"], top_n=lc["top_n"])
-        for poi in pois:
-            poi = {**poi, "bus": g.bus_pos(poi["bus_id"])}
-            print(f"  x{lf:.2f} {poi['key']}", flush=True)
-            st = study.run_poi(poi, rounds=0)["stages"][0]
-            rows.append({"load_factor": lf, "poi": poi["key"], "load_mw": float(g.ld_p[g.ld_on].sum()),
-                         "slack_pg_mw": s0["slack_pg_mw"], **{k: st.get(k) for k in keys}})
+        r, c = round0_limits(g, cfg, crit, pois, quick, tag=f"sensitivity x{lf:.2f}")
+        rows += [{"load_factor": lf, **x} for x in r]
+        conf += [{"load_factor": lf, **x} for x in c]
+    pd.DataFrame(conf).round(5).to_csv(out / "sensitivity_confirmations.csv", index=False)
     for p in (main_ll or {}).get("pois", []):
         st = p["stages"][0]
         rows.append({"load_factor": cfg["study_case"]["load_factor"], "poi": p["poi"]["key"],

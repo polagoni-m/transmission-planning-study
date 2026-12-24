@@ -105,7 +105,7 @@ def _large_load_bars(ax, summary: dict) -> None:
                     fontsize=7, rotation=90)
     ax.set_xticks(x, labels)
     ax.set_ylabel("Data-center load (MW)")
-    ax.set_title("Load each POI can take: strict and attributable limits")
+    ax.set_title("Load each POI can take (limits confirmed with full N-1)")
     ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=2, fontsize=8)
     ax.set_ylim(0, top * 1.25)
 

@@ -16,6 +16,11 @@ Two limits are reported for every round:
     distribution factor >= 3% on the outaged branch for voltage; every new non-convergence).
     Violations set aside by this screen are listed.
 
+Every reported limit is confirmed with full N-1: at the last passing step of the screened search,
+every P1 event is solved in AC; if a step fails the full check, the limit steps down one step and
+is checked again (LargeLoadStudy.confirm). The screened value, the confirmed value and every check
+are stored. Upgrade selection uses the screened search.
+
 Voltage-deviation review flags are counted and listed but never decide a limit. The distribution
 factor is (DC flow with the project - flow without) / project MW, taken from the actual dispatch
 difference. The search continues two steps past the first attributable failure and reports
@@ -33,7 +38,8 @@ import pandas as pd
 
 from .contingency import ContingencyEngine, attributable, concat, p1_contingencies, worst_violation
 from .criteria import Criteria
-from .dcscreen import DCScreen, dc_matrices, impact_filter, project_dfax, select_events
+from .dcscreen import (DCScreen, dc_matrices, impact_filter, project_dfax, project_dfax_losses_at_loads,
+                       select_events)
 from .dispatch import balance_slack, redispatch
 from .grid import Grid
 from .powerflow import solve_robust
@@ -69,6 +75,9 @@ class StepResult:
     max_event_slack_pg_mw: float = np.nan
     flag_cap_bound: bool = False
     attr_ok_old_rule: bool = True
+    loss_share: float = np.nan
+    max_dfax_loss_diff: float = np.nan
+    n_loss_alt_flips: int = 0
 
 
 def bank_size_mvar(g: Grid, bus: int) -> float:
@@ -156,8 +165,9 @@ class LargeLoadStudy:
         self.extra_steps = extra_steps
         self._dc = None
 
-    def evaluate(self, g: Grid, lidx: int, poi_bus: int, mw: float) -> StepResult:
-        """`g` holds the pre-project dispatch with the load at 0 MW; it is left unchanged."""
+    def evaluate(self, g: Grid, lidx: int, poi_bus: int, mw: float, full: bool = False) -> StepResult:
+        """`g` holds the pre-project dispatch with the load at 0 MW; it is left unchanged.
+        `full`: solve every P1 event instead of the screened set."""
         saved = g.g_p.copy()
         g.ld_p[lidx], g.ld_q[lidx] = mw, mw * self.tanphi
         redispatch(g, mw)
@@ -172,15 +182,19 @@ class LargeLoadStudy:
             eng = ContingencyEngine(g, self.crit, base)
             scr = DCScreen(g, base, self.crit.monitor_kv, matrices=self._dc)
             dfax = project_dfax(scr, g, saved, poi_bus, mw, inject=False)
+            dfax_alt, loss_share = project_dfax_losses_at_loads(scr, g, saved, poi_bus, mw, inject=False)
             s0, v0, _ = eng.run(None)
             ctgs = p1_contingencies(g)
             by_cid = {c.cid: c for c in ctgs}
             sel, dc = select_events(g, scr, ctgs, self.crit, poi_bus, self.hops, self.top_n, self.ref_cids)
+            if full:
+                sel = ctgs
             res, viol, _ = eng.run_many(sel)
             att = concat([attributable(pd.DataFrame(v0), self.ref_p0, self.crit),
                           attributable(viol, self.ref_p1, self.crit)])
-            att = impact_filter(att, g, scr, dfax, poi_bus, self.crit, by_cid)
+            att = impact_filter(att, g, scr, dfax, poi_bus, self.crit, by_cid, dfax_alt=dfax_alt)
             counted = att[att.counts] if len(att) else att.assign(impact=pd.Series(dtype=bool))
+            flips = int((counted.impact.astype(bool) != counted.impact_loss_alt.astype(bool)).sum()) if len(counted) else 0
             conv = res[res.converged]
             return StepResult(mw, not len(counted), not counted.impact.any(), len(sel),
                               float(max(conv.max_loading_pct.max(), s0["max_loading_pct"])),
@@ -188,7 +202,9 @@ class LargeLoadStudy:
                               slack_pg_mw=s0.get("slack_pg_mw", np.nan), slack_pmax_mw=s0.get("slack_pmax_mw", np.nan),
                               max_event_slack_pg_mw=float(conv.slack_pg_mw.max()) if len(conv) else np.nan,
                               flag_cap_bound=bool(dc.attrs.get("flag_cap_bound", False)),
-                              attr_ok_old_rule=not counted.impact_old_rule.astype(bool).any() if len(counted) else True)
+                              attr_ok_old_rule=not counted.impact_old_rule.astype(bool).any() if len(counted) else True,
+                              loss_share=loss_share, max_dfax_loss_diff=float(np.abs(dfax - dfax_alt).max()),
+                              n_loss_alt_flips=flips)
         finally:
             g.ld_p[lidx], g.ld_q[lidx] = 0.0, 0.0
             g.g_p = saved
@@ -216,7 +232,9 @@ class LargeLoadStudy:
                           "events_run": r.events_run, "n_new": int(len(cnt)),
                           "n_new_project_related": int(cnt.impact.sum()) if len(cnt) else 0,
                           "n_review_flags": flags, "slack_pg_mw": r.slack_pg_mw, "slack_pmax_mw": r.slack_pmax_mw,
-                          "max_event_slack_pg_mw": r.max_event_slack_pg_mw, "flag_cap_bound": r.flag_cap_bound})
+                          "max_event_slack_pg_mw": r.max_event_slack_pg_mw, "flag_cap_bound": r.flag_cap_bound,
+                          "loss_share": r.loss_share, "max_dfax_loss_diff": r.max_dfax_loss_diff,
+                          "n_loss_alt_flips": r.n_loss_alt_flips})
             if len(cnt) and attr_fail is None:
                 aside = cnt[~cnt.impact.astype(bool)]
                 filtered.extend(aside.assign(round=rnd, mw=mw).to_dict("records"))
@@ -247,16 +265,55 @@ class LargeLoadStudy:
             mw += self.step
         return strict, attr, strict_fail, attr_fail, monotonic
 
+    def confirm(self, g: Grid, lidx: int, poi_bus: int, limit: float, kind: str, rnd: int, cache: dict,
+                checks: list) -> float:
+        """Full N-1 check of a screened limit (`kind` 'strict' or 'attributable'): solve every P1
+        event at the limit step; if it fails, step down one step and check again. Returns the
+        confirmed limit (0 if no step passes). Every check is appended to `checks`."""
+        mw = limit
+        while mw > 1e-9:
+            if mw not in cache:
+                cache[mw] = self.evaluate(g, lidx, poi_bus, mw, full=True)
+            r = cache[mw]
+            ok = r.strict_ok if kind == "strict" else r.attr_ok
+            rec = {"round": rnd, "limit": kind, "screened_mw": limit, "mw": mw, "events_run": r.events_run, "ok": ok,
+                   "max_event_slack_pg_mw": r.max_event_slack_pg_mw}
+            if not ok:
+                v = r.violations
+                if len(v):
+                    m = v.counts.astype(bool)
+                    if kind != "strict":
+                        m &= v.impact.astype(bool)
+                    v = v[m]
+                w = worst_violation(v)
+                if w is not None:
+                    rec.update(vtype=w["vtype"], element=w["element"], event=w["label"], value=_num(w["value"]),
+                               ref_value=_num(w["ref_value"]), dfax=_num(w.get("dfax")), n_counted=int(len(v)),
+                               impact=bool(w.get("impact", False)), hops=_num(w.get("hops")))
+            checks.append(rec)
+            if self.progress:
+                print(f"    confirm round {rnd} {kind} {mw:6.0f} MW full N-1 ({r.events_run} events): "
+                      f"{'pass' if ok else 'fail'}", flush=True)
+            if ok:
+                return mw
+            mw -= self.step
+        return 0.0
+
     def run_poi(self, poi: dict, rounds: int = 3) -> dict:
         g = self.base.copy()
         bus = int(poi["bus"])
         lidx = g.add_load(bus, 0.0, 0.0, f"DATA CENTER {poi['key']}")
         history: list[Upgrade] = []
-        stages, curve, filtered = [], [], []
+        stages, curve, filtered, checks = [], [], [], []
         for rnd in range(rounds + 1):
             strict, attr, sfail, afail, mono = self.search(g, lidx, bus, rnd, curve, filtered)
-            stage = {"round": rnd, "upgrades": [u.description for u in history], "strict_mw": strict,
-                     "attributable_mw": attr, "monotonic": mono, **_old_rule_limit(curve, rnd)}
+            cache: dict = {}
+            n0 = len(checks)
+            strict_c = self.confirm(g, lidx, bus, strict, "strict", rnd, cache, checks)
+            attr_c = self.confirm(g, lidx, bus, attr, "attributable", rnd, cache, checks)
+            stage = {"round": rnd, "upgrades": [u.description for u in history], "strict_mw": strict_c,
+                     "attributable_mw": attr_c, "strict_mw_screened": strict, "attributable_mw_screened": attr,
+                     "confirmations": checks[n0:], "monotonic": mono, **_old_rule_limit(curve, rnd)}
             if sfail is not None:
                 v = sfail.violations[sfail.violations.counts]
                 w = worst_violation(v)
@@ -270,6 +327,8 @@ class LargeLoadStudy:
                 stage.update(attr_limit_step_mw=afail.mw, attr_type=w["vtype"], attr_element=w["element"],
                              attr_event=w["label"], attr_value=_num(w["value"]), attr_ref_value=_num(w["ref_value"]),
                              attr_dfax=_num(w["dfax"]), attr_n=int(len(v)))
+            _apply_confirmation(stage, "strict", "strict")
+            _apply_confirmation(stage, "attributable", "attr")
             stages.append(stage)
             if afail is None or rnd == rounds:
                 break
@@ -279,8 +338,24 @@ class LargeLoadStudy:
             stage["next_upgrade"] = up.description
             if self.progress:
                 print(f"  upgrade: {up.description}", flush=True)
-        return {"poi": poi, "stages": stages, "curve": curve, "filtered": filtered,
+        return {"poi": poi, "stages": stages, "curve": curve, "filtered": filtered, "confirmations": checks,
                 "upgrades": [{"kind": u.kind, "description": u.description} for u in history]}
+
+
+def _apply_confirmation(stage: dict, kind: str, prefix: str) -> None:
+    """When the full N-1 check lowered a limit, the limiting violation reported for it is the one
+    found by that check at the lowest failing step."""
+    fails = [c for c in stage["confirmations"] if c["limit"] == kind and not c["ok"] and c.get("vtype")]
+    stage[f"{prefix}_basis"] = "full N-1 check" if fails else "screened search, confirmed by full N-1"
+    if not fails:
+        return
+    c = min(fails, key=lambda x: x["mw"])
+    stage.update({f"{prefix}_limit_step_mw": c["mw"], f"{prefix}_type": c["vtype"], f"{prefix}_element": c["element"],
+                  f"{prefix}_event": c["event"], f"{prefix}_value": c["value"], f"{prefix}_ref_value": c["ref_value"]})
+    if prefix == "attr":
+        stage["attr_dfax"] = c.get("dfax")
+    else:
+        stage["strict_project_related"] = bool(c.get("impact"))
 
 
 def _old_rule_limit(curve: list, rnd: int) -> dict:
