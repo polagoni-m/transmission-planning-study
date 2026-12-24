@@ -21,7 +21,6 @@ th, td { border: 0.5pt solid #999; padding: 2pt 3pt; font-size: 6.5pt; vertical-
 th { background-color: #e8edf3; }
 code { font-family: Courier; font-size: 6.5pt; }
 blockquote { color: #333; border-left: 2pt solid #2b6cb0; padding-left: 6pt; }
-img { width: 22cm; }
 p.li { margin: 0 0 2pt 10pt; }
 """
 
@@ -33,11 +32,34 @@ def _lists_to_paragraphs(html: str) -> str:
     return html
 
 
+# printed width per figure (landscape letter, 1.3 cm margins): wide figures fill the line, square ones do not
+FIG_WIDTH_CM = {"hero.png": 19.0, "dc_vs_ac.png": 9.5, "base_case.png": 20.0, "n1_worst.png": 21.0,
+                "large_load_curves.png": 22.0, "gen_interconnect.png": 22.0}
+
+
+def _size_images(html: str) -> str:
+    def one(m):
+        src = m.group(1)
+        w = FIG_WIDTH_CM.get(Path(src).name, 18.0)
+        return f'<img src="{src}" width="{w * 37.8:.0f}" style="width: {w}cm;"'
+    return re.sub(r'<img[^>]*?src="([^"]+)"', one, html)
+
+
+def _hero_first(md: str) -> str:
+    """Put the overview figure before the executive summary so page 1 is not left half empty."""
+    hero = "![Study overview](figures/hero.png)"
+    if hero in md and "## 1." in md:
+        md = md.replace(hero + "\n", "", 1)
+        md = md.replace("## 1.", hero + "\n\n## 1.", 1)
+    return md
+
+
 def main() -> None:
     rep = ROOT / "report"
     md = (rep / "STUDY_REPORT.md").read_text()
+    md = _hero_first(md)
     md = re.sub(r"</?details>|<summary>(.*?)</summary>", lambda m: f"**{m.group(1)}**" if m.group(1) else "", md)
-    html = _lists_to_paragraphs(markdown.markdown(md, extensions=["tables"]))
+    html = _size_images(_lists_to_paragraphs(markdown.markdown(md, extensions=["tables"])))
     doc = (f"<html><head><meta charset='utf-8'><title>{TITLE}</title><meta name='author' content='polagoni-m'>"
            f"<meta name='subject' content='Steady-state planning study on a public synthetic grid'>"
            f"<style>{CSS}</style></head><body>{html}</body></html>")

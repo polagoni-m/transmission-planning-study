@@ -27,13 +27,25 @@ def main() -> None:
           f"({sp['loss_pct_of_load']:.2f}%), P0 max loading {sp['p0_max_loading_pct']:.1f}%, "
           f"P0 thermal/voltage exceedances {sp['p0_thermal_violations']}/{sp['p0_voltage_violations']}, "
           f"V {sp['vmin_pu']:.3f}-{sp['vmax_pu']:.3f} pu")
+    print(f"slack: {sp.get('slack_unit')} P0 {sp.get('slack_pg_mw', float('nan')):,.1f} MW, Pmin "
+          f"{sp.get('slack_pmin_mw', float('nan')):,.1f} / Pmax {sp.get('slack_pmax_mw', float('nan')):,.1f} MW; "
+          f"units outside Pmin/Pmax {sp.get('units_outside_limits')}")
+    if "max_event_slack_pg_mw" in n1:
+        print(f"slack over all N-1 events (same slack unit): {n1['min_event_slack_pg_mw']:,.1f}-"
+              f"{n1['max_event_slack_pg_mw']:,.1f} MW vs Pmin {n1['slack_pmin_mw']:,.1f} / Pmax "
+              f"{n1['slack_pmax_mw']:,.1f} MW; events above Pmax {n1['events_slack_above_pmax']}, below Pmin "
+              f"{n1['events_slack_below_pmin']}; slack moved {n1.get('slack_moved_events')}"
+              + (f" (largest excess of a moved slack {n1['moved_slack_max_over_pmax_mw']:.1f} MW)"
+                 if "moved_slack_max_over_pmax_mw" in n1 else ""))
+        for e in n1.get("slack_above_pmax_events", [])[:5]:
+            print(f"   slack above Pmax: {e['label']}: {e['slack_pg_mw']:.1f} MW vs {e['slack_pmax_mw']:.1f} MW")
     k = n1["events_by_kind"]
     print(f"N-1: {n1['events_ac_solved']:,} AC events ({k['branch']:,} branch + {k['gen']} unit + {k['shunt']} shunt) in "
-          f"{n1['ac_seconds']:.0f} s on {n1['workers']} workers; events with thermal / voltage / deviation violations "
-          f"{n1['events_with_thermal_violation']} / {n1['events_with_voltage_violation']} / "
-          f"{n1['events_with_deviation_violation']}; non-convergent {n1['diverged']}; islanding {n1['islanding_events']} "
+          f"{n1['ac_seconds']:.0f} s on {n1['workers']} workers; events with thermal / voltage violations "
+          f"{n1['events_with_thermal_violation']} / {n1['events_with_voltage_violation']}; events with an 8% "
+          f"voltage-stability review flag {n1['events_with_deviation_violation']}; non-convergent {n1['diverged']}; islanding {n1['islanding_events']} "
           f"({n1['islanding_events_with_load_loss']} with load loss); max loading {n1['max_post_ctg_loading_pct']:.1f}%, "
-          f"V {n1['min_post_ctg_vm_pu']:.3f}-{n1['max_post_ctg_vm_pu']:.3f} pu; violations thermal/low/high/dev "
+          f"V {n1['min_post_ctg_vm_pu']:.3f}-{n1['max_post_ctg_vm_pu']:.3f} pu; violations thermal/low/high, review flags "
           f"{n1['thermal_violations']}/{n1['low_voltage_violations']}/{n1['high_voltage_violations']}/"
           f"{n1['deviation_violations']}")
     print(f"DC screen: {n1['dc_seconds']:.1f} s for all events vs {n1['ac_seconds']:.0f} s AC; worst-loading "
@@ -55,7 +67,19 @@ def main() -> None:
               f"attributable {a['attributable_mw']:.0f} MW ({a.get('attr_type')} {a.get('attr_element')} / "
               f"{a.get('attr_event')}, {a.get('attr_value')})")
         print(f"   best strict {bs['strict_mw']:.0f} MW (round {bs['round']}); best attributable {ba['attributable_mw']:.0f} MW "
-              f"(round {ba['round']}) with {'; '.join(ba['upgrades']) or 'no upgrades'}; set-aside records {p['n_set_aside']}")
+              f"(round {ba['round']}) with {'; '.join(ba['upgrades']) or 'no upgrades'}; set-aside records {p['n_set_aside']}; "
+              f"pass/fail monotonic in MW: {', '.join(str(x.get('monotonic')) for x in st)}")
+        print(f"   round 0 attributable limit under the earlier impact rule: "
+              f"{a.get('attributable_mw_old_rule', float('nan')):.0f} MW"
+              + ("" if a.get("old_rule_failed_in_run", True) else " or more (no failure in the steps run)"))
+        for x in st:
+            print(f"   round {x['round']}: strict {x['strict_mw']:.0f} MW ({x.get('strict_type')} {x.get('strict_element')}), "
+                  f"attributable {x['attributable_mw']:.0f} MW ({x.get('attr_type')} {x.get('attr_element')} / "
+                  f"{x.get('attr_event')}), upgrades: {'; '.join(x['upgrades']) or 'none'}")
+        cv = pd.read_csv(res / f"large_load_curve_{p['poi']['key']}.csv")
+        print(f"   slack over all steps: P0 max {cv.slack_pg_mw.max():,.1f} MW, post-contingency max "
+              f"{cv.max_event_slack_pg_mw.max():,.1f} MW vs Pmax {cv.slack_pmax_mw.max():,.1f} MW; flag cap bound at "
+              f"{int(cv.flag_cap_bound.sum())} steps")
         m = n1r[(n1r.label == a.get("strict_event")) & (n1r.worst_branch == a.get("strict_element"))]
         if len(m):
             print(f"   strict-limiting element before any load: {m.max_loading_pct.iloc[0]:.1f}% of Rate A for that event "
@@ -74,19 +98,37 @@ def main() -> None:
     g = s.get("gen_interconnect")
     if g:
         for rd in g["rounds"]:
-            print(f"solar+BESS round {rd['round']}: new {rd['n_new']}, set aside {rd['n_set_aside']}, network "
+            print(f"solar+BESS round {rd['round']}: new {rd['n_new']}, set aside {rd['n_set_aside']}, review flags "
+                  f"{rd.get('n_review_flags')}, network "
                   f"{'; '.join(rd['upgrades']) or 'existing'}")
             for r in rd["table"]:
                 print(f"   {r['scenario']}: plant {r['plant_mw']:.0f} MW, Q {r['plant_q_mvar']:.0f} Mvar, load {r['load_mw']:,.0f} MW, "
                       f"P0 max {r['p0_max_loading_pre']:.1f}->{r['p0_max_loading_post']:.1f}%, "
                       f"P1 max {r['p1_max_loading_pre']:.1f}->{r['p1_max_loading_post']:.1f}%, new P0/P1 "
-                      f"{r['p0_new']}/{r['p1_new']}, caps out {r['caps_switched_out']}")
+                      f"{r['p0_new']}/{r['p1_new']} (thermal/voltage/non-convergent {r.get('n_new_thermal')}/"
+                      f"{r.get('n_new_voltage')}/{r.get('n_new_diverged')}), review flags {r.get('n_review_flags')}, "
+                      f"set aside {r.get('n_set_aside')}, N-1 events pre/post {r.get('events_run_pre')}/{r.get('events_run')}, "
+                      f"caps out {r['caps_switched_out']}, re-switched after plant {r.get('caps_reswitched_post')}, "
+                      f"units decommitted {r.get('units_decommitted')}+{r.get('units_decommitted_post')}, outside limits "
+                      f"{r.get('units_outside_limits')}, slack {r.get('slack_pg_post', float('nan')):.0f} MW "
+                      f"(event max {r.get('max_event_slack_pg_post', float('nan')):.0f}) vs Pmin/Pmax "
+                      f"{r.get('slack_pmin_mw', float('nan')):.0f}/{r.get('slack_pmax_mw', float('nan')):.0f}")
+            for v in rd.get("violations", []):
+                print(f"      {v.get('scenario')} {v.get('category')} {v['vtype']}: {v['element']} / {v['label']}: "
+                      f"{v['value']} (before {v.get('ref_value')})")
+        for c in g.get("collapse", []):
+            print(f"collapse: {c['label']} ({c.get('scenario')}): solves up to {c['last_solved_mw']} MW of plant output, "
+                  f"fails from {c['first_failed_mw']} MW")
         scx = g["short_circuit"]
         for key in ("existing", "with_upgrades"):
             x = scx[key]
             print(f"short circuit ({key}): sync {x['sk_mva_sync']:,.0f} MVA, {x['ik_ka_sync']:.2f} kA; existing IBR "
                   f"+{x['ik_ka_ibr_existing']:.2f} kA; project +{x['ik_ka_project']:.2f} kA; total {x['ik_ka_total']:.2f} kA; "
                   f"SCR {x['scr']:.1f}")
+    for r in s.get("sensitivity", {}).get("rows", []):
+        print(f"load x{r['load_factor']:.2f} {r['poi']}: strict {r['strict_mw']:.0f} MW ({r.get('strict_type')} "
+              f"{r.get('strict_element')} / {r.get('strict_event')}), attributable {r['attributable_mw']:.0f} MW "
+              f"({r.get('attr_type')} {r.get('attr_element')} / {r.get('attr_event')}), monotonic {r.get('monotonic')}")
     print(f"runtime {s['runtime_s'] / 60:.1f} min")
 
 
