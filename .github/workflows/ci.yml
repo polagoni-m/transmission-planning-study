@@ -8,6 +8,8 @@ jobs:
   test-and-quick-study:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      TPS_WORKERS: "4"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

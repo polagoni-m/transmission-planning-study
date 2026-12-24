@@ -1,145 +1,264 @@
-"""Contingency engine and DC screening correctness on hand-checkable cases."""
-import copy
-import warnings
-
+"""Contingency engine, attribution and DC screening on hand-checkable cases."""
 import numpy as np
-import pandapower as pp
 import pandas as pd
 import pytest
 
-from tps.case import load_builtin, solve
+import tps.contingency as ctgmod
+from tps.case import load_builtin
 from tps.contingency import ContingencyEngine, attributable, p1_contingencies, worst_violation
 from tps.criteria import Criteria
-from tps.dcscreen import DCScreen
+from tps.dcscreen import DCScreen, dc_flows, dc_matrices, impact_filter, project_dfax
 from tps.dispatch import redispatch
-from tps.network import branch_flows, branch_table, set_branch
+from tps.network import radial_buses
+from tps.powerflow import slack_and_live, solve
 
 CRIT = Criteria()
+CRIT0 = Criteria(monitor_kv=0.0)
 
 
-def _engine(name):
-    net = load_builtin(name)
-    br = branch_table(net, monitor_kv=0.0)
-    return net, br, ContingencyEngine(net, br, CRIT)
+def _ctg(ctgs, kind, idx):
+    return next(c for c in ctgs if c.kind == kind and c.idx == idx)
 
 
 def test_case9_outage_equals_direct_power_flow():
-    net, br, eng = _engine("case9")
-    row = int(br.index[(br.from_bus == 4) & (br.to_bus == 5)][0])   # bus5-bus6 line (0-based 4-5)
-    ctg = [c for c in p1_contingencies(net, br) if c.kind == "branch" and c.idx == row][0]
-    s, v, f = eng.run(ctg, keep_flows=True)
-    ref = copy.deepcopy(net)
-    set_branch(ref, br, row, False)
-    solve(ref)
-    expect = branch_flows(ref, br)
+    g = load_builtin("case9")
+    eng = ContingencyEngine(g, CRIT0)
+    k = int(np.flatnonzero((g.br_f == 4) & (g.br_t == 5))[0])        # bus 5 - bus 6 line
+    s, v, f = eng.run(_ctg(p1_contingencies(g), "branch", k), keep_flows=True)
+    ref = g.copy()
+    ref.br_on[k] = False
+    direct = solve(ref)
     assert s["converged"] and s["status"] == "ok"
-    # Both solves stop at the NR mismatch tolerance (1e-8 MVA) from different starting points
-    # (warm start vs default start), so flows agree to the convergence tolerance, not to
-    # machine precision: checked at 1e-6 MVA -> 2.7e-5 MW gap, 1e-9 MVA -> 2e-12 MW gap.
-    np.testing.assert_allclose(f.p_from.to_numpy(), expect.p_from.to_numpy(), atol=1e-5)
-    # engine restores the element afterwards
-    assert bool(net.line.at[br.at[row, "eidx"], "in_service"])
+    np.testing.assert_allclose(f, direct.sf.real, atol=1e-5)
+    assert g.br_on[k]                                                  # restored afterwards
 
 
-def test_case9_generator_branches_are_islanding():
-    net, br, eng = _engine("case9")
-    gen_buses = set(net.gen.bus) | set(net.ext_grid.bus)
-    # each generator hangs off one radial branch: 3 bridges
-    assert len(eng.bridges) == 3
-    for row in eng.bridges:
-        isl = eng.island_buses(row)
-        assert len(isl) == 1 and isl <= gen_buses
+def test_every_branch_unit_and_shunt_is_an_event(activsg):
+    g = activsg
+    ctgs = p1_contingencies(g)
+    kinds = pd.Series([c.kind for c in ctgs]).value_counts()
+    assert kinds["branch"] == g.nl                                     # lines and transformers
+    br_idx = {c.idx for c in ctgs if c.kind == "branch"}
+    assert br_idx >= set(np.flatnonzero(g.br_kind == "xfmr"))
+    units = {c.idx for c in ctgs if c.kind == "gen"}
+    assert units == set(np.flatnonzero(g.g_on & (g.g_p >= 1.0)))      # every unit, wind/solar and shared-bus units too
+    assert any(g.g_fuel[i] == "wind" for i in units)
+    shared = [i for i in units if (g.g_bus == g.g_bus[i]).sum() > 1]
+    assert len(shared) > 10
+    assert kinds["shunt"] == g.sh_on.sum()
 
 
-def test_case9_gen_branch_outage_redispatches_lost_unit():
-    net, br, eng = _engine("case9")
-    g_bus = int(net.gen.bus.iloc[0])
-    row = [r for r in eng.bridges if eng.island_buses(r) == {g_bus}][0]
-    ctg = [c for c in p1_contingencies(net, br) if c.kind == "branch" and c.idx == row][0]
-    s, _, _ = eng.run(ctg)
-    assert s["status"] == "island"
-    assert s["lost_gen_mw"] == pytest.approx(float(net.gen.p_mw.iloc[0]))
+def test_case9_unit_branch_outage_islands_unit_and_moves_slack():
+    g = load_builtin("case9")
+    eng = ContingencyEngine(g, CRIT0)
+    ctgs = p1_contingencies(g)
+    # bus 2 unit hangs off one branch: opening it de-energises the unit's bus
+    gi = int(np.flatnonzero(g.g_bus == 1)[0])
+    k = int(np.flatnonzero((g.br_f == 1) | (g.br_t == 1))[0])
+    s, _, _ = eng.run(_ctg(ctgs, "branch", k))
+    assert s["status"] == "island" and s["island_buses"] == 1
+    assert s["lost_gen_mw"] == pytest.approx(g.g_p[gi])
     assert s["lost_load_mw"] == 0.0
+    # the slack unit's own branch: the largest remaining unit becomes the slack
+    k0 = int(np.flatnonzero((g.br_f == g.ref) | (g.br_t == g.ref))[0])
+    s, _, _ = eng.run(_ctg(ctgs, "branch", k0))
+    assert s["converged"] and s["slack_moved"]
 
 
-def _dc_solved(net):
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        pp.rundcpp(net)
+def test_unit_trip_is_redispatched_not_left_to_the_slack():
+    g = load_builtin("case9")
+    eng = ContingencyEngine(g, CRIT0)
+    gi = int(np.argmax(np.where(g.g_bus != g.ref, g.g_p, 0)))
+    s, _, _ = eng.run(_ctg(p1_contingencies(g), "gen", gi))
+    lost = s["lost_gen_mw"]
+    assert lost == pytest.approx(g.g_p[gi])
+    # the slack picks up losses, not the lost unit: other units are redispatched by participation factors
+    assert s["slack_pg_mw"] - eng.base.pg[g.g_bus == g.ref][0] < 0.5 * lost
+
+
+def test_islanded_load_is_counted_as_lost(activsg):
+    g = activsg.copy()
+    rad = radial_buses(g)
+    ld_p, _ = g.bus_load()
+    no_gen = ~np.isin(np.arange(g.nb), g.g_bus[g.g_on])
+    bus = int(np.flatnonzero(rad & (ld_p > 5) & no_gen)[0])
+    k = int(np.flatnonzero(g.br_on & ((g.br_f == bus) | (g.br_t == bus)))[0])
+    eng = ContingencyEngine(g, CRIT)
+    s, _, _ = eng.run(_ctg(p1_contingencies(g), "branch", k))
+    assert s["status"] == "island"
+    assert s["lost_load_mw"] == pytest.approx(ld_p[bus])
+
+
+def test_full_p1_on_published_case_uses_emergency_voltage_limits(activsg):
+    """Full AC N-1 of the published case: every event solves, low and high voltages are both
+    reported against the P1 (emergency) range."""
+    g = activsg.copy()
+    eng = ContingencyEngine(g, CRIT)
+    rows, viol, _ = eng.run_many(p1_contingencies(g), workers=4)
+    assert rows.converged.all()
+    lo = viol[viol.vtype == "low_v"]
+    hi = viol[viol.vtype == "high_v"]
+    assert len(lo) and len(hi)
+    assert (lo.limit == CRIT.v_min_emergency).all() and (lo.value < CRIT.v_min_emergency).all()
+    assert (hi.limit == CRIT.v_max_emergency).all() and (hi.value > CRIT.v_max_emergency).all()
+    assert CRIT.v_min_emergency == 0.90 and CRIT.v_max_emergency == 1.05
+    dev = viol[viol.vtype == "dev_v"]                         # ERCOT PG 4.1.1.4 deviation criterion
+    assert len(dev) and (dev.limit == 0.08).all() and (dev.value > 0.08).all()
+    assert CRIT.n1_limit_pct_of_rate_a == pytest.approx(110.0)
+
+
+def test_non_convergence_is_reported(monkeypatch):
+    g = load_builtin("case9")
+    eng = ContingencyEngine(g, CRIT0)
+    real = ctgmod.solve_robust
+
+    def fail(*a, **k):
+        r = real(*a, **k)
+        r.converged = False
+        return r
+    monkeypatch.setattr(ctgmod, "solve_robust", fail)
+    c = p1_contingencies(g)[3]
+    s, v, _ = eng.run(c)
+    assert not s["converged"] and s["status"] == "diverged"
+    assert [x["vtype"] for x in v] == ["diverged"]
+    att = attributable(pd.DataFrame(v), pd.DataFrame(columns=["cid", "vtype", "element", "value"]), CRIT)
+    assert att.basis.tolist() == ["new_collapse"] and att.counts.all()
+
+
+def _dc_case(name):
+    g = load_builtin(name)
+    ref, _ = slack_and_live(g)
+    return g, ref
 
 
 @pytest.mark.parametrize("name", ["case9", "case14", "case30"])
 def test_lodf_matches_dc_power_flow_exactly(name):
     """LODF-predicted post-outage flows equal a DC power flow with the branch removed."""
-    net = load_builtin(name)
-    br = branch_table(net, monitor_kv=0.0)
-    _dc_solved(net)
-    scr = DCScreen(net, br, branch_flows(net, br))
+    g, ref = _dc_case(name)
+    r = solve(g, qlim=False)
+    scr = DCScreen(g, r, 0.0, flows_mw=dc_flows(g, ref))
     checked = 0
-    for k in br.index:
+    for k in range(g.nl):
         post = scr.branch_outage_flows(k)
         if post is None:
             continue
-        n2 = copy.deepcopy(net)
-        set_branch(n2, br, k, False)
-        _dc_solved(n2)
-        dc = branch_flows(n2, br).p_from.to_numpy()
-        np.testing.assert_allclose(post, dc, atol=1e-6)
+        g2 = g.copy()
+        g2.br_on[k] = False
+        np.testing.assert_allclose(post, dc_flows(g2, ref), atol=1e-6)
         checked += 1
     assert checked >= 5
 
 
 def test_ptdf_gen_outage_matches_dc_power_flow():
-    net = load_builtin("case14")
-    br = branch_table(net, monitor_kv=0.0)
-    _dc_solved(net)
-    scr = DCScreen(net, br, branch_flows(net, br))
-    gi = int(net.gen.index[net.gen.p_mw > 1][0])
+    g, ref = _dc_case("case14")
+    r = solve(g, qlim=False)
+    scr = DCScreen(g, r, 0.0, flows_mw=dc_flows(g, ref))
+    gi = int(np.flatnonzero((g.g_p > 1) & (g.g_bus != ref))[0])
     post = scr.gen_outage_flows(gi)
-    n2 = copy.deepcopy(net)
-    lost = float(n2.gen.at[gi, "p_mw"])
-    n2.gen.at[gi, "in_service"] = False
-    redispatch(n2, lost)
-    _dc_solved(n2)
-    np.testing.assert_allclose(post, branch_flows(n2, br).p_from.to_numpy(), atol=1e-6)
+    g2 = g.copy()
+    lost = float(g2.g_p[gi])
+    g2.g_on[gi] = False
+    redispatch(g2, lost)
+    np.testing.assert_allclose(post, dc_flows(g2, ref), atol=1e-6)
+
+
+def test_post_outage_project_dfax_matches_dc_power_flow():
+    """The impact screen uses DFAX after the outage: DFAX + LODF * DFAX_k, checked against DC flows
+    with the branch removed and 100 MW injected at the POI."""
+    g, ref = _dc_case("case30")
+    r = solve(g, qlim=False)
+    scr = DCScreen(g, r, 0.0, flows_mw=dc_flows(g, ref))
+    poi = 20
+    dfax = project_dfax(scr, g, poi, inject=True)
+    k = next(k for k in range(g.nl) if not scr.islanding[k] and abs(scr.lodf[:, k]).max() > 0.3)
+    l = int(np.argmax(np.where(np.arange(g.nl) == k, 0, np.abs(scr.lodf[:, k] * dfax[k]))))
+    g2 = g.copy()
+    g2.br_on[k] = False
+    base = dc_flows(g2, ref)
+    g3 = g2.copy()
+    g3.add_gen(poi, 100.0, 0, 0, 1.0, 100.0, 100.0, 100.0, "ibr", "PROJECT test")
+    redispatch(g3, -100.0)
+    expect = (dc_flows(g3, ref)[l] - base[l]) / 100.0
+    att = pd.DataFrame([{"cid": str(g.br_id[k]), "label": "", "vtype": "thermal", "element": "x", "value": 120.0,
+                         "limit": 110.0, "row": l, "bus": np.nan, "counts": True}])
+    by = {c.cid: c for c in p1_contingencies(g)}
+    out = impact_filter(att, g, scr, dfax, poi, CRIT0, by)
+    assert out.dfax.iloc[0] == pytest.approx(expect, abs=1e-6)
+    assert abs(out.dfax.iloc[0] - dfax[l]) > 1e-3          # differs from the pre-outage factor
+
+
+def test_impact_threshold_is_three_percent():
+    g, ref = _dc_case("case9")
+    r = solve(g, qlim=False)
+    scr = DCScreen(g, r, 0.0)
+    dfax = np.zeros(g.nl)
+    dfax[2], dfax[3] = 0.04, 0.02
+    att = pd.DataFrame([{"cid": "BASE", "label": "", "vtype": "thermal", "element": "a", "value": 101.0,
+                         "limit": 100.0, "row": 2, "bus": np.nan, "counts": True},
+                        {"cid": "BASE", "label": "", "vtype": "thermal", "element": "b", "value": 101.0,
+                         "limit": 100.0, "row": 3, "bus": np.nan, "counts": True}])
+    out = impact_filter(att, g, scr, dfax, 4, CRIT0, {})
+    assert out.impact.tolist() == [True, False]
 
 
 def test_lodf_close_to_ac_on_activsg_sample(activsg):
-    net = copy.deepcopy(activsg)
-    br = branch_table(net)
-    eng = ContingencyEngine(net, br, CRIT)
-    scr = DCScreen(net, br, eng.base_flows)
-    rows = [r for r in br.index[br.monitored] if not scr.islanding[r]][::150][:15]
-    ctgs = [c for c in p1_contingencies(net, br, gens=False) if c.idx in rows]
-    for c in ctgs:
-        _, _, f = eng.run(c, keep_flows=True)
-        post = scr.branch_outage_flows(c.idx)
-        mask = br.monitored.to_numpy() & (np.arange(len(br)) != c.idx)
-        err = np.abs(f.p_from.to_numpy()[mask] - post[mask])
-        # LODF applied to the AC base: flow errors are small compared with the redistributed flow
-        assert err.max() < 0.1 * abs(eng.base_flows.p_from[c.idx]) + 5.0
+    g = activsg.copy()
+    eng = ContingencyEngine(g, CRIT)
+    scr = DCScreen(g, eng.base, CRIT.monitor_kv)
+    ks = [k for k in np.flatnonzero(scr.mon) if not scr.islanding[k]][::150][:15]
+    ctgs = p1_contingencies(g, gens=False, shunts=False)
+    for k in ks:
+        _, _, f = eng.run(_ctg(ctgs, "branch", k), keep_flows=True)
+        post = scr.branch_outage_flows(k)
+        mask = scr.mon & (np.arange(g.nl) != k)
+        err = np.abs(f[mask] - post[mask])
+        assert err.max() < 0.1 * abs(scr.F[k]) + 5.0
 
 
 def test_attribution_rules():
-    ref = pd.DataFrame([{"cid": "L1", "vtype": "thermal", "element": "X", "value": 120.0},
-                        {"cid": "L2", "vtype": "low_v", "element": "B", "value": 0.89}])
-    new = pd.DataFrame([{"cid": "L1", "label": "", "vtype": "thermal", "element": "X", "value": 121.0, "limit": 110},
-                        {"cid": "L1", "label": "", "vtype": "thermal", "element": "Y", "value": 111.0, "limit": 110, "row": 3},
-                        {"cid": "L2", "label": "", "vtype": "low_v", "element": "B", "value": 0.875, "limit": 0.9}])
+    ref = pd.DataFrame([{"cid": "B1", "vtype": "thermal", "element": "X", "value": 120.0},
+                        {"cid": "B2", "vtype": "low_v", "element": "B", "value": 0.89},
+                        {"cid": "B3", "vtype": "diverged", "element": "", "value": np.nan},
+                        {"cid": "B4", "vtype": "low_v", "element": "C", "value": 0.88}])
+    new = pd.DataFrame([
+        {"cid": "B1", "label": "", "vtype": "thermal", "element": "X", "value": 121.0, "limit": 110},   # +1 pp
+        {"cid": "B1", "label": "", "vtype": "thermal", "element": "Y", "value": 111.0, "limit": 110, "row": 3},
+        {"cid": "B2", "label": "", "vtype": "low_v", "element": "B", "value": 0.875, "limit": 0.9},     # -0.015 pu
+        {"cid": "B3", "label": "", "vtype": "diverged", "element": "", "value": np.nan, "limit": np.nan},
+        {"cid": "B4", "label": "", "vtype": "diverged", "element": "", "value": np.nan, "limit": np.nan},
+        {"cid": "B5", "label": "", "vtype": "high_v", "element": "D", "value": 1.053, "limit": 1.05},   # < margin
+    ])
     att = attributable(new, ref, CRIT)
-    # +1 pp on a pre-existing overload is not attributed; a new overload is; -0.015 pu is
-    assert set(zip(att.cid, att.element)) == {("L1", "Y"), ("L2", "B")}
-    assert worst_violation(att)["element"] == "Y"
+    assert att.basis.tolist() == ["pre_existing", "new", "worsened", "pre_existing", "new_collapse", "below_margin"]
+    counted = att[att.counts]
+    assert set(zip(counted.cid, counted.element)) == {("B1", "Y"), ("B2", "B"), ("B4", "")}
+    assert worst_violation(counted)["cid"] == "B4"           # a collapse governs
 
 
 def test_engine_order_independent(activsg):
-    """Warm start is reset for each event, so results do not depend on event order."""
-    net = copy.deepcopy(activsg)
-    br = branch_table(net)
-    eng = ContingencyEngine(net, br, CRIT)
-    ctgs = p1_contingencies(net, br)[::300]
-    a, va, _ = eng.run_many(ctgs)
-    b, vb, _ = eng.run_many(ctgs[::-1])
+    g = activsg.copy()
+    eng = ContingencyEngine(g, CRIT)
+    ctgs = p1_contingencies(g)[::300]
+    a, _, _ = eng.run_many(ctgs, workers=1)
+    b, _, _ = eng.run_many(ctgs[::-1], workers=1)
     b = b.set_index("cid").loc[a.cid].reset_index()
     pd.testing.assert_series_equal(a.max_loading_pct, b.max_loading_pct, rtol=1e-6, check_names=False)
     pd.testing.assert_series_equal(a.vmin, b.vmin, rtol=1e-6, check_names=False)
+
+
+def test_parallel_run_equals_serial(activsg):
+    g = activsg.copy()
+    eng = ContingencyEngine(g, CRIT)
+    ctgs = p1_contingencies(g)[::60]
+    a, va, _ = eng.run_many(ctgs, workers=1)
+    b, vb, _ = eng.run_many(ctgs, workers=2)
+    pd.testing.assert_frame_equal(a, b)
+    pd.testing.assert_frame_equal(va.reset_index(drop=True), vb.reset_index(drop=True))
+
+
+def test_dc_matrices_shapes(activsg):
+    g = activsg
+    ref, _ = slack_and_live(g)
+    ptdf, lodf = dc_matrices(g, ref)
+    assert ptdf.shape == (g.nl, g.nb) and lodf.shape == (g.nl, g.nl)
+    assert np.allclose(ptdf[:, ref], 0.0)
