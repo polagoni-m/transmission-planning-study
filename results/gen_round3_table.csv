@@ -1,0 +1,5 @@
+scenario,plant_mw,events_run,p0_max_loading_pre,p0_max_loading_post,p1_max_loading_pre,p1_max_loading_post,poi_vm_pre,poi_vm_post,plant_q_mvar,p1_vmin_pre,p1_vmin_post,n_attributable,n_att_thermal,n_att_voltage,n_att_diverged,p0_only,sk_mva_pre,ik_ka_pre,ik_ka_post,ik_ka_ibr,scr
+SP_DIS,600.0,0,94.7642,101.973,,,1.0429,1.0821,197.2105,,,26,0,26,0,True,5281.2537,13.2571,15.0645,1.8074,8.8021
+SP_CHG,200.0,0,94.7642,108.6903,,,1.0429,1.1067,197.2105,,,36,0,36,0,True,5281.2537,13.2571,15.0645,1.8074,8.8021
+LL_DIS,600.0,100,95.3696,95.087,264.2842,260.6974,1.0174,1.0174,38.5356,0.8109,0.8129,3,0,3,0,False,5429.2687,13.6287,15.436,1.8074,9.0488
+LL_CHG,200.0,99,95.3696,95.4646,264.2842,263.5909,1.0174,1.0174,0.103,0.8109,0.8117,3,0,3,0,False,5429.2687,13.6287,15.436,1.8074,9.0488

@@ -1,0 +1,2 @@
+cid,label,vtype,element,bus,value,limit,ref_value,scenario
+L43,Open ODESSA 6 0 - GOLDSMITH 0 (L43),low_v,ODESSA 6 0 (115 kV),1023.0,0.8907,0.9,,SP_DIS

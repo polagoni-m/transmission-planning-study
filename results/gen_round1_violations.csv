@@ -1,0 +1,4 @@
+cid,label,vtype,element,bus,value,limit,ref_value,scenario,row
+L53,Open MCCAMEY 1 1 - DEL RIO 0 (L53),low_v,SANDERSON 0 (115 kV),1011.0,0.8848,0.9,,SP_DIS,
+I32,Open ODESSA 1 8 - ODESSA 1 0 (I32),diverged,,,,,,SP_DIS,
+I32,Open ODESSA 1 8 - ODESSA 1 0 (I32),low_v,DEL RIO 1 (115 kV),3050.0,0.8935,0.9,,SP_CHG,

@@ -1,0 +1,1519 @@
+{
+  "tool_version": "1.0.0",
+  "quick": false,
+  "case": {
+    "name": "ACTIVSg2000",
+    "url": "https://raw.githubusercontent.com/MATPOWER/matpower/8.0/data/case_ACTIVSg2000.m",
+    "sha256": "8d00618de8fd10bf35a599f59d2deebfecd0d86e28fcff73219ad7c4ebab860b"
+  },
+  "criteria": {
+    "normal_rating_pct": 100.0,
+    "rate_b_factor": 1.1,
+    "emergency_rating_pct": 100.0,
+    "v_min_normal": 0.95,
+    "v_max_normal": 1.05,
+    "v_min_emergency": 0.9,
+    "v_max_emergency": 1.1,
+    "monitor_kv": 100.0,
+    "worsen_loading_pp": 2.0,
+    "worsen_voltage_pu": 0.01,
+    "new_voltage_margin_pu": 0.005,
+    "min_dfax": 0.03,
+    "voltage_hops": 5,
+    "dc_flag_pct": 90.0,
+    "n1_limit_pct_of_rate_a": 110.0
+  },
+  "validation": {
+    "buses": 2000,
+    "lines": 2359,
+    "transformers": 847,
+    "generators_in_service": 389,
+    "generators_total": 485,
+    "renewable_sgens": 59,
+    "loads": 1125,
+    "kv_levels": [
+      13.2,
+      13.8,
+      18.0,
+      20.0,
+      22.0,
+      24.0,
+      115.0,
+      161.0,
+      230.0,
+      500.0
+    ],
+    "published": {
+      "load_mw": 67109.21,
+      "load_mvar": 19014.34,
+      "gen_mw": 68721.446326,
+      "shunt_mw": 0.0,
+      "losses_mw": 1612.236326,
+      "mismatch_mw": -0.0
+    },
+    "vm_abs_err_vs_published_median": 0.000373,
+    "vm_abs_err_vs_published_p95": 0.006166,
+    "vm_abs_err_vs_published_max": 0.030652,
+    "va_abs_err_vs_published_p95_deg": 0.161658
+  },
+  "summer_peak": {
+    "load_factor": 1.03,
+    "unplaced_mw": 0.0,
+    "sp_load_mw": 69122.4863,
+    "sp_load_mvar": 19584.7702,
+    "sp_gen_mw": 70818.721269,
+    "sp_shunt_mw": 0.0,
+    "sp_losses_mw": 1696.234969,
+    "sp_mismatch_mw": -0.0,
+    "loss_pct_of_load": 2.453955,
+    "p0_max_loading_pct": 85.80114,
+    "p0_worst_branch": "BAYTOWN 2 2 - BAYTOWN 2 1 (I585)",
+    "p0_thermal_violations": 0,
+    "p0_voltage_violations": 2,
+    "vmin_pu": 0.962847,
+    "vmax_pu": 1.055339,
+    "vmean_pu": 1.003134,
+    "monitored_buses": 1551,
+    "monitored_branches": 2749,
+    "headroom_up_mw": 7771.1737,
+    "headroom_down_mw": 35078.3063
+  },
+  "summer_peak_note": "Published ACTIVSg2000 loads scaled by 1.03 (P and Q) as a summer-peak load-growth scenario; the increase is redispatched across units in proportion to Pmax within their limits.",
+  "n1": {
+    "events_total": 3592,
+    "events_ac_solved": 3592,
+    "branch_events": 3206,
+    "gen_events": 386,
+    "converged": 3578,
+    "diverged": 14,
+    "islanding_events": 448,
+    "islanding_load_loss_mw_max": 45.0522,
+    "islanding_events_with_load_loss": 5,
+    "events_with_thermal_violation": 0,
+    "events_with_voltage_violation": 8,
+    "thermal_violations": 0,
+    "low_voltage_violations": 12,
+    "high_voltage_violations": 67,
+    "overloaded_elements": 0,
+    "max_post_ctg_loading_pct": 106.652012,
+    "min_post_ctg_vm_pu": 0.844967,
+    "ac_seconds": 454.79381,
+    "dc_seconds": 5.654557,
+    "ac_ms_per_event": 126.612976,
+    "dc_agreement": {
+      "events_compared": 3129,
+      "ac_thermal_events": 0,
+      "dc_over_limit_events": 0,
+      "dc_flagged_events": 73,
+      "both_over_limit": 0,
+      "recall_dc_over_limit": 1.0,
+      "recall_dc_flagged": 1.0,
+      "max_loading_pearson_r": 0.964803,
+      "max_loading_mae_pp": 0.394754,
+      "recall_top_n": {
+        "50": 1.0,
+        "100": 1.0,
+        "200": 1.0,
+        "400": 1.0
+      },
+      "flow_points": 8598891,
+      "flow_mae_mw": 0.035229,
+      "flow_p95_abs_err_mw": 0.129255,
+      "flow_r2": 0.999999
+    },
+    "worst_events": [
+      {
+        "cid": "L1777",
+        "label": "Open POINT COMFORT 2 0 - WADSWORTH 0 (L1777)",
+        "max_loading_pct": 106.652012,
+        "worst_branch": "BAY CITY 0 - WADSWORTH 1 (L1860)",
+        "vmin": 0.912072,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "L465",
+        "label": "Open GREGORY 0 - CORPUS CHRISTI 1 0 (L465)",
+        "max_loading_pct": 105.831921,
+        "worst_branch": "GREGORY 1 - GREGORY 0 (I163)",
+        "vmin": 0.958785,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "L168",
+        "label": "Open WICHITA FALLS 1 0 - OLNEY 1 0 (L168)",
+        "max_loading_pct": 104.894986,
+        "worst_branch": "WICHITA FALLS 4 0 - WICHITA FALLS 1 1 (L124)",
+        "vmin": 0.959173,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "L2227",
+        "label": "Open FLINT 0 - TYLER 7 1 (L2227)",
+        "max_loading_pct": 104.374939,
+        "worst_branch": "FRANKSTON 0 - MURCHISON 0 (L2248)",
+        "vmin": 0.96283,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "L1904",
+        "label": "Open THOMPSONS 0 - SUGAR LAND 2 0 (L1904)",
+        "max_loading_pct": 104.061929,
+        "worst_branch": "SUGAR LAND 3 1 - MISSOURI CITY 2 0 (L1722)",
+        "vmin": 0.95963,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "I84",
+        "label": "Open CHRISTOVAL 1 - CHRISTOVAL 0 (I84)",
+        "max_loading_pct": 103.85722,
+        "worst_branch": "CHRISTOVAL 1 - CHRISTOVAL 0 (I85)",
+        "vmin": 0.962842,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "I85",
+        "label": "Open CHRISTOVAL 1 - CHRISTOVAL 0 (I85)",
+        "max_loading_pct": 103.85685,
+        "worst_branch": "CHRISTOVAL 1 - CHRISTOVAL 0 (I84)",
+        "vmin": 0.962842,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "I745",
+        "label": "Open THOMPSONS 2 - THOMPSONS 1 (I745)",
+        "max_loading_pct": 103.792785,
+        "worst_branch": "THOMPSONS 2 - THOMPSONS 1 (I746)",
+        "vmin": 0.962841,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "I746",
+        "label": "Open THOMPSONS 2 - THOMPSONS 1 (I746)",
+        "max_loading_pct": 103.792785,
+        "worst_branch": "THOMPSONS 2 - THOMPSONS 1 (I745)",
+        "vmin": 0.962841,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "L580",
+        "label": "Open GOLIAD 0 - YORKTOWN 0 (L580)",
+        "max_loading_pct": 103.655136,
+        "worst_branch": "KENEDY 1 - KENEDY 0 (I492)",
+        "vmin": 0.963115,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "L540",
+        "label": "Open MCALLEN 1 0 - MISSION 2 0 (L540)",
+        "max_loading_pct": 103.626948,
+        "worst_branch": "MCALLEN 1 0 - MISSION 2 0 (L539)",
+        "vmin": 0.960574,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "L539",
+        "label": "Open MCALLEN 1 0 - MISSION 2 0 (L539)",
+        "max_loading_pct": 103.626948,
+        "worst_branch": "MCALLEN 1 0 - MISSION 2 0 (L540)",
+        "vmin": 0.960574,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "I171",
+        "label": "Open BROWNSVILLE 2 1 - BROWNSVILLE 2 0 (I171)",
+        "max_loading_pct": 103.430837,
+        "worst_branch": "BROWNSVILLE 2 1 - BROWNSVILLE 2 0 (I172)",
+        "vmin": 0.941954,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "I172",
+        "label": "Open BROWNSVILLE 2 1 - BROWNSVILLE 2 0 (I172)",
+        "max_loading_pct": 103.430837,
+        "worst_branch": "BROWNSVILLE 2 1 - BROWNSVILLE 2 0 (I171)",
+        "vmin": 0.941954,
+        "n_thermal": 0,
+        "n_voltage": 0
+      },
+      {
+        "cid": "I392",
+        "label": "Open NEW BRAUNFELS 2 2 - NEW BRAUNFELS 2 1 (I392)",
+        "max_loading_pct": 103.233824,
+        "worst_branch": "NEW BRAUNFELS 2 2 - NEW BRAUNFELS 2 1 (I393)",
+        "vmin": 0.962821,
+        "n_thermal": 0,
+        "n_voltage": 0
+      }
+    ]
+  },
+  "large_load": {
+    "runtime_s": 2171.791975,
+    "pois": [
+      {
+        "poi": {
+          "key": "ABILENE_230",
+          "bus": 3025,
+          "name": "ABILENE 2 0",
+          "region": "West-central Texas",
+          "kv": 230.0
+        },
+        "stages": [
+          {
+            "round": 0,
+            "upgrades": [],
+            "max_mw": 200.0,
+            "limit_mw": 300.0,
+            "limit_type": "diverged",
+            "limit_element": "",
+            "limit_event": "Open ABILENE 2 0 - ALBANY 1 1 (L259)",
+            "limit_value": null,
+            "limit_ref_value": null,
+            "n_attributable": 1,
+            "next_upgrade": "Add 150 Mvar shunt capacitor at ABILENE 2 0"
+          },
+          {
+            "round": 1,
+            "upgrades": [
+              "Add 150 Mvar shunt capacitor at ABILENE 2 0"
+            ],
+            "max_mw": 200.0,
+            "limit_mw": 300.0,
+            "limit_type": "thermal",
+            "limit_element": "ABILENE 3 0 - ABILENE 1 3 (L323)",
+            "limit_event": "Open ABILENE 2 0 - ALBANY 1 1 (L259)",
+            "limit_value": 134.205375,
+            "limit_ref_value": null,
+            "n_attributable": 1,
+            "next_upgrade": "Reconductor ABILENE 3 0 - ABILENE 1 3 (L323): Rate A x1.5"
+          },
+          {
+            "round": 2,
+            "upgrades": [
+              "Add 150 Mvar shunt capacitor at ABILENE 2 0",
+              "Reconductor ABILENE 3 0 - ABILENE 1 3 (L323): Rate A x1.5"
+            ],
+            "max_mw": 300.0,
+            "limit_mw": 400.0,
+            "limit_type": "diverged",
+            "limit_element": "",
+            "limit_event": "Open ABILENE 2 0 - ALBANY 1 1 (L259)",
+            "limit_value": null,
+            "limit_ref_value": null,
+            "n_attributable": 1,
+            "next_upgrade": "Add 150 Mvar shunt capacitor at ABILENE 2 0"
+          },
+          {
+            "round": 3,
+            "upgrades": [
+              "Add 150 Mvar shunt capacitor at ABILENE 2 0",
+              "Reconductor ABILENE 3 0 - ABILENE 1 3 (L323): Rate A x1.5",
+              "Add 150 Mvar shunt capacitor at ABILENE 2 0"
+            ],
+            "max_mw": 300.0,
+            "limit_mw": 400.0,
+            "limit_type": "high_v",
+            "limit_element": "ABILENE 2 0 (230 kV)",
+            "limit_event": "System intact (P0)",
+            "limit_value": 1.064558,
+            "limit_ref_value": null,
+            "n_attributable": 1
+          }
+        ],
+        "upgrades": [
+          {
+            "kind": "cap_bank",
+            "description": "Add 150 Mvar shunt capacitor at ABILENE 2 0"
+          },
+          {
+            "kind": "reconductor",
+            "description": "Reconductor ABILENE 3 0 - ABILENE 1 3 (L323): Rate A x1.5"
+          },
+          {
+            "kind": "cap_bank",
+            "description": "Add 150 Mvar shunt capacitor at ABILENE 2 0"
+          }
+        ]
+      },
+      {
+        "poi": {
+          "key": "ROUND_ROCK_230",
+          "bus": 6342,
+          "name": "ROUND ROCK 3 1",
+          "region": "Central Texas (north of Austin)",
+          "kv": 230.0
+        },
+        "stages": [
+          {
+            "round": 0,
+            "upgrades": [],
+            "max_mw": 900.0,
+            "limit_mw": 1000.0,
+            "limit_type": "thermal",
+            "limit_element": "PFLUGERVILLE 1 - ROUND ROCK 3 1 (L1322)",
+            "limit_event": "Open ROUND ROCK 3 1 - ROUND ROCK 3 0 (I525)",
+            "limit_value": 115.929389,
+            "limit_ref_value": null,
+            "n_attributable": 2,
+            "next_upgrade": "Reconductor PFLUGERVILLE 1 - ROUND ROCK 3 1 (L1322): Rate A x1.5"
+          },
+          {
+            "round": 1,
+            "upgrades": [
+              "Reconductor PFLUGERVILLE 1 - ROUND ROCK 3 1 (L1322): Rate A x1.5"
+            ],
+            "max_mw": 1000.0,
+            "limit_mw": 1100.0,
+            "limit_type": "thermal",
+            "limit_element": "ROUND ROCK 3 1 - AUSTIN 1 1 (L1636)",
+            "limit_event": "Open ROCKDALE 1 0 - PFLUGERVILLE 0 (L1317)",
+            "limit_value": 110.699905,
+            "limit_ref_value": null,
+            "n_attributable": 1,
+            "next_upgrade": "Reconductor ROUND ROCK 3 1 - AUSTIN 1 1 (L1636): Rate A x1.5"
+          },
+          {
+            "round": 2,
+            "upgrades": [
+              "Reconductor PFLUGERVILLE 1 - ROUND ROCK 3 1 (L1322): Rate A x1.5",
+              "Reconductor ROUND ROCK 3 1 - AUSTIN 1 1 (L1636): Rate A x1.5"
+            ],
+            "max_mw": 1200.0,
+            "limit_mw": 1300.0,
+            "limit_type": "thermal",
+            "limit_element": "PFLUGERVILLE 1 - AUSTIN 2 1 (L1321)",
+            "limit_event": "Open ROCKDALE 1 0 - PFLUGERVILLE 0 (L1317)",
+            "limit_value": 111.476193,
+            "limit_ref_value": null,
+            "n_attributable": 1,
+            "next_upgrade": "Reconductor PFLUGERVILLE 1 - AUSTIN 2 1 (L1321): Rate A x1.5"
+          },
+          {
+            "round": 3,
+            "upgrades": [
+              "Reconductor PFLUGERVILLE 1 - ROUND ROCK 3 1 (L1322): Rate A x1.5",
+              "Reconductor ROUND ROCK 3 1 - AUSTIN 1 1 (L1636): Rate A x1.5",
+              "Reconductor PFLUGERVILLE 1 - AUSTIN 2 1 (L1321): Rate A x1.5"
+            ],
+            "max_mw": 1600.0,
+            "limit_mw": 1700.0,
+            "limit_type": "thermal",
+            "limit_element": "ROUND ROCK 3 1 - ROUND ROCK 4 0 (L1637)",
+            "limit_event": "Open PFLUGERVILLE 1 - ROUND ROCK 3 1 (L1322)",
+            "limit_value": 116.169543,
+            "limit_ref_value": null,
+            "n_attributable": 4
+          }
+        ],
+        "upgrades": [
+          {
+            "kind": "reconductor",
+            "description": "Reconductor PFLUGERVILLE 1 - ROUND ROCK 3 1 (L1322): Rate A x1.5"
+          },
+          {
+            "kind": "reconductor",
+            "description": "Reconductor ROUND ROCK 3 1 - AUSTIN 1 1 (L1636): Rate A x1.5"
+          },
+          {
+            "kind": "reconductor",
+            "description": "Reconductor PFLUGERVILLE 1 - AUSTIN 2 1 (L1321): Rate A x1.5"
+          }
+        ]
+      },
+      {
+        "poi": {
+          "key": "DALLAS_500",
+          "bus": 5032,
+          "name": "DALLAS 1 0",
+          "region": "North Texas (Dallas)",
+          "kv": 500.0
+        },
+        "stages": [
+          {
+            "round": 0,
+            "upgrades": [],
+            "max_mw": 1200.0,
+            "limit_mw": 1300.0,
+            "limit_type": "thermal",
+            "limit_element": "MANSFIELD 0 - GLEN ROSE 1 0 (L692)",
+            "limit_event": "Open GRANBURY 1 0 - GLEN ROSE 1 0 (L1089)",
+            "limit_value": 110.433971,
+            "limit_ref_value": null,
+            "n_attributable": 1,
+            "next_upgrade": "Reconductor MANSFIELD 0 - GLEN ROSE 1 0 (L692): Rate A x1.5"
+          },
+          {
+            "round": 1,
+            "upgrades": [
+              "Reconductor MANSFIELD 0 - GLEN ROSE 1 0 (L692): Rate A x1.5"
+            ],
+            "max_mw": 1700.0,
+            "limit_mw": 1800.0,
+            "limit_type": "thermal",
+            "limit_element": "JEWETT 1 1 - FRANKLIN 1 (L2309)",
+            "limit_event": "Open RIESEL 1 0 - CORSICANA 2 0 (L972)",
+            "limit_value": 110.16542,
+            "limit_ref_value": null,
+            "n_attributable": 1,
+            "next_upgrade": "Reconductor JEWETT 1 1 - FRANKLIN 1 (L2309): Rate A x1.5"
+          },
+          {
+            "round": 2,
+            "upgrades": [
+              "Reconductor MANSFIELD 0 - GLEN ROSE 1 0 (L692): Rate A x1.5",
+              "Reconductor JEWETT 1 1 - FRANKLIN 1 (L2309): Rate A x1.5"
+            ],
+            "max_mw": 1900.0,
+            "limit_mw": 2000.0,
+            "limit_type": "diverged",
+            "limit_element": "",
+            "limit_event": "Open POINT COMFORT 2 0 - WADSWORTH 0 (L1777)",
+            "limit_value": null,
+            "limit_ref_value": null,
+            "n_attributable": 1,
+            "next_upgrade": "Add 150 Mvar shunt capacitor at DALLAS 1 0"
+          },
+          {
+            "round": 3,
+            "upgrades": [
+              "Reconductor MANSFIELD 0 - GLEN ROSE 1 0 (L692): Rate A x1.5",
+              "Reconductor JEWETT 1 1 - FRANKLIN 1 (L2309): Rate A x1.5",
+              "Add 150 Mvar shunt capacitor at DALLAS 1 0"
+            ],
+            "max_mw": 1900.0,
+            "limit_mw": 2000.0,
+            "limit_type": "diverged",
+            "limit_element": "",
+            "limit_event": "Open POINT COMFORT 2 0 - WADSWORTH 0 (L1777)",
+            "limit_value": null,
+            "limit_ref_value": null,
+            "n_attributable": 1
+          }
+        ],
+        "upgrades": [
+          {
+            "kind": "reconductor",
+            "description": "Reconductor MANSFIELD 0 - GLEN ROSE 1 0 (L692): Rate A x1.5"
+          },
+          {
+            "kind": "reconductor",
+            "description": "Reconductor JEWETT 1 1 - FRANKLIN 1 (L2309): Rate A x1.5"
+          },
+          {
+            "kind": "cap_bank",
+            "description": "Add 150 Mvar shunt capacitor at DALLAS 1 0"
+          }
+        ]
+      }
+    ],
+    "assumptions": {
+      "pf": 0.98,
+      "step_mw": 100,
+      "max_mw": 3000,
+      "hops": 2,
+      "top_n": 40
+    }
+  },
+  "gen_interconnect": {
+    "poi": {
+      "key": "ODESSA_230",
+      "bus": 1080,
+      "name": "ODESSA 1 10",
+      "region": "West Texas (Permian Basin)",
+      "kv": 230.0
+    },
+    "plant": {
+      "solar_mw": 400,
+      "bess_mw": 200,
+      "pf": 0.95
+    },
+    "scenarios": [
+      {
+        "key": "SP_DIS",
+        "desc": "Summer peak, solar at 100%, BESS discharging at 100%",
+        "load_factor": 1.0,
+        "renewables": "case",
+        "solar_frac": 1.0,
+        "bess_frac": 1.0
+      },
+      {
+        "key": "SP_CHG",
+        "desc": "Summer peak, solar at 100%, BESS charging at 100%",
+        "load_factor": 1.0,
+        "renewables": "case",
+        "solar_frac": 1.0,
+        "bess_frac": -1.0
+      },
+      {
+        "key": "LL_DIS",
+        "desc": "Light load (60% of summer peak, switched shunt capacitors off), existing wind/solar at maximum, project solar at 100%, BESS discharging",
+        "load_factor": 0.6,
+        "renewables": "max",
+        "solar_frac": 1.0,
+        "bess_frac": 1.0,
+        "switch_caps_off": true
+      },
+      {
+        "key": "LL_CHG",
+        "desc": "Light load (60% of summer peak, switched shunt capacitors off), existing wind/solar at maximum, project solar at 100%, BESS charging",
+        "load_factor": 0.6,
+        "renewables": "max",
+        "solar_frac": 1.0,
+        "bess_frac": -1.0,
+        "switch_caps_off": true
+      }
+    ],
+    "rounds": [
+      {
+        "round": 0,
+        "upgrades": [],
+        "table": [
+          {
+            "scenario": "SP_DIS",
+            "plant_mw": 600.0,
+            "events_run": 148,
+            "p0_max_loading_pre": 85.80114,
+            "p0_max_loading_post": 85.651487,
+            "p1_max_loading_pre": 106.652012,
+            "p1_max_loading_post": 137.882729,
+            "poi_vm_pre": 1.033243,
+            "poi_vm_post": 1.033243,
+            "plant_q_mvar": 116.324397,
+            "p1_vmin_pre": 0.897738,
+            "p1_vmin_post": 0.871594,
+            "n_attributable": 7,
+            "n_att_thermal": 3,
+            "n_att_voltage": 3,
+            "n_att_diverged": 1,
+            "p0_only": false,
+            "sk_mva_pre": 4371.583111,
+            "ik_ka_pre": 10.973629,
+            "ik_ka_post": 12.780986,
+            "ik_ka_ibr": 1.807357,
+            "scr": 7.285972
+          },
+          {
+            "scenario": "SP_CHG",
+            "plant_mw": 200.0,
+            "events_run": 144,
+            "p0_max_loading_pre": 85.80114,
+            "p0_max_loading_post": 85.735248,
+            "p1_max_loading_pre": 106.652012,
+            "p1_max_loading_post": 107.05014,
+            "poi_vm_pre": 1.033243,
+            "poi_vm_post": 1.033243,
+            "plant_q_mvar": 24.291386,
+            "p1_vmin_pre": 0.912072,
+            "p1_vmin_post": 0.896507,
+            "n_attributable": 0,
+            "n_att_thermal": 0,
+            "n_att_voltage": 0,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 4371.583111,
+            "ik_ka_pre": 10.973629,
+            "ik_ka_post": 12.780986,
+            "ik_ka_ibr": 1.807357,
+            "scr": 7.285972
+          },
+          {
+            "scenario": "LL_DIS",
+            "plant_mw": 600.0,
+            "events_run": 112,
+            "p0_max_loading_pre": 89.013764,
+            "p0_max_loading_post": 87.314233,
+            "p1_max_loading_pre": 106.889668,
+            "p1_max_loading_post": 131.830185,
+            "poi_vm_pre": 1.007062,
+            "poi_vm_post": 1.007062,
+            "plant_q_mvar": 38.880257,
+            "p1_vmin_pre": 0.794716,
+            "p1_vmin_post": 0.755512,
+            "n_attributable": 1,
+            "n_att_thermal": 1,
+            "n_att_voltage": 0,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 4505.813384,
+            "ik_ka_pre": 11.310576,
+            "ik_ka_post": 13.117934,
+            "ik_ka_ibr": 1.807357,
+            "scr": 7.509689
+          },
+          {
+            "scenario": "LL_CHG",
+            "plant_mw": 200.0,
+            "events_run": 112,
+            "p0_max_loading_pre": 89.013764,
+            "p0_max_loading_post": 88.338018,
+            "p1_max_loading_pre": 106.889668,
+            "p1_max_loading_post": 106.190799,
+            "poi_vm_pre": 1.007062,
+            "poi_vm_post": 1.007062,
+            "plant_q_mvar": 4.748827,
+            "p1_vmin_pre": 0.794716,
+            "p1_vmin_post": 0.795861,
+            "n_attributable": 0,
+            "n_att_thermal": 0,
+            "n_att_voltage": 0,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 4505.813384,
+            "ik_ka_pre": 11.310576,
+            "ik_ka_post": 13.117934,
+            "ik_ka_ibr": 1.807357,
+            "scr": 7.509689
+          }
+        ],
+        "n_attributable": 8,
+        "violations": [
+          {
+            "cid": "L43",
+            "label": "Open ODESSA 6 0 - GOLDSMITH 0 (L43)",
+            "vtype": "low_v",
+            "element": "ODESSA 6 0 (115 kV)",
+            "bus": 1023.0,
+            "value": 0.879425,
+            "limit": 0.9,
+            "row": null,
+            "ref_value": 0.897738,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "L53",
+            "label": "Open MCCAMEY 1 1 - DEL RIO 0 (L53)",
+            "vtype": "thermal",
+            "element": "ODESSA 1 10 - ODESSA 1 0 (I34)",
+            "bus": null,
+            "value": 112.329883,
+            "limit": 110.0,
+            "row": 2393.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "L53",
+            "label": "Open MCCAMEY 1 1 - DEL RIO 0 (L53)",
+            "vtype": "low_v",
+            "element": "SANDERSON 0 (115 kV)",
+            "bus": 1011.0,
+            "value": 0.871594,
+            "limit": 0.9,
+            "row": null,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "L83",
+            "label": "Open ODESSA 1 10 - STERLING CITY 1 0 (L83)",
+            "vtype": "thermal",
+            "element": "ODESSA 1 10 - ODESSA 1 0 (I34)",
+            "bus": null,
+            "value": 137.882729,
+            "limit": 110.0,
+            "row": 2393.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "L83",
+            "label": "Open ODESSA 1 10 - STERLING CITY 1 0 (L83)",
+            "vtype": "low_v",
+            "element": "DEL RIO 1 (115 kV)",
+            "bus": 3050.0,
+            "value": 0.888115,
+            "limit": 0.9,
+            "row": null,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "I32",
+            "label": "Open ODESSA 1 8 - ODESSA 1 0 (I32)",
+            "vtype": "diverged",
+            "element": "",
+            "bus": null,
+            "value": null,
+            "limit": null,
+            "row": null,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "I34",
+            "label": "Open ODESSA 1 10 - ODESSA 1 0 (I34)",
+            "vtype": "thermal",
+            "element": "MONAHANS 1 0 - ODESSA 4 0 (L30)",
+            "bus": null,
+            "value": 117.068605,
+            "limit": 110.0,
+            "row": 30.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "L83",
+            "label": "Open ODESSA 1 10 - STERLING CITY 1 0 (L83)",
+            "vtype": "thermal",
+            "element": "ODESSA 1 10 - ODESSA 1 0 (I34)",
+            "bus": null,
+            "value": 119.761655,
+            "limit": 110.0,
+            "row": 2393.0,
+            "ref_value": null,
+            "scenario": "LL_DIS"
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "upgrades": [
+          "Add parallel transformer alongside ODESSA 1 10 - ODESSA 1 0 (I34)"
+        ],
+        "table": [
+          {
+            "scenario": "SP_DIS",
+            "plant_mw": 600.0,
+            "events_run": 149,
+            "p0_max_loading_pre": 85.800486,
+            "p0_max_loading_post": 85.674268,
+            "p1_max_loading_pre": 106.615516,
+            "p1_max_loading_post": 108.079333,
+            "poi_vm_pre": 1.022308,
+            "poi_vm_post": 1.022308,
+            "plant_q_mvar": 115.808597,
+            "p1_vmin_pre": 0.912137,
+            "p1_vmin_post": 0.884787,
+            "n_attributable": 2,
+            "n_att_thermal": 0,
+            "n_att_voltage": 1,
+            "n_att_diverged": 1,
+            "p0_only": false,
+            "sk_mva_pre": 5147.037316,
+            "ik_ka_pre": 12.920189,
+            "ik_ka_post": 14.727546,
+            "ik_ka_ibr": 1.807357,
+            "scr": 8.578396
+          },
+          {
+            "scenario": "SP_CHG",
+            "plant_mw": 200.0,
+            "events_run": 146,
+            "p0_max_loading_pre": 85.800486,
+            "p0_max_loading_post": 85.733886,
+            "p1_max_loading_pre": 106.615516,
+            "p1_max_loading_post": 114.246734,
+            "poi_vm_pre": 1.022308,
+            "poi_vm_post": 1.022308,
+            "plant_q_mvar": 26.010347,
+            "p1_vmin_pre": 0.912137,
+            "p1_vmin_post": 0.893515,
+            "n_attributable": 1,
+            "n_att_thermal": 0,
+            "n_att_voltage": 1,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 5147.037316,
+            "ik_ka_pre": 12.920189,
+            "ik_ka_post": 14.727546,
+            "ik_ka_ibr": 1.807357,
+            "scr": 8.578396
+          },
+          {
+            "scenario": "LL_DIS",
+            "plant_mw": 600.0,
+            "events_run": 113,
+            "p0_max_loading_pre": 89.0028,
+            "p0_max_loading_post": 87.175529,
+            "p1_max_loading_pre": 106.883549,
+            "p1_max_loading_post": 105.811131,
+            "poi_vm_pre": 1.004267,
+            "poi_vm_post": 1.004267,
+            "plant_q_mvar": 33.805508,
+            "p1_vmin_pre": 0.794651,
+            "p1_vmin_post": 0.797433,
+            "n_attributable": 0,
+            "n_att_thermal": 0,
+            "n_att_voltage": 0,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 5299.98547,
+            "ik_ka_pre": 13.304122,
+            "ik_ka_post": 15.111479,
+            "ik_ka_ibr": 1.807357,
+            "scr": 8.833309
+          },
+          {
+            "scenario": "LL_CHG",
+            "plant_mw": 200.0,
+            "events_run": 113,
+            "p0_max_loading_pre": 89.0028,
+            "p0_max_loading_post": 88.298321,
+            "p1_max_loading_pre": 106.883549,
+            "p1_max_loading_post": 106.120087,
+            "poi_vm_pre": 1.004267,
+            "poi_vm_post": 1.004267,
+            "plant_q_mvar": 2.336095,
+            "p1_vmin_pre": 0.794651,
+            "p1_vmin_post": 0.795831,
+            "n_attributable": 0,
+            "n_att_thermal": 0,
+            "n_att_voltage": 0,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 5299.98547,
+            "ik_ka_pre": 13.304122,
+            "ik_ka_post": 15.111479,
+            "ik_ka_ibr": 1.807357,
+            "scr": 8.833309
+          }
+        ],
+        "n_attributable": 3,
+        "violations": [
+          {
+            "cid": "L53",
+            "label": "Open MCCAMEY 1 1 - DEL RIO 0 (L53)",
+            "vtype": "low_v",
+            "element": "SANDERSON 0 (115 kV)",
+            "bus": 1011.0,
+            "value": 0.884787,
+            "limit": 0.9,
+            "ref_value": null,
+            "scenario": "SP_DIS",
+            "row": null
+          },
+          {
+            "cid": "I32",
+            "label": "Open ODESSA 1 8 - ODESSA 1 0 (I32)",
+            "vtype": "diverged",
+            "element": "",
+            "bus": null,
+            "value": null,
+            "limit": null,
+            "ref_value": null,
+            "scenario": "SP_DIS",
+            "row": null
+          },
+          {
+            "cid": "I32",
+            "label": "Open ODESSA 1 8 - ODESSA 1 0 (I32)",
+            "vtype": "low_v",
+            "element": "DEL RIO 1 (115 kV)",
+            "bus": 3050.0,
+            "value": 0.893515,
+            "limit": 0.9,
+            "ref_value": null,
+            "scenario": "SP_CHG",
+            "row": null
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "upgrades": [
+          "Add parallel transformer alongside ODESSA 1 10 - ODESSA 1 0 (I34)",
+          "Add parallel transformer alongside ODESSA 1 8 - ODESSA 1 0 (I32)"
+        ],
+        "table": [
+          {
+            "scenario": "SP_DIS",
+            "plant_mw": 600.0,
+            "events_run": 151,
+            "p0_max_loading_pre": 85.796248,
+            "p0_max_loading_post": 85.878761,
+            "p1_max_loading_pre": 106.287722,
+            "p1_max_loading_post": 108.077673,
+            "poi_vm_pre": 1.024735,
+            "poi_vm_post": 1.024735,
+            "plant_q_mvar": 82.030021,
+            "p1_vmin_pre": 0.885994,
+            "p1_vmin_post": 0.890654,
+            "n_attributable": 1,
+            "n_att_thermal": 0,
+            "n_att_voltage": 1,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 5290.676637,
+            "ik_ka_pre": 13.280755,
+            "ik_ka_post": 15.088112,
+            "ik_ka_ibr": 1.807357,
+            "scr": 8.817794
+          },
+          {
+            "scenario": "SP_CHG",
+            "plant_mw": 200.0,
+            "events_run": 148,
+            "p0_max_loading_pre": 85.796248,
+            "p0_max_loading_post": 85.728335,
+            "p1_max_loading_pre": 106.287722,
+            "p1_max_loading_post": 106.480731,
+            "poi_vm_pre": 1.024735,
+            "poi_vm_post": 1.024735,
+            "plant_q_mvar": 8.573643,
+            "p1_vmin_pre": 0.885994,
+            "p1_vmin_post": 0.914015,
+            "n_attributable": 0,
+            "n_att_thermal": 0,
+            "n_att_voltage": 0,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 5290.676637,
+            "ik_ka_pre": 13.280755,
+            "ik_ka_post": 15.088112,
+            "ik_ka_ibr": 1.807357,
+            "scr": 8.817794
+          },
+          {
+            "scenario": "LL_DIS",
+            "plant_mw": 600.0,
+            "events_run": 114,
+            "p0_max_loading_pre": 88.984848,
+            "p0_max_loading_post": 86.993544,
+            "p1_max_loading_pre": 106.894252,
+            "p1_max_loading_post": 105.491086,
+            "poi_vm_pre": 1.006486,
+            "poi_vm_post": 1.006486,
+            "plant_q_mvar": 33.604891,
+            "p1_vmin_pre": 0.794453,
+            "p1_vmin_post": 0.797534,
+            "n_attributable": 0,
+            "n_att_thermal": 0,
+            "n_att_voltage": 0,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 5438.01698,
+            "ik_ka_pre": 13.650611,
+            "ik_ka_post": 15.457969,
+            "ik_ka_ibr": 1.807357,
+            "scr": 9.063362
+          },
+          {
+            "scenario": "LL_CHG",
+            "plant_mw": 200.0,
+            "events_run": 114,
+            "p0_max_loading_pre": 88.984848,
+            "p0_max_loading_post": 88.23888,
+            "p1_max_loading_pre": 106.894252,
+            "p1_max_loading_post": 105.99006,
+            "poi_vm_pre": 1.006486,
+            "poi_vm_post": 1.006486,
+            "plant_q_mvar": 2.135744,
+            "p1_vmin_pre": 0.794453,
+            "p1_vmin_post": 0.795722,
+            "n_attributable": 0,
+            "n_att_thermal": 0,
+            "n_att_voltage": 0,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 5438.01698,
+            "ik_ka_pre": 13.650611,
+            "ik_ka_post": 15.457969,
+            "ik_ka_ibr": 1.807357,
+            "scr": 9.063362
+          }
+        ],
+        "n_attributable": 1,
+        "violations": [
+          {
+            "cid": "L43",
+            "label": "Open ODESSA 6 0 - GOLDSMITH 0 (L43)",
+            "vtype": "low_v",
+            "element": "ODESSA 6 0 (115 kV)",
+            "bus": 1023.0,
+            "value": 0.890654,
+            "limit": 0.9,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "upgrades": [
+          "Add parallel transformer alongside ODESSA 1 10 - ODESSA 1 0 (I34)",
+          "Add parallel transformer alongside ODESSA 1 8 - ODESSA 1 0 (I32)",
+          "Add 150 Mvar shunt capacitor at ODESSA 6 0"
+        ],
+        "table": [
+          {
+            "scenario": "SP_DIS",
+            "plant_mw": 600.0,
+            "events_run": 0,
+            "p0_max_loading_pre": 94.764247,
+            "p0_max_loading_post": 101.972951,
+            "p1_max_loading_pre": null,
+            "p1_max_loading_post": null,
+            "poi_vm_pre": 1.042941,
+            "poi_vm_post": 1.082096,
+            "plant_q_mvar": 197.210463,
+            "p1_vmin_pre": null,
+            "p1_vmin_post": null,
+            "n_attributable": 26,
+            "n_att_thermal": 0,
+            "n_att_voltage": 26,
+            "n_att_diverged": 0,
+            "p0_only": true,
+            "sk_mva_pre": 5281.253749,
+            "ik_ka_pre": 13.257101,
+            "ik_ka_post": 15.064459,
+            "ik_ka_ibr": 1.807357,
+            "scr": 8.80209
+          },
+          {
+            "scenario": "SP_CHG",
+            "plant_mw": 200.0,
+            "events_run": 0,
+            "p0_max_loading_pre": 94.764247,
+            "p0_max_loading_post": 108.690279,
+            "p1_max_loading_pre": null,
+            "p1_max_loading_post": null,
+            "poi_vm_pre": 1.042941,
+            "poi_vm_post": 1.106713,
+            "plant_q_mvar": 197.210463,
+            "p1_vmin_pre": null,
+            "p1_vmin_post": null,
+            "n_attributable": 36,
+            "n_att_thermal": 0,
+            "n_att_voltage": 36,
+            "n_att_diverged": 0,
+            "p0_only": true,
+            "sk_mva_pre": 5281.253749,
+            "ik_ka_pre": 13.257101,
+            "ik_ka_post": 15.064459,
+            "ik_ka_ibr": 1.807357,
+            "scr": 8.80209
+          },
+          {
+            "scenario": "LL_DIS",
+            "plant_mw": 600.0,
+            "events_run": 100,
+            "p0_max_loading_pre": 95.369566,
+            "p0_max_loading_post": 95.087044,
+            "p1_max_loading_pre": 264.284239,
+            "p1_max_loading_post": 260.697411,
+            "poi_vm_pre": 1.017382,
+            "poi_vm_post": 1.017382,
+            "plant_q_mvar": 38.535554,
+            "p1_vmin_pre": 0.810937,
+            "p1_vmin_post": 0.812938,
+            "n_attributable": 3,
+            "n_att_thermal": 0,
+            "n_att_voltage": 3,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 5429.26869,
+            "ik_ka_pre": 13.628651,
+            "ik_ka_post": 15.436008,
+            "ik_ka_ibr": 1.807357,
+            "scr": 9.048781
+          },
+          {
+            "scenario": "LL_CHG",
+            "plant_mw": 200.0,
+            "events_run": 99,
+            "p0_max_loading_pre": 95.369566,
+            "p0_max_loading_post": 95.46459,
+            "p1_max_loading_pre": 264.284239,
+            "p1_max_loading_post": 263.590945,
+            "poi_vm_pre": 1.017382,
+            "poi_vm_post": 1.017382,
+            "plant_q_mvar": 0.103032,
+            "p1_vmin_pre": 0.810937,
+            "p1_vmin_post": 0.811657,
+            "n_attributable": 3,
+            "n_att_thermal": 0,
+            "n_att_voltage": 3,
+            "n_att_diverged": 0,
+            "p0_only": false,
+            "sk_mva_pre": 5429.26869,
+            "ik_ka_pre": 13.628651,
+            "ik_ka_post": 15.436008,
+            "ik_ka_ibr": 1.807357,
+            "scr": 9.048781
+          }
+        ],
+        "n_attributable": 68,
+        "violations": [
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "VAN HORN 0 (115 kV)",
+            "row": null,
+            "value": 1.1201,
+            "limit": 1.05,
+            "bus": 1006.0,
+            "ref_value": 1.074853,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "IRAAN 2 0 (115 kV)",
+            "row": null,
+            "value": 1.084781,
+            "limit": 1.05,
+            "bus": 1007.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "PRESIDIO 1 0 (115 kV)",
+            "row": null,
+            "value": 1.115708,
+            "limit": 1.05,
+            "bus": 1009.0,
+            "ref_value": 1.06715,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "MONAHANS 2 0 (115 kV)",
+            "row": null,
+            "value": 1.098386,
+            "limit": 1.05,
+            "bus": 1012.0,
+            "ref_value": 1.064062,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "GRANDFALLS 0 (115 kV)",
+            "row": null,
+            "value": 1.094685,
+            "limit": 1.05,
+            "bus": 1013.0,
+            "ref_value": 1.054993,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "ODESSA 4 0 (115 kV)",
+            "row": null,
+            "value": 1.067263,
+            "limit": 1.05,
+            "bus": 1016.0,
+            "ref_value": 1.056173,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "NOTREES 0 (115 kV)",
+            "row": null,
+            "value": 1.139806,
+            "limit": 1.05,
+            "bus": 1017.0,
+            "ref_value": 1.124248,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "ODESSA 6 0 (115 kV)",
+            "row": null,
+            "value": 1.19438,
+            "limit": 1.05,
+            "bus": 1023.0,
+            "ref_value": 1.175873,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "ALPINE 0 (115 kV)",
+            "row": null,
+            "value": 1.09479,
+            "limit": 1.05,
+            "bus": 1029.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "FORT DAVIS 0 (115 kV)",
+            "row": null,
+            "value": 1.109504,
+            "limit": 1.05,
+            "bus": 1030.0,
+            "ref_value": 1.069346,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "MCCAMEY 1 0 (115 kV)",
+            "row": null,
+            "value": 1.064029,
+            "limit": 1.05,
+            "bus": 1031.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "MCCAMEY 1 1 (230 kV)",
+            "row": null,
+            "value": 1.07408,
+            "limit": 1.05,
+            "bus": 1032.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "FORT STOCKTON 1 0 (115 kV)",
+            "row": null,
+            "value": 1.086865,
+            "limit": 1.05,
+            "bus": 1037.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "ANDREWS 0 (115 kV)",
+            "row": null,
+            "value": 1.089676,
+            "limit": 1.05,
+            "bus": 1039.0,
+            "ref_value": 1.076995,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "MONAHANS 1 0 (115 kV)",
+            "row": null,
+            "value": 1.093237,
+            "limit": 1.05,
+            "bus": 1046.0,
+            "ref_value": 1.060256,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "MONAHANS 1 6 (230 kV)",
+            "row": null,
+            "value": 1.085983,
+            "limit": 1.05,
+            "bus": 1052.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "LENORAH 0 (115 kV)",
+            "row": null,
+            "value": 1.055204,
+            "limit": 1.05,
+            "bus": 1055.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "IRAAN 3 0 (115 kV)",
+            "row": null,
+            "value": 1.084336,
+            "limit": 1.05,
+            "bus": 1057.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "IRAAN 1 0 (115 kV)",
+            "row": null,
+            "value": 1.089125,
+            "limit": 1.05,
+            "bus": 1068.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "ODESSA 1 10 (230 kV)",
+            "row": null,
+            "value": 1.082096,
+            "limit": 1.05,
+            "bus": 1080.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "FORT STOCKTON 2 0 (115 kV)",
+            "row": null,
+            "value": 1.088444,
+            "limit": 1.05,
+            "bus": 1081.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "FORT STOCKTON 3 0 (115 kV)",
+            "row": null,
+            "value": 1.093796,
+            "limit": 1.05,
+            "bus": 1082.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "KERMIT 0 (115 kV)",
+            "row": null,
+            "value": 1.110632,
+            "limit": 1.05,
+            "bus": 1084.0,
+            "ref_value": 1.081116,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "PECOS 0 (115 kV)",
+            "row": null,
+            "value": 1.116842,
+            "limit": 1.05,
+            "bus": 1085.0,
+            "ref_value": 1.084044,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "SHEFFIELD 0 (115 kV)",
+            "row": null,
+            "value": 1.081043,
+            "limit": 1.05,
+            "bus": 1086.0,
+            "ref_value": null,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "GOLDSMITH 0 (115 kV)",
+            "row": null,
+            "value": 1.153681,
+            "limit": 1.05,
+            "bus": 1089.0,
+            "ref_value": 1.134079,
+            "scenario": "SP_DIS"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "VAN HORN 0 (115 kV)",
+            "row": null,
+            "value": 1.159342,
+            "limit": 1.05,
+            "bus": 1006.0,
+            "ref_value": 1.074853,
+            "scenario": "SP_CHG"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "IRAAN 2 0 (115 kV)",
+            "row": null,
+            "value": 1.126286,
+            "limit": 1.05,
+            "bus": 1007.0,
+            "ref_value": null,
+            "scenario": "SP_CHG"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "PRESIDIO 1 0 (115 kV)",
+            "row": null,
+            "value": 1.157022,
+            "limit": 1.05,
+            "bus": 1009.0,
+            "ref_value": 1.06715,
+            "scenario": "SP_CHG"
+          },
+          {
+            "cid": "BASE",
+            "label": "System intact (P0)",
+            "vtype": "high_v",
+            "element": "SANDERSON 0 (115 kV)",
+            "row": null,
+            "value": 1.103035,
+            "limit": 1.05,
+            "bus": 1011.0,
+            "ref_value": null,
+            "scenario": "SP_CHG"
+          }
+        ]
+      }
+    ],
+    "final_upgrades": [
+      "Add parallel transformer alongside ODESSA 1 10 - ODESSA 1 0 (I34)",
+      "Add parallel transformer alongside ODESSA 1 8 - ODESSA 1 0 (I32)",
+      "Add 150 Mvar shunt capacitor at ODESSA 6 0"
+    ]
+  },
+  "runtime_s": 3373.397033
+}
