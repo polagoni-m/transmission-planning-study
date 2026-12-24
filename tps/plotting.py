@@ -57,7 +57,7 @@ def fig_network(ax, res: Path, summary: dict, flows: pd.DataFrame, n1: pd.DataFr
     gi = summary.get("gen_interconnect", {}).get("poi")
     if gi and int(gi["bus"]) in pos:
         ax.scatter(*pos[int(gi["bus"])], s=110, marker="*", color=GREEN, edgecolor="k", zorder=5)
-        ax.annotate(gi["key"].replace("_", " ") + " (solar+BESS)", pos[int(gi["bus"])], xytext=(-40, -16),
+        ax.annotate(gi["key"].replace("_", " ") + " (solar+BESS)", pos[int(gi["bus"])], xytext=(-30, -30),
                     textcoords="offset points", fontsize=8, weight="bold")
     ax.autoscale()
     ax.set_axis_off()

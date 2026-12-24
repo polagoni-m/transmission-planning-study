@@ -125,7 +125,7 @@ def build(res: Path, rep: Path) -> str:
     w(table([
         {"a": "P0 thermal limit", "b": f"{c['normal_rating_pct']:.0f}% of Rate A (normal rating)"},
         {"a": "P1 thermal limit", "b": f"{c['emergency_rating_pct']:.0f}% of Rate B; Rate B assumed = {c['rate_b_factor']:.2f} x Rate A (the case has no Rate B)"},
-        {"a": "Loading measure", "b": "max(|S_from|, |S_to|) in MVA / rating"},
+        {"a": "Loading measure", "b": "larger of the from-end and to-end apparent power (MVA) / rating"},
         {"a": "P0 voltage range", "b": f"{c['v_min_normal']:.2f} - {c['v_max_normal']:.2f} pu"},
         {"a": "P1 voltage range", "b": f"{c['v_min_emergency']:.2f} - {c['v_max_emergency']:.2f} pu"},
         {"a": "Monitored elements", "b": f"buses and branches >= {c['monitor_kv']:.0f} kV ({sp['monitored_buses']} buses, {sp['monitored_branches']} branches)"},

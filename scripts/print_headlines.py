@@ -29,10 +29,10 @@ def main() -> None:
           f"non-convergent {n1['diverged']}, islanding {n1['islanding_events']}; max loading "
           f"{n1['max_post_ctg_loading_pct']:.1f}%, min V {n1['min_post_ctg_vm_pu']:.3f} pu")
     print(f"DC screen: {n1['dc_seconds']:.1f} s for all events; worst-loading r = {ag['max_loading_pearson_r']:.3f}, "
-          f"MAE {ag['max_loading_mae_pp']:.2f} pp; recall flagged {100 * ag['recall_dc_flagged']:.0f}%, "
-          f"over-limit {100 * ag['recall_dc_over_limit']:.0f}%; top-N recall "
-          + ", ".join(f"{k}:{100 * x:.0f}%" for k, x in ag["recall_top_n"].items())
-          + f"; flow R^2 {ag.get('flow_r2', float('nan')):.6f}, flow p95 err {ag.get('flow_p95_abs_err_mw', float('nan')):.2f} MW")
+          f"MAE {ag['max_loading_mae_pp']:.2f} pp; AC thermal events {ag['ac_thermal_events']}, DC over-limit "
+          f"{ag['dc_over_limit_events']}, DC flagged {ag['dc_flagged_events']}"
+          + (f", recall flagged {100 * ag['recall_dc_flagged']:.0f}%" if ag["ac_thermal_events"] else "")
+          + f", flow points {ag.get('flow_points', 0):,}; flow R^2 {ag.get('flow_r2', float('nan')):.6f}, flow p95 err {ag.get('flow_p95_abs_err_mw', float('nan')):.2f} MW")
     for p in s.get("large_load", {}).get("pois", []):
         st = p["stages"]
         b = best_stage(st)

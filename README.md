@@ -1,18 +1,18 @@
 # Transmission Planning Study: ACTIVSg2000 Synthetic Texas Grid
 
-ERCOT-style steady-state planning study on a public 2000-bus synthetic grid of Texas: AC power flow, full TPL-001-style N-1 contingency analysis with PTDF/LODF screening, a large-load (data-center) interconnection study with tested upgrades, and a solar + battery storage interconnection impact study. The study report is generated from the scripts' own outputs ([report/STUDY_REPORT.md](report/STUDY_REPORT.md)).
+ERCOT-style steady-state planning study on a public 2000-bus synthetic grid of Texas: AC power flow, full TPL-001-style N-1 contingency analysis with PTDF/LODF screening, a large-load (data-center) interconnection study with tested upgrades, and a solar + battery storage interconnection impact study. The study report is generated from the scripts' own outputs ([report/STUDY_REPORT.md](report/STUDY_REPORT.md), also as [PDF](report/STUDY_REPORT.pdf)).
 
 ## Headline results
 
 | Study | Result |
 |---|---|
 | Base case | Published case re-solved to median \|dV\| 0.00037 pu vs its stored solution; summer-peak case 69,122 MW load, 1,696 MW losses (2.45%), highest P0 loading 85.8% of Rate A |
-| N-1 (P1) | **3,592 events solved in full AC** (3,206 lines/transformers + 386 generators) in 439 s: 0 thermal-violation events, 8 voltage-violation events, 14 non-convergent events, 448 island-forming outages; worst post-contingency loading 106.7% of Rate A |
-| DC vs AC | PTDF/LODF screen of all events in **5.1 s** (about 1/87 of the AC time); worst-loading correlation with AC r = 0.965, MAE 0.39 pp; branch-flow R^2 0.999999 over 8.6 million flow points |
+| N-1 (P1) | **3,592 events solved in full AC** (3,206 lines/transformers + 386 generators) in 455 s: 0 thermal-violation events, 8 voltage-violation events, 14 non-convergent events, 448 island-forming outages; worst post-contingency loading 106.7% of Rate A |
+| DC vs AC | PTDF/LODF screen of all events in **5.7 s** (about 1/80 of the AC time); worst-loading correlation with AC r = 0.965, MAE 0.39 pp; branch-flow R^2 0.999999 over 8.6 million flow points |
 | Large load, Round Rock 230 kV | **900 MW** on the existing network (limit: Pflugerville-Round Rock 230 kV line for loss of the Round Rock transformer) -> **1,600 MW** with three tested reconductors |
 | Large load, Dallas 500 kV | **1,200 MW** (limit: Mansfield-Glen Rose line for loss of Granbury-Glen Rose) -> **1,900 MW** with two tested reconductors |
 | Large load, Abilene 230 kV | **200 MW** (limit: non-convergence for loss of Abilene-Albany) -> **300 MW** with a 150 Mvar capacitor bank and one reconductor |
-| Solar + BESS, Odessa 230 kV | 400 MW solar + 200 MW BESS, 4 dispatch scenarios: **8 attributable violations -> 1** with two parallel 230 kV transformers; a tested capacitor bank was rejected (it raised violations to 68); POI fault level 4,372 MVA, 10.97 -> 12.78 kA, **SCR 7.3** |
+| Solar + BESS, Odessa 230 kV | 400 MW solar + 200 MW BESS, 4 dispatch scenarios: **8 attributable violations -> 1** with two parallel transformers at the Odessa substation; a tested capacitor bank was rejected (it raised violations to 68); POI fault level 4,372 MVA, 10.97 -> 12.78 kA, **SCR 7.3** |
 
 Every value above is printed by `python scripts/print_headlines.py` from `results/summary.json`.
 
@@ -72,9 +72,10 @@ The full report covers assumptions, the complete P1 violation table, each upgrad
 python -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q                      # 21 tests; downloads the case once (checksum-verified)
-python scripts/run_study.py              # full study, about 45 min on a laptop -> results/
+python scripts/run_study.py              # full study, about an hour on a laptop -> results/
 python scripts/make_report.py            # report/STUDY_REPORT.md + report/figures/
 python scripts/print_headlines.py        # numbers quoted in this README
+python scripts/build_pdf.py              # optional PDF (pip install markdown==3.11.4 xhtml2pdf==0.2.29)
 python scripts/run_study.py --quick      # reduced study used in CI -> results_quick/
 ```
 
