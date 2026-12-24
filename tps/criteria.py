@@ -1,8 +1,14 @@
 """Study criteria.
 
-These are *assumptions* modelled on typical transmission planning criteria and the
-NERC TPL-001 planning-event categories (P0 = system intact, P1 = single contingency).
-They are not taken from any utility's or ISO's planning guide.
+Voltage criteria follow the text of ERCOT Planning Guide Section 4.1.1.4 ("Steady State
+Voltage Response Criteria", version of 29 October 2026): 0.95-1.05 pu pre-contingency,
+0.90-1.05 pu post-contingency, and a post-contingency steady-state voltage deviation above 8%
+at a load-serving bus above 100 kV (radial buses excluded) treated as a violation. The guide
+lets a transmission owner specify other limits; this study applies the guide values to every
+monitored bus. Thermal criteria are assumptions: the case has a single rating (Rate A), used as
+the normal rating, with an emergency rating of 1.10 x Rate A for P1 events. Event categories
+follow NERC TPL-001 naming (P0 system intact, P1 single contingency). These are study
+assumptions, not a compliance assessment.
 """
 from __future__ import annotations
 
@@ -11,22 +17,27 @@ from dataclasses import asdict, dataclass
 
 @dataclass(frozen=True)
 class Criteria:
-    # thermal: loading is measured as max(|S_from|, |S_to|) in MVA against the rating
+    # thermal: loading = max(|S_from|, |S_to|) in MVA against the rating
     normal_rating_pct: float = 100.0      # P0 limit, % of Rate A (normal rating)
-    rate_b_factor: float = 1.10           # Rate B (emergency) = 1.10 x Rate A (assumed; case has no Rate B)
-    emergency_rating_pct: float = 100.0   # P1 limit, % of Rate B
-    # voltage (pu), applied to buses at or above monitor_kv
+    rate_b_factor: float = 1.10           # emergency rating = 1.10 x Rate A (assumed; the case has no Rate B)
+    emergency_rating_pct: float = 100.0   # P1 limit, % of the emergency rating
+    # voltage (pu), at monitored buses (>= monitor_kv, energised)
     v_min_normal: float = 0.95
     v_max_normal: float = 1.05
     v_min_emergency: float = 0.90
-    v_max_emergency: float = 1.10
-    monitor_kv: float = 100.0             # monitored buses / branches: >= 100 kV
-    # attribution of violations to a new project (large load or generation)
-    worsen_loading_pp: float = 2.0        # pre-existing overload counted if it worsens by > 2 percentage points
-    worsen_voltage_pu: float = 0.01       # pre-existing voltage violation counted if it worsens by > 0.01 pu
-    new_voltage_margin_pu: float = 0.005  # a new voltage violation is counted once it is > 0.005 pu beyond the limit
-    # project impact screen: a thermal violation counts only if the project's distribution factor
-    # on that branch is >= 3%; a voltage violation only if the bus is within 5 buses of the POI
+    v_max_emergency: float = 1.05
+    max_voltage_deviation: float = 0.08   # P1: |V_post - V_pre| / V_pre at load-serving, non-radial buses
+    monitor_kv: float = 100.0
+    # attribution of a violation to a new project (large load or generation)
+    worsen_loading_pp: float = 2.0        # a pre-existing overload counts if it worsens by > 2 percentage points
+    worsen_voltage_pu: float = 0.01       # a pre-existing voltage violation counts if it worsens by > 0.01 pu
+    new_voltage_margin_pu: float = 0.005  # a new voltage violation counts once it is > 0.005 pu beyond the limit
+    worsen_deviation: float = 0.01        # a pre-existing deviation violation counts if it grows by > 1 point
+    # project impact screen (attributable limit only; the strict limit applies no screen):
+    # a thermal violation counts if the project's post-outage distribution factor on the branch is
+    # >= 3%; a voltage violation or a non-convergent event counts if the bus / outaged element is
+    # within 5 buses of the POI (a non-convergent branch outage also counts if the project's
+    # distribution factor on the outaged branch is >= 3%)
     min_dfax: float = 0.03
     voltage_hops: int = 5
     # DC screening flag threshold, % of the applicable rating

@@ -1,133 +1,110 @@
-"""Branch table, flows, loadings and limit checks shared by all study stages."""
+"""Branch loadings, limit checks, totals and topology helpers shared by all study stages."""
 from __future__ import annotations
+
+from collections import deque
 
 import numpy as np
 import pandas as pd
 
-BRANCH_TYPES = ("line", "trafo", "impedance")
-_RES_COLS = {
-    "line": ("p_from_mw", "q_from_mvar", "p_to_mw", "q_to_mvar"),
-    "trafo": ("p_hv_mw", "q_hv_mvar", "p_lv_mw", "q_lv_mvar"),
-    "impedance": ("p_from_mw", "q_from_mvar", "p_to_mw", "q_to_mvar"),
-}
-_ENDS = {"line": ("from_bus", "to_bus"), "trafo": ("hv_bus", "lv_bus"), "impedance": ("from_bus", "to_bus")}
+from .grid import Grid
+from .powerflow import PFResult
 
 
-def branch_table(net, monitor_kv: float = 100.0) -> pd.DataFrame:
-    """One row per branch element (lines, then transformers, then impedances).
-
-    The row order matches pandapower's internal ppc branch order, which the DC
-    (PTDF/LODF) screening relies on. ``kind`` is 'line' or 'xfmr' (trafo or
-    impedance elements, which the MATPOWER converter uses for tap-changing branches).
-    """
-    rows = []
-    vn = net.bus.vn_kv
-    names = net.bus.name.astype(str)
-    for et in BRANCH_TYPES:
-        tab = net[et]
-        if not len(tab):
-            continue
-        fb, tb = _ENDS[et]
-        df = pd.DataFrame({
-            "etype": et,
-            "eidx": tab.index.astype(int),
-            "from_bus": tab[fb].astype(int).values,
-            "to_bus": tab[tb].astype(int).values,
-            "rate_a_mva": tab["rate_a_mva"].astype(float).values,
-            "in_service": tab["in_service"].astype(bool).values,
-        })
-        df["kind"] = "line" if et == "line" else "xfmr"
-        df["kv_from"] = vn.loc[df.from_bus].values
-        df["kv_to"] = vn.loc[df.to_bus].values
-        df["name"] = [f"{names.loc[a]} - {names.loc[b]} ({et[0].upper()}{i})"
-                      for a, b, i in zip(df.from_bus, df.to_bus, df.eidx)]
-        rows.append(df)
-    br = pd.concat(rows, ignore_index=True)
-    br["monitored"] = (br[["kv_from", "kv_to"]].min(axis=1) >= monitor_kv) & (br.rate_a_mva > 0)
-    return br
-
-
-def set_branch(net, br: pd.DataFrame, i: int, status: bool) -> None:
-    net[br.at[i, "etype"]].at[br.at[i, "eidx"], "in_service"] = status
-
-
-def branch_flows(net, br: pd.DataFrame) -> pd.DataFrame:
-    """P, Q, S at both ends and MVA loading (% of Rate A) for every branch row."""
-    out = []
-    for et in BRANCH_TYPES:
-        sel = br.etype == et
-        if not sel.any():
-            continue
-        pc, qc, pt, qt = _RES_COLS[et]
-        res = net[f"res_{et}"].loc[br.loc[sel, "eidx"]]
-        out.append(pd.DataFrame({
-            "p_from": res[pc].values, "q_from": res[qc].values,
-            "p_to": res[pt].values, "q_to": res[qt].values,
-        }, index=br.index[sel]))
-    f = pd.concat(out).loc[br.index].fillna(0.0)
-    s_from = np.hypot(f.p_from, f.q_from)
-    s_to = np.hypot(f.p_to, f.q_to)
-    f["s_mva"] = np.maximum(s_from, s_to)
+def loading_pct(g: Grid, r: PFResult) -> np.ndarray:
+    """MVA loading, max(|S_from|, |S_to|), in % of Rate A (0 for unrated branches)."""
     with np.errstate(divide="ignore", invalid="ignore"):
-        f["loading_pct"] = np.where(br.rate_a_mva > 0, 100.0 * f.s_mva / br.rate_a_mva, 0.0)
-    return f
+        return np.where(g.br_rate_a > 0, 100.0 * r.smax / g.br_rate_a, 0.0)
 
 
-def monitored_buses(net, monitor_kv: float = 100.0) -> np.ndarray:
-    return net.bus.index[(net.bus.vn_kv >= monitor_kv) & net.bus.in_service].to_numpy()
+def monitored_branches(g: Grid, monitor_kv: float) -> np.ndarray:
+    return (np.minimum(g.kv[g.br_f], g.kv[g.br_t]) >= monitor_kv) & (g.br_rate_a > 0)
 
 
-def thermal_violations(br, flows, limit_pct_of_rate_a: float, out_of_service=()) -> pd.DataFrame:
-    """Monitored, in-service branches loaded above the limit (expressed in % of Rate A)."""
-    mask = br.monitored & br.in_service & (flows.loading_pct > limit_pct_of_rate_a + 1e-9)
-    if len(out_of_service):
-        mask &= ~br.index.isin(list(out_of_service))
-    v = br.loc[mask, ["name", "etype", "eidx", "kv_from", "kv_to", "rate_a_mva"]].copy()
-    v["loading_pct_rate_a"] = flows.loc[mask, "loading_pct"].values
-    v["mva"] = flows.loc[mask, "s_mva"].values
-    return v
+def monitored_buses(g: Grid, r: PFResult, monitor_kv: float) -> np.ndarray:
+    return (g.kv >= monitor_kv) & r.live
 
 
-def voltage_violations(net, vmin: float, vmax: float, monitor_kv: float = 100.0) -> pd.DataFrame:
-    vm = net.res_bus.vm_pu
-    buses = monitored_buses(net, monitor_kv)
-    v = vm.loc[buses]
-    v = v[v.notna()]
-    bad = v[(v < vmin - 1e-9) | (v > vmax + 1e-9)]
-    return pd.DataFrame({"bus": bad.index.astype(int), "name": net.bus.name.loc[bad.index].astype(str).values,
-                         "kv": net.bus.vn_kv.loc[bad.index].values, "vm_pu": bad.values,
-                         "type": np.where(bad.values < vmin, "low", "high")})
+def radial_buses(g: Grid) -> np.ndarray:
+    """Buses connected to the rest of the network through a single neighbour."""
+    on = g.br_on
+    nbrs: list[set] = [set() for _ in range(g.nb)]
+    for f, t in zip(g.br_f[on], g.br_t[on]):
+        nbrs[f].add(t)
+        nbrs[t].add(f)
+    return np.array([len(s) <= 1 for s in nbrs])
 
 
-def system_totals(net) -> dict:
-    """Load, generation and losses from a solved net (MW / Mvar)."""
-    load_p = float(net.res_load.p_mw.sum())
-    load_q = float(net.res_load.q_mvar.sum())
-    gen_p = float(net.res_gen.p_mw.sum() + net.res_ext_grid.p_mw.sum()
-                  + (net.res_sgen.p_mw.sum() if len(net.sgen) else 0.0))
-    shunt_p = float(net.res_shunt.p_mw.sum()) if len(net.shunt) else 0.0
-    loss_p = 0.0
-    for et in BRANCH_TYPES:
-        if len(net[et]):
-            loss_p += float(net[f"res_{et}"].pl_mw.sum())
-    return {"load_mw": load_p, "load_mvar": load_q, "gen_mw": gen_p, "shunt_mw": shunt_p,
-            "losses_mw": loss_p, "mismatch_mw": gen_p - load_p - shunt_p - loss_p}
+def thermal_violations(g: Grid, r: PFResult, limit_pct: float, monitor_kv: float) -> pd.DataFrame:
+    ld = loading_pct(g, r)
+    mask = monitored_branches(g, monitor_kv) & g.br_on & (ld > limit_pct + 1e-9)
+    idx = np.flatnonzero(mask)
+    return pd.DataFrame({"row": idx, "element": g.br_name[idx].astype(str), "br_id": g.br_id[idx].astype(str),
+                         "value": ld[idx], "limit": limit_pct, "mva": r.smax[idx]})
 
 
-def neighbourhood(br: pd.DataFrame, bus: int, hops: int) -> set[int]:
-    """Branch rows within `hops` buses of `bus` (in-service topology)."""
-    adj: dict[int, list[tuple[int, int]]] = {}
-    for i, a, b in zip(br.index, br.from_bus, br.to_bus):
-        adj.setdefault(a, []).append((b, i))
-        adj.setdefault(b, []).append((a, i))
-    frontier, seen, rows = {bus}, {bus}, set()
-    for _ in range(hops):
-        nxt = set()
-        for u in frontier:
-            for v, i in adj.get(u, []):
-                rows.add(i)
-                if v not in seen:
-                    seen.add(v)
-                    nxt.add(v)
-        frontier = nxt
-    return rows
+def voltage_violations(g: Grid, r: PFResult, vmin: float, vmax: float, monitor_kv: float) -> pd.DataFrame:
+    vm = r.vm
+    mon = monitored_buses(g, r, monitor_kv)
+    bad = np.flatnonzero(mon & ((vm < vmin - 1e-9) | (vm > vmax + 1e-9)))
+    low = vm[bad] < vmin
+    return pd.DataFrame({"bus": bad, "element": [f"{g.bus_name[b]} ({g.kv[b]:.0f} kV)" for b in bad],
+                         "vtype": np.where(low, "low_v", "high_v"), "value": vm[bad],
+                         "limit": np.where(low, vmin, vmax)})
+
+
+def deviation_violations(g: Grid, r: PFResult, v_pre: np.ndarray, max_dev: float, monitor_kv: float,
+                         load_bus: np.ndarray, radial: np.ndarray) -> pd.DataFrame:
+    """Post-contingency voltage deviation |V_post - V_pre| / V_pre above `max_dev` at energised,
+    non-radial, load-serving buses at or above monitor_kv."""
+    vm = r.vm
+    with np.errstate(divide="ignore", invalid="ignore"):
+        dev = np.where(v_pre > 0, np.abs(vm - v_pre) / v_pre, 0.0)
+    mon = monitored_buses(g, r, monitor_kv) & load_bus & ~radial
+    bad = np.flatnonzero(mon & (dev > max_dev + 1e-9))
+    return pd.DataFrame({"bus": bad, "element": [f"{g.bus_name[b]} ({g.kv[b]:.0f} kV)" for b in bad],
+                         "vtype": "dev_v", "value": dev[bad], "limit": max_dev})
+
+
+def system_totals(g: Grid, r: PFResult) -> dict:
+    ld_p, ld_q = g.bus_load()
+    live = r.live
+    load_p = float(ld_p[live].sum())
+    gen_p = float(r.pg.sum())
+    vm2 = r.vm ** 2
+    sh_on = r.sh_on
+    shunt_p = float((g.sh_mw[sh_on] * vm2[g.sh_bus[sh_on]]).sum()) if sh_on.any() else 0.0
+    loss = r.losses_mw()
+    return {"load_mw": load_p, "load_mvar": float(ld_q[live].sum()), "gen_mw": gen_p, "gen_mvar": float(r.qg.sum()),
+            "shunt_mw": shunt_p, "losses_mw": loss, "mismatch_mw": gen_p - load_p - shunt_p - loss}
+
+
+def adjacency(g: Grid) -> list[list[tuple[int, int]]]:
+    adj: list[list[tuple[int, int]]] = [[] for _ in range(g.nb)]
+    for k in np.flatnonzero(g.br_on):
+        f, t = int(g.br_f[k]), int(g.br_t[k])
+        adj[f].append((t, k))
+        adj[t].append((f, k))
+    return adj
+
+
+def bus_hops(g: Grid, start: int, cutoff: int) -> dict[int, int]:
+    """Bus -> number of branches from `start` (in-service topology), up to `cutoff`."""
+    adj = adjacency(g)
+    dist = {start: 0}
+    q = deque([start])
+    while q:
+        u = q.popleft()
+        if dist[u] >= cutoff:
+            continue
+        for v, _ in adj[u]:
+            if v not in dist:
+                dist[v] = dist[u] + 1
+                q.append(v)
+    return dist
+
+
+def branches_near(g: Grid, start: int, hops: int) -> set[int]:
+    """In-service branch rows with at least one end within `hops - 1` buses of `start`."""
+    near = bus_hops(g, start, hops)
+    return {int(k) for k in np.flatnonzero(g.br_on)
+            if near.get(int(g.br_f[k]), hops + 1) < hops or near.get(int(g.br_t[k]), hops + 1) < hops}
