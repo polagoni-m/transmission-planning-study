@@ -11,27 +11,36 @@ import markdown
 from xhtml2pdf import pisa
 
 ROOT = Path(__file__).resolve().parents[1]
+TITLE = "Transmission Planning Study: ACTIVSg2000 Synthetic Texas Grid"
 CSS = """
-@page { size: letter; margin: 1.6cm; }
+@page { size: letter landscape; margin: 1.3cm; }
 body { font-family: Helvetica; font-size: 8.5pt; line-height: 1.3; }
 h1 { font-size: 16pt; } h2 { font-size: 12.5pt; margin-top: 14pt; } h3 { font-size: 10.5pt; }
 table { width: 100%; margin: 6pt 0; }
-th, td { border: 0.5pt solid #999; padding: 2pt 3pt; font-size: 7pt; vertical-align: top; }
+th, td { border: 0.5pt solid #999; padding: 2pt 3pt; font-size: 6.5pt; vertical-align: top; }
 th { background-color: #e8edf3; }
-code { font-family: Courier; font-size: 7pt; }
+code { font-family: Courier; font-size: 6.5pt; }
 blockquote { color: #333; border-left: 2pt solid #2b6cb0; padding-left: 6pt; }
-img { width: 17cm; }
-ul { list-style-type: disc; }
-li { list-style-type: disc; }
+img { width: 22cm; }
+p.li { margin: 0 0 2pt 10pt; }
 """
+
+
+def _lists_to_paragraphs(html: str) -> str:
+    """xhtml2pdf draws list markers with a glyph Helvetica lacks; write the marker as text instead."""
+    html = re.sub(r"</?ul>", "", html)
+    html = re.sub(r"<li>(.*?)</li>", lambda m: f"<p class='li'>- {m.group(1)}</p>", html, flags=re.S)
+    return html
 
 
 def main() -> None:
     rep = ROOT / "report"
     md = (rep / "STUDY_REPORT.md").read_text()
     md = re.sub(r"</?details>|<summary>(.*?)</summary>", lambda m: f"**{m.group(1)}**" if m.group(1) else "", md)
-    html = markdown.markdown(md, extensions=["tables"])
-    doc = f"<html><head><meta charset='utf-8'><style>{CSS}</style></head><body>{html}</body></html>"
+    html = _lists_to_paragraphs(markdown.markdown(md, extensions=["tables"]))
+    doc = (f"<html><head><meta charset='utf-8'><title>{TITLE}</title><meta name='author' content='polagoni-m'>"
+           f"<meta name='subject' content='Steady-state planning study on a public synthetic grid'>"
+           f"<style>{CSS}</style></head><body>{html}</body></html>")
     out = rep / "STUDY_REPORT.pdf"
     with open(out, "wb") as fh:
         res = pisa.CreatePDF(doc, dest=fh, link_callback=lambda uri, rel: str(rep / uri))
