@@ -20,11 +20,11 @@ import pandas as pd
 
 from .contingency import ContingencyEngine, attributable, concat, p1_contingencies, worst_violation
 from .criteria import Criteria
-from .dcscreen import DCScreen, impact_filter, project_dfax
+from .dcscreen import DCScreen, impact_filter, project_dfax, project_dfax_losses_at_loads
 from .dispatch import balance_slack, redispatch_commit, scale_load, set_renewables, units_outside_limits
 from .grid import Grid
 from .large_load import Upgrade, add_switched_bank, apply_upgrade
-from .network import monitored_buses
+from .network import bus_hops, monitored_buses
 from .powerflow import solve_robust
 from .shortcircuit import fault_level
 
@@ -177,6 +177,7 @@ class GenInterconnectStudy:
         eng_post = ContingencyEngine(post, self.crit, r_post)
         scr = DCScreen(post, r_post, self.crit.monitor_kv)
         dfax = project_dfax(scr, post, pre.g_p, bus, pmw, inject=True)
+        dfax_alt, loss_share = project_dfax_losses_at_loads(scr, post, pre.g_p, bus, pmw, inject=True)
         s0a, v0a, _ = eng_pre.run(None)
         s0b, v0b, _ = eng_post.run(None)
         c_pre = p1_contingencies(pre)
@@ -186,7 +187,7 @@ class GenInterconnectStudy:
         rb, vb, _ = eng_post.run_many(c_post)
         att0 = attributable(pd.DataFrame(v0b), pd.DataFrame(v0a), self.crit).assign(category="P0")
         att1 = attributable(vb, va, self.crit).assign(category="P1")
-        att = impact_filter(concat([att0, att1]), post, scr, dfax, bus, self.crit, by_cid)
+        att = impact_filter(concat([att0, att1]), post, scr, dfax, bus, self.crit, by_cid, dfax_alt=dfax_alt)
         cnt = att[att.counts & att.impact] if len(att) else att
         flags = att[att.review_flag & att.impact] if len(att) else att
         sc_pre = fault_level(pre, bus)
@@ -204,6 +205,11 @@ class GenInterconnectStudy:
             "p1_vmin_pre": float(ra.vmin.min()), "p1_vmin_post": float(rb.vmin.min()),
             "p1_vmax_pre": float(ra.vmax.max()), "p1_vmax_post": float(rb.vmax.max()),
             "p1_diverged_pre": int((~ra.converged).sum()), "p1_diverged_post": int((~rb.converged).sum()),
+            "p1_diverged_pre_events": "; ".join(ra[~ra.converged].label.astype(str)),
+            "p1_diverged_post_events": "; ".join(rb[~rb.converged].label.astype(str)),
+            "loss_share": loss_share, "max_dfax_loss_diff": float(np.abs(dfax - dfax_alt).max()),
+            "n_loss_alt_flips": int((att.counts & (att.impact.astype(bool) != att.impact_loss_alt.astype(bool))).sum())
+            if len(att) else 0,
             "p0_new": int((cnt.category == "P0").sum()) if len(cnt) else 0,
             "p1_new": int((cnt.category == "P1").sum()) if len(cnt) else 0,
             "n_new_thermal": int((cnt.vtype == "thermal").sum()) if len(cnt) else 0,
@@ -216,30 +222,83 @@ class GenInterconnectStudy:
         return {"row": row, "att": att.assign(scenario=sc["key"]), "upgrades": [u.description for u in log],
                 "by_cid": by_cid}
 
-    def collapse_threshold(self, sc: dict, cid: str, upgrades: list = (), step: float = 25.0) -> dict:
+    def _event_at(self, pre: Grid, r_pre, mw: float, cid: str) -> dict:
+        """Solve event `cid` with the plant at `mw`: converged flag and lowest monitored voltage."""
+        post, gi, r, _ = self._post(pre, r_pre, mw)
+        if r.converged:
+            eng = ContingencyEngine(post, self.crit, r)
+            c = {c.cid: c for c in p1_contingencies(post)}.get(cid)
+            if c is not None:
+                s, _, _ = eng.run(c)
+                return {"mw": mw, "converged": bool(s["converged"]), "vmin": s.get("vmin"), "vmin_bus": s.get("vmin_bus", "")}
+        return {"mw": mw, "converged": False, "vmin": np.nan, "vmin_bus": ""}
+
+    def collapse_threshold(self, sc: dict, cid: str, upgrades: list = (), step: float = 25.0,
+                           v_floor: float | None = None) -> dict:
         """Highest plant output (MW, in `step` increments, solar and BESS scaled together) at which
-        event `cid` still solves, and the first output at which it does not."""
+        event `cid` still solves, the first output at which it does not, the lowest monitored voltage
+        for the event at each step, and the first output at which that voltage is below `v_floor`
+        (default: the P1 minimum)."""
+        v_floor = self.crit.v_min_emergency if v_floor is None else v_floor
         pre, _, _ = self._pre(sc, list(upgrades))
         r_pre = balance_slack(pre)
         full = self.plant_mw(sc)
         last_ok, first_bad = 0.0, None
+        c0 = {c.cid: c for c in p1_contingencies(pre)}.get(cid)
+        s0 = ContingencyEngine(pre, self.crit, r_pre).run(c0)[0] if c0 is not None else {}
+        sweep = [{"mw": 0.0, "converged": bool(s0.get("converged", False)), "vmin": s0.get("vmin", np.nan),
+                  "vmin_bus": s0.get("vmin_bus", ""), "without_plant": True}]
         mw = step
         while mw <= full + 1e-9:
-            post, gi, r, _ = self._post(pre, r_pre, mw)
-            ok = False
-            if r.converged:
-                eng = ContingencyEngine(post, self.crit, r)
-                c = {c.cid: c for c in p1_contingencies(post)}.get(cid)
-                if c is not None:
-                    s, _, _ = eng.run(c)
-                    ok = bool(s["converged"])
-            if not ok:
+            x = self._event_at(pre, r_pre, mw, cid)
+            sweep.append(x)
+            if not x["converged"]:
                 first_bad = mw
                 break
             last_ok = mw
             mw += step
+        ok = [x for x in sweep if x["converged"]]
+        below = [x["mw"] for x in ok if x["vmin"] < v_floor - 1e-9]
+        last = next((x for x in ok if x["mw"] == last_ok), None)
         return {"scenario": sc["key"], "cid": cid, "plant_mw_full": full, "last_solved_mw": last_ok,
-                "first_failed_mw": first_bad, "step_mw": step}
+                "first_failed_mw": first_bad, "step_mw": step, "v_floor_pu": v_floor,
+                "vmin_at_last_solved_pu": last["vmin"] if last else None,
+                "vmin_bus_at_last_solved": last["vmin_bus"] if last else "",
+                "vmin_without_plant_pu": sweep[0]["vmin"], "vmin_bus_without_plant": sweep[0]["vmin_bus"],
+                "first_mw_below_floor": min(below) if below else None, "sweep": sweep}
+
+    def diagnose_divergence(self, sc: dict, label: str, hops: int = 6, max_tries: int = 10) -> dict:
+        """For an event that does not solve in a scenario before the project: restore, one at a time
+        and nearest first, each case capacitor the switching rule took out within `hops` buses of the
+        outaged element, and record whether the event then solves and its lowest monitored voltage."""
+        pre, _, _ = self._pre(sc, [])
+        c = next((c for c in p1_contingencies(pre) if c.label == label), None)
+        if c is None:
+            return {"scenario": sc["key"], "label": label, "tries": []}
+        buses = ([int(pre.br_f[c.idx]), int(pre.br_t[c.idx])] if c.kind == "branch"
+                 else [int(pre.g_bus[c.idx])] if c.kind == "gen" else [int(pre.sh_bus[c.idx])])
+        dist: dict = {}
+        for b0 in buses:
+            for b, d in bus_hops(pre, b0, hops).items():
+                dist[b] = min(d, dist.get(b, 99))
+        n = len(self.case.sh_on)
+        out = [j for j in range(n) if self.case.sh_on[j] and not pre.sh_on[j] and pre.sh_mvar[j] > 0
+               and int(pre.sh_bus[j]) in dist]
+        out.sort(key=lambda j: (dist[int(pre.sh_bus[j])], -pre.sh_mvar[j]))
+        r0 = balance_slack(pre)
+        s0 = ContingencyEngine(pre, self.crit, r0).run(c)[0]
+        tries = []
+        for j in out[:max_tries]:
+            g = pre.copy()
+            g.sh_on[j] = True
+            r = balance_slack(g)
+            s = ContingencyEngine(g, self.crit, r).run(c)[0] if r.converged else {"converged": False}
+            b = int(g.sh_bus[j])
+            tries.append({"capacitor": f"{g.bus_name[b]} ({g.kv[b]:.0f} kV)", "mvar": float(g.sh_mvar[j]),
+                          "buses_away": int(dist[b]), "converged": bool(s.get("converged")),
+                          "vmin": s.get("vmin"), "vmin_bus": s.get("vmin_bus", "")})
+        return {"scenario": sc["key"], "label": label, "cid": c.cid, "converged_as_studied": bool(s0["converged"]),
+                "caps_out_nearby": len(out), "tries": tries}
 
     def run(self, rounds: int = 3) -> dict:
         upgrades: list = []          # callables (grid, history) -> Upgrade, replayed on every scenario

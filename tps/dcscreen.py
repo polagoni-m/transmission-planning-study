@@ -215,8 +215,26 @@ def project_dfax(scr: DCScreen, g: Grid, p_without: np.ndarray, poi_bus: int, mw
     return (scr.ptdf @ inj) / mw
 
 
+def project_dfax_losses_at_loads(scr: DCScreen, g: Grid, p_without: np.ndarray, poi_bus: int, mw: float,
+                                 inject: bool) -> tuple[np.ndarray, float]:
+    """Comparison only. The redispatch difference in project_dfax includes the change in losses, so
+    its injections do not sum to zero and the DC model takes the remainder at the slack bus. Here
+    that remainder is withdrawn at the load buses in proportion to load instead. Returns the
+    alternative factors and the remainder as a share of the project MW."""
+    if abs(mw) < 1e-9:
+        return np.zeros(g.nl), 0.0
+    n = len(p_without)
+    dp = np.where(g.g_on[:n], g.g_p[:n], 0.0) - np.asarray(p_without, float)
+    inj = np.bincount(g.g_bus[:n], dp, g.nb)
+    inj[poi_bus] += mw if inject else -mw
+    net = float(inj.sum())
+    ld_p, _ = g.bus_load()
+    inj = inj - net * ld_p / ld_p.sum()
+    return (scr.ptdf @ inj) / mw, net / abs(mw)
+
+
 def impact_filter(att: pd.DataFrame, g: Grid, scr: DCScreen, dfax: np.ndarray, poi_bus: int, crit,
-                  ctg_by_cid: dict) -> pd.DataFrame:
+                  ctg_by_cid: dict, dfax_alt: np.ndarray | None = None) -> pd.DataFrame:
     """Add columns `dfax`, `hops` and `impact` (does the project materially affect the violation).
 
     * overload: the project's post-outage distribution factor on the overloaded branch is
@@ -224,10 +242,13 @@ def impact_filter(att: pd.DataFrame, g: Grid, scr: DCScreen, dfax: np.ndarray, p
     * voltage violation or deviation flag: the bus is within `voltage_hops` buses of the POI, or
       the event is a branch outage whose branch carries >= min_dfax of the project's output;
     * non-convergence that is new with the project: always counted, wherever it is.
+
+    With `dfax_alt` (project_dfax_losses_at_loads) the same rule is also applied to the alternative
+    factors, in column `impact_loss_alt`, for comparison only.
     """
     if att is None or not len(att):
         a = att.copy() if att is not None else pd.DataFrame()
-        for c in ("dfax", "hops", "impact", "impact_old_rule"):
+        for c in ("dfax", "hops", "impact", "impact_old_rule", "impact_loss_alt"):
             a[c] = pd.Series(dtype=bool if c.startswith("impact") else float)
         return a
     near = bus_hops(g, poi_bus, crit.voltage_hops)
@@ -271,4 +292,24 @@ def impact_filter(att: pd.DataFrame, g: Grid, scr: DCScreen, dfax: np.ndarray, p
     out["hops"] = hp
     out["impact"] = imp
     out["impact_old_rule"] = old
+    out["impact_loss_alt"] = imp if dfax_alt is None else _impact_only(att, g, scr, dfax_alt, near, crit, ctg_by_cid)
     return out
+
+
+def _impact_only(att, g, scr, dfax, near, crit, ctg_by_cid) -> list:
+    """The impact rule of impact_filter for another set of factors (comparison column)."""
+    imp = []
+    for r in att.itertuples():
+        c = ctg_by_cid.get(r.cid)
+        if r.vtype == "thermal":
+            row = int(r.row)
+            f = dfax[row]
+            if c is not None and c.kind == "branch" and not scr.islanding[c.idx]:
+                f = dfax[row] + scr.lodf[row, c.idx] * dfax[c.idx]
+            imp.append(abs(f) >= crit.min_dfax)
+        elif r.vtype in ("low_v", "high_v", "dev_v"):
+            f = float(dfax[c.idx]) if c is not None and c.kind == "branch" else np.nan
+            imp.append(near.get(int(r.bus), 99) <= crit.voltage_hops or (np.isfinite(f) and abs(f) >= crit.min_dfax))
+        else:
+            imp.append(True)
+    return imp

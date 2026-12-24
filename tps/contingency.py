@@ -115,7 +115,7 @@ class ContingencyEngine:
              "lost_gen_mw": lost_gen, "slack_moved": bool(r.ref != self.base.ref), "note": r.note}
         viol: list[dict] = []
         if not r.converged:
-            s.update(status="diverged", max_loading_pct=np.nan, worst_branch="", vmin=np.nan, vmax=np.nan,
+            s.update(status="diverged", max_loading_pct=np.nan, worst_branch="", vmin=np.nan, vmin_bus="", vmax=np.nan,
                      n_thermal=0, n_voltage=0, n_deviation=0)
             viol.append({"cid": s["cid"], "label": s["label"], "vtype": "diverged", "element": "", "value": np.nan,
                          "limit": np.nan})
@@ -131,11 +131,13 @@ class ContingencyEngine:
             ld[ctg.idx] = -np.inf
         w = int(np.argmax(ld))
         mb = monitored_buses(g, r, c.monitor_kv)
+        mbi = np.flatnonzero(mb)
+        lo = int(mbi[np.argmin(r.vm[mbi])])
         at_ref = np.flatnonzero(g.g_on & (g.g_bus == r.ref))
         s.update(status="island" if island else "ok", max_loading_pct=float(ld[w]), worst_branch=str(g.br_name[w]),
                  slack_pg_mw=float(r.pg[at_ref].sum()), slack_pmax_mw=float(g.g_pmax[at_ref].sum()),
                  slack_pmin_mw=float(g.g_pmin[at_ref].sum()),
-                 vmin=float(r.vm[mb].min()), vmax=float(r.vm[mb].max()), n_thermal=len(th), n_voltage=len(vv),
+                 vmin=float(r.vm[mb].min()), vmin_bus=f"{g.bus_name[lo]} ({g.kv[lo]:.0f} kV)", vmax=float(r.vm[mb].max()), n_thermal=len(th), n_voltage=len(vv),
                  n_deviation=len(dv))
         for t in th.itertuples():
             viol.append({"cid": s["cid"], "label": s["label"], "vtype": "thermal", "element": t.element,
