@@ -133,7 +133,8 @@ class ContingencyEngine:
         mb = monitored_buses(g, r, c.monitor_kv)
         at_ref = np.flatnonzero(g.g_on & (g.g_bus == r.ref))
         s.update(status="island" if island else "ok", max_loading_pct=float(ld[w]), worst_branch=str(g.br_name[w]),
-                 slack_pg_mw=float(r.pg[at_ref].sum()),
+                 slack_pg_mw=float(r.pg[at_ref].sum()), slack_pmax_mw=float(g.g_pmax[at_ref].sum()),
+                 slack_pmin_mw=float(g.g_pmin[at_ref].sum()),
                  vmin=float(r.vm[mb].min()), vmax=float(r.vm[mb].max()), n_thermal=len(th), n_voltage=len(vv),
                  n_deviation=len(dv))
         for t in th.itertuples():
@@ -192,7 +193,7 @@ def attributable(viol: pd.DataFrame, ref: pd.DataFrame, crit: Criteria) -> pd.Da
     """
     cols = ["cid", "label", "vtype", "element", "value", "limit", "row", "bus", "ref_value", "basis", "counts"]
     if viol is None or not len(viol):
-        return pd.DataFrame(columns=cols)
+        return pd.DataFrame(columns=cols + ["review_flag"])
     if ref is None or "cid" not in getattr(ref, "columns", []):
         ref = pd.DataFrame(columns=["cid", "vtype", "element", "value"])
     ref_map = {(a, b, e): v for a, b, e, v in zip(ref.cid, ref.vtype, ref.element.fillna(""), ref.value)}
@@ -230,8 +231,10 @@ def attributable(viol: pd.DataFrame, ref: pd.DataFrame, crit: Criteria) -> pd.Da
             out[c] = np.nan
     out["ref_value"] = refv
     out["basis"] = basis
-    out["counts"] = out.basis.isin(ATTR_COUNTED)
-    return out[cols].reset_index(drop=True)
+    # the 8% deviation is a voltage-stability review flag (PG 4.1.1.4(1)(c)), not a pass/fail limit
+    out["counts"] = out.basis.isin(ATTR_COUNTED) & (out.vtype != "dev_v")
+    out["review_flag"] = (out.vtype == "dev_v") & out.basis.isin(("new", "worsened"))
+    return out[cols + ["review_flag"]].reset_index(drop=True)
 
 
 def concat(frames) -> pd.DataFrame:

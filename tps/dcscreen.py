@@ -10,9 +10,9 @@ Post-contingency MW flows are estimated from the solved AC base case:
 MVA loading is approximated with the branch's base-case Mvar held constant. The screen ranks
 events; the AC engine (contingency.py) is the reference.
 
-Project distribution factor (DFAX) of a project at a POI on branch l: MW change on l per MW of
-project output (load or injection) balanced by the participation-factor redispatch. After the
-outage of branch k it becomes DFAX'[l] = DFAX[l] + LODF[l, k] * DFAX[k].
+Project distribution factor (DFAX) of a project at a POI on branch l: (DC flow on l with the
+project - DC flow without it) / project MW, using the actual redispatch of the other units.
+After the outage of branch k it becomes DFAX'[l] = DFAX[l] + LODF[l, k] * DFAX[k].
 """
 from __future__ import annotations
 
@@ -182,6 +182,11 @@ def select_events(g: Grid, scr: DCScreen, ctgs, crit, local_bus: int | None = No
     (branches, units, shunts) + extras (e.g. events that violated before the project)."""
     dc = scr.screen(ctgs, crit.n1_limit_pct_of_rate_a, crit.dc_flag_pct)
     ranked = dc.sort_values("dc_rank")
+    n_flag = int(ranked.dc_flag.sum())
+    dc.attrs["flagged"] = n_flag
+    dc.attrs["flag_cap_bound"] = n_flag > max_flagged
+    if n_flag > max_flagged:
+        print(f"    note: {n_flag} DC-flagged events, AC run on the top {max_flagged} of them", flush=True)
     keep = set(ranked[ranked.dc_flag].cid.head(max_flagged)) | set(ranked.cid.head(top_n)) | set(extra_cids)
     if local_bus is not None:
         near = bus_hops(g, local_bus, hops)
@@ -196,30 +201,47 @@ def select_events(g: Grid, scr: DCScreen, ctgs, crit, local_bus: int | None = No
     return [c for c in ctgs if c.cid in keep], dc
 
 
-def project_dfax(scr: DCScreen, g: Grid, poi_bus: int, inject: bool) -> np.ndarray:
-    """Pre-outage MW change on every branch per MW of project output at `poi_bus` (+1 MW injection
-    if `inject`, else +1 MW load), balanced by participation-factor redispatch of the other units."""
-    p0 = g.g_p.copy()
-    step = 100.0
-    redispatch(g, -step if inject else step)
-    dp = g.g_p - p0
-    g.g_p = p0
-    inj = np.bincount(g.g_bus, dp, g.nb)
-    inj[poi_bus] += step if inject else -step
-    return (scr.ptdf @ inj) / step
+def project_dfax(scr: DCScreen, g: Grid, p_without: np.ndarray, poi_bus: int, mw: float, inject: bool) -> np.ndarray:
+    """Pre-outage project distribution factor on every branch: (DC flow with the project - DC flow
+    without it) / project MW. `g` holds the with-project dispatch, `p_without` the unit outputs
+    before the project (same unit order; a unit added for the project is not in it). The flow
+    difference comes from the actual redispatch, so units reaching Pmax are accounted for."""
+    if abs(mw) < 1e-9:
+        return np.zeros(g.nl)
+    n = len(p_without)
+    dp = np.where(g.g_on[:n], g.g_p[:n], 0.0) - np.asarray(p_without, float)
+    inj = np.bincount(g.g_bus[:n], dp, g.nb)
+    inj[poi_bus] += mw if inject else -mw
+    return (scr.ptdf @ inj) / mw
 
 
 def impact_filter(att: pd.DataFrame, g: Grid, scr: DCScreen, dfax: np.ndarray, poi_bus: int, crit,
                   ctg_by_cid: dict) -> pd.DataFrame:
-    """Add columns `dfax` (post-outage factor on the overloaded branch, or on the outaged branch
-    for a non-convergent branch outage), `hops` and `impact` (does the project materially affect it)."""
+    """Add columns `dfax`, `hops` and `impact` (does the project materially affect the violation).
+
+    * overload: the project's post-outage distribution factor on the overloaded branch is
+      >= min_dfax;
+    * voltage violation or deviation flag: the bus is within `voltage_hops` buses of the POI, or
+      the event is a branch outage whose branch carries >= min_dfax of the project's output;
+    * non-convergence that is new with the project: always counted, wherever it is.
+    """
     if att is None or not len(att):
         a = att.copy() if att is not None else pd.DataFrame()
-        for c in ("dfax", "hops", "impact"):
-            a[c] = pd.Series(dtype=float if c != "impact" else bool)
+        for c in ("dfax", "hops", "impact", "impact_old_rule"):
+            a[c] = pd.Series(dtype=bool if c.startswith("impact") else float)
         return a
     near = bus_hops(g, poi_bus, crit.voltage_hops)
-    dfx, hp, imp = [], [], []
+
+    def outaged(c):
+        if c is None:
+            return 0, np.nan
+        if c.kind == "branch":
+            k = c.idx
+            return min(near.get(int(g.br_f[k]), 99), near.get(int(g.br_t[k]), 99)), float(dfax[k])
+        b = int(g.g_bus[c.idx]) if c.kind == "gen" else int(g.sh_bus[c.idx])
+        return near.get(b, 99), np.nan
+
+    dfx, hp, imp, old = [], [], [], []   # old: the earlier rule, kept for comparison only
     for r in att.itertuples():
         c = ctg_by_cid.get(r.cid)
         if r.vtype == "thermal":
@@ -228,33 +250,25 @@ def impact_filter(att: pd.DataFrame, g: Grid, scr: DCScreen, dfax: np.ndarray, p
             if c is not None and c.kind == "branch" and not scr.islanding[c.idx]:
                 f = dfax[row] + scr.lodf[row, c.idx] * dfax[c.idx]
             dfx.append(float(f))
-            h = min(near.get(int(g.br_f[row]), 99), near.get(int(g.br_t[row]), 99))
-            hp.append(h)
+            hp.append(min(near.get(int(g.br_f[row]), 99), near.get(int(g.br_t[row]), 99)))
             imp.append(abs(f) >= crit.min_dfax)
+            old.append(imp[-1])
         elif r.vtype in ("low_v", "high_v", "dev_v"):
             h = near.get(int(r.bus), 99)
-            dfx.append(np.nan)
-            hp.append(h)
-            imp.append(h <= crit.voltage_hops)
-        else:   # diverged
-            if c is None:   # P0 non-convergence always counts
-                dfx.append(np.nan)
-                hp.append(0)
-                imp.append(True)
-                continue
-            if c.kind == "branch":
-                k = c.idx
-                h = min(near.get(int(g.br_f[k]), 99), near.get(int(g.br_t[k]), 99))
-                f = float(dfax[k])
-            else:
-                b = int(g.g_bus[c.idx]) if c.kind == "gen" else int(g.sh_bus[c.idx])
-                h = near.get(b, 99)
-                f = np.nan
+            _, f = outaged(c)
             dfx.append(f)
             hp.append(h)
             imp.append(h <= crit.voltage_hops or (np.isfinite(f) and abs(f) >= crit.min_dfax))
+            old.append(h <= crit.voltage_hops)
+        else:   # diverged
+            h, f = outaged(c)
+            dfx.append(f)
+            hp.append(h)
+            imp.append(True)
+            old.append(h <= crit.voltage_hops or (np.isfinite(f) and abs(f) >= crit.min_dfax))
     out = att.copy()
     out["dfax"] = dfx
     out["hops"] = hp
     out["impact"] = imp
+    out["impact_old_rule"] = old
     return out

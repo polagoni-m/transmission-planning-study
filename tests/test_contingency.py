@@ -7,7 +7,7 @@ import tps.contingency as ctgmod
 from tps.case import load_builtin
 from tps.contingency import ContingencyEngine, attributable, p1_contingencies, worst_violation
 from tps.criteria import Criteria
-from tps.dcscreen import DCScreen, dc_flows, dc_matrices, impact_filter, project_dfax
+from tps.dcscreen import DCScreen, bus_hops, dc_flows, dc_matrices, impact_filter, project_dfax, select_events
 from tps.dispatch import redispatch
 from tps.network import radial_buses
 from tps.powerflow import slack_and_live, solve
@@ -162,22 +162,53 @@ def test_ptdf_gen_outage_matches_dc_power_flow():
     np.testing.assert_allclose(post, dc_flows(g2, ref), atol=1e-6)
 
 
-def test_post_outage_project_dfax_matches_dc_power_flow():
-    """The impact screen uses DFAX after the outage: DFAX + LODF * DFAX_k, checked against DC flows
-    with the branch removed and 100 MW injected at the POI."""
+def _project_case30(poi=20, mw=100.0):
     g, ref = _dc_case("case30")
     r = solve(g, qlim=False)
     scr = DCScreen(g, r, 0.0, flows_mw=dc_flows(g, ref))
+    gp = g.copy()
+    saved = gp.g_p.copy()
+    redispatch(gp, -mw)                                   # the other units make room for the project
+    dfax = project_dfax(scr, gp, saved, poi, mw, inject=True)
+    gw = gp.copy()
+    gw.add_gen(poi, mw, 0, 0, 1.0, mw, mw, mw, "ibr", "PROJECT test")
+    return g, ref, scr, dfax, gw
+
+
+def test_project_dfax_is_flow_with_minus_without_over_mw():
+    g, ref, scr, dfax, gw = _project_case30()
+    np.testing.assert_allclose(dfax, (dc_flows(gw, ref) - dc_flows(g, ref)) / 100.0, atol=1e-6)
+
+
+def test_project_dfax_follows_units_at_pmax():
+    """A unit that cannot move (at its limit) takes no share: the factor uses the actual redispatch."""
+    g, ref = _dc_case("case30")
+    r = solve(g, qlim=False)
+    scr = DCScreen(g, r, 0.0, flows_mw=dc_flows(g, ref))
+    gp = g.copy()
+    big = int(np.argmax(np.where(gp.g_bus != gp.ref, gp.g_pmax, 0)))
+    gp.g_p[big] = gp.g_pmax[big]
+    saved = gp.g_p.copy()
+    gl = gp.copy()
+    gl.add_load(5, 50.0, 0.0, "test load")
+    redispatch(gl, 50.0)
+    assert gl.g_p[big] == saved[big]
+    dfax = project_dfax(scr, gl, saved, 5, 50.0, inject=False)
+    np.testing.assert_allclose(dfax, (dc_flows(gl, ref) - dc_flows(gp, ref)) / 50.0, atol=1e-6)
+
+
+def test_post_outage_project_dfax_matches_dc_power_flow():
+    """The impact screen uses DFAX after the outage: DFAX + LODF * DFAX_k, checked against DC flows
+    with the branch removed and 100 MW injected at the POI."""
+    g, ref, scr, dfax, gw = _project_case30()
     poi = 20
-    dfax = project_dfax(scr, g, poi, inject=True)
     k = next(k for k in range(g.nl) if not scr.islanding[k] and abs(scr.lodf[:, k]).max() > 0.3)
     l = int(np.argmax(np.where(np.arange(g.nl) == k, 0, np.abs(scr.lodf[:, k] * dfax[k]))))
     g2 = g.copy()
     g2.br_on[k] = False
     base = dc_flows(g2, ref)
-    g3 = g2.copy()
-    g3.add_gen(poi, 100.0, 0, 0, 1.0, 100.0, 100.0, 100.0, "ibr", "PROJECT test")
-    redispatch(g3, -100.0)
+    g3 = gw.copy()
+    g3.br_on[k] = False
     expect = (dc_flows(g3, ref)[l] - base[l]) / 100.0
     att = pd.DataFrame([{"cid": str(g.br_id[k]), "label": "", "vtype": "thermal", "element": "x", "value": 120.0,
                          "limit": 110.0, "row": l, "bus": np.nan, "counts": True}])
@@ -262,3 +293,96 @@ def test_dc_matrices_shapes(activsg):
     ptdf, lodf = dc_matrices(g, ref)
     assert ptdf.shape == (g.nl, g.nb) and lodf.shape == (g.nl, g.nl)
     assert np.allclose(ptdf[:, ref], 0.0)
+
+
+def _vrow(cid, bus, vtype="low_v"):
+    return {"cid": cid, "label": "", "vtype": vtype, "element": "x", "value": 0.85, "limit": 0.9,
+            "row": np.nan, "bus": bus, "counts": True}
+
+
+def test_voltage_impact_rule_hops_or_outaged_branch_dfax():
+    g, ref = _dc_case("case30")
+    r = solve(g, qlim=False)
+    scr = DCScreen(g, r, 0.0)
+    poi = 20
+    hops = bus_hops(g, poi, 99)
+    near = next(b for b, h in hops.items() if h == 3)
+    far = max(hops, key=hops.get)
+    by = {c.cid: c for c in p1_contingencies(g)}
+    k = next(c for c in by.values() if c.kind == "branch")
+    dfax = np.zeros(g.nl)
+    crit1 = Criteria(monitor_kv=0.0, voltage_hops=1)
+    att = pd.DataFrame([_vrow(k.cid, near), _vrow(k.cid, far, "dev_v")])
+    assert impact_filter(att, g, scr, dfax, poi, CRIT0, by).impact.tolist() == [True, hops[far] <= 5]
+    assert impact_filter(att, g, scr, dfax, poi, crit1, by).impact.tolist() == [False, False]
+    dfax[k.idx] = 0.05                                     # the outaged branch carries 5% of the project
+    assert impact_filter(att, g, scr, dfax, poi, crit1, by).impact.tolist() == [True, True]
+
+
+def test_new_non_convergence_counts_wherever_it_is():
+    g, ref = _dc_case("case30")
+    r = solve(g, qlim=False)
+    scr = DCScreen(g, r, 0.0)
+    by = {c.cid: c for c in p1_contingencies(g)}
+    k = next(c for c in by.values() if c.kind == "branch")
+    att = pd.DataFrame([{"cid": k.cid, "label": "", "vtype": "diverged", "element": "", "value": np.nan,
+                         "limit": np.nan, "row": np.nan, "bus": np.nan, "counts": True}])
+    out = impact_filter(att, g, scr, np.zeros(g.nl), 20, Criteria(monitor_kv=0.0, voltage_hops=0), by)
+    assert out.impact.tolist() == [True]
+
+
+def test_deviation_is_a_review_flag_not_a_violation():
+    new = pd.DataFrame([{"cid": "B9", "label": "", "vtype": "dev_v", "element": "D", "value": 0.12, "limit": 0.08,
+                         "bus": 3}])
+    a = attributable(new, pd.DataFrame(columns=["cid", "vtype", "element", "value"]), CRIT)
+    assert a.basis.iloc[0] == "new" and a.review_flag.iloc[0] and not a.counts.iloc[0]
+
+
+def test_deviation_flags_a_voltage_rise():
+    import dataclasses
+
+    from tps.network import deviation_violations
+    g = load_builtin("case14")
+    r = solve(g)
+    up = dataclasses.replace(r, V=r.V * 1.10)
+    load_bus = np.ones(g.nb, bool)
+    radial = np.zeros(g.nb, bool)
+    d = deviation_violations(g, up, r.vm, 0.08, 0.0, load_bus, radial)
+    assert len(d) == int(monitored_buses_count(g, up)) and (d.value > 0.08).all()
+
+
+def monitored_buses_count(g, r):
+    from tps.network import monitored_buses
+    return monitored_buses(g, r, 0.0).sum()
+
+
+def test_select_events_keeps_events_that_violated_before_the_project():
+    g, ref = _dc_case("case30")
+    r = solve(g, qlim=False)
+    scr = DCScreen(g, r, 0.0)
+    ctgs = p1_contingencies(g)
+    ranked = scr.screen(ctgs, CRIT0.n1_limit_pct_of_rate_a, CRIT0.dc_flag_pct).sort_values("dc_rank")
+    last = str(ranked.cid.iloc[-1])
+    sel, _ = select_events(g, scr, ctgs, Criteria(monitor_kv=0.0, dc_flag_pct=1e9), None, 2, 0, {last})
+    assert [c.cid for c in sel] == [last]
+
+
+def test_large_load_study_passes_pre_project_violating_events(monkeypatch):
+    import tps.large_load as llmod
+    g = load_builtin("case9")
+    eng = ContingencyEngine(g, CRIT0)
+    _, v0, _ = eng.run(None)
+    ref1 = pd.DataFrame([{"cid": "B7", "label": "", "vtype": "thermal", "element": "x", "value": 120.0,
+                          "limit": 110.0, "row": 0}])
+    seen = {}
+    real = llmod.select_events
+
+    def spy(*a, **k):
+        seen["extra"] = set(a[7]) if len(a) > 7 else set(k.get("extra_cids", ()))
+        return real(*a, **k)
+
+    monkeypatch.setattr(llmod, "select_events", spy)
+    st = llmod.LargeLoadStudy(g, CRIT0, pd.DataFrame(v0), ref1, step_mw=10, max_mw=10, top_n=1, progress=False)
+    st._dc = dc_matrices(g, g.ref)
+    st.evaluate(g, g.add_load(5, 0.0, 0.0, "DC"), 5, 10.0)
+    assert seen["extra"] == {"B7"}
