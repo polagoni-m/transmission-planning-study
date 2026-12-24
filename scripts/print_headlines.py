@@ -73,9 +73,20 @@ def main() -> None:
               f"{a.get('attributable_mw_old_rule', float('nan')):.0f} MW"
               + ("" if a.get("old_rule_failed_in_run", True) else " or more (no failure in the steps run)"))
         for x in st:
+            print(f"   round {x['round']}: strict {x['strict_mw']:.0f} MW (screened {x.get('strict_mw_screened', float('nan')):.0f}; "
+                  f"{x.get('strict_type')} {x.get('strict_element')} / {x.get('strict_event')}, {x.get('strict_value')} at "
+                  f"{x.get('strict_limit_step_mw')} MW), attributable {x['attributable_mw']:.0f} MW (screened "
+                  f"{x.get('attributable_mw_screened', float('nan')):.0f})")
             print(f"   round {x['round']}: strict {x['strict_mw']:.0f} MW ({x.get('strict_type')} {x.get('strict_element')}), "
                   f"attributable {x['attributable_mw']:.0f} MW ({x.get('attr_type')} {x.get('attr_element')} / "
                   f"{x.get('attr_event')}), upgrades: {'; '.join(x['upgrades']) or 'none'}")
+        for x in st:
+            for c in x.get("confirmations", []):
+                print(f"   full N-1 check round {c['round']} {c['limit']}: {c['mw']:.0f} MW (screened {c['screened_mw']:.0f}), "
+                      f"{c['events_run']} events, {'pass' if c['ok'] else 'FAIL'}"
+                      + ("" if c["ok"] else f" ({c.get('vtype')} {c.get('element')} / {c.get('event')}: {c.get('value')}, "
+                                            f"before {c.get('ref_value')}, DFAX {c.get('dfax')})")
+                      + f"; max event slack {c.get('max_event_slack_pg_mw', float('nan')):,.1f} MW")
         cv = pd.read_csv(res / f"large_load_curve_{p['poi']['key']}.csv")
         print(f"   slack over all steps: P0 max {cv.slack_pg_mw.max():,.1f} MW, post-contingency max "
               f"{cv.max_event_slack_pg_mw.max():,.1f} MW vs Pmax {cv.slack_pmax_mw.max():,.1f} MW; flag cap bound at "
@@ -116,9 +127,24 @@ def main() -> None:
             for v in rd.get("violations", []):
                 print(f"      {v.get('scenario')} {v.get('category')} {v['vtype']}: {v['element']} / {v['label']}: "
                       f"{v['value']} (before {v.get('ref_value')})")
+        for rd in g["rounds"]:
+            for r in rd["table"]:
+                if r.get("p1_diverged_pre") or r.get("p1_diverged_post"):
+                    print(f"non-convergent P1 events, round {rd['round']} {r['scenario']}: pre {r.get('p1_diverged_pre')} "
+                          f"({r.get('p1_diverged_pre_events')}), post {r.get('p1_diverged_post')} "
+                          f"({r.get('p1_diverged_post_events')})")
+        for d in g.get("pre_project_divergence", []):
+            print(f"pre-project non-convergence {d['scenario']}: {d['label']}; converged as studied "
+                  f"{d.get('converged_as_studied')}; case capacitors out within 6 buses {d.get('caps_out_nearby')}")
+            for t in d["tries"]:
+                print(f"   restore {t['capacitor']} {t['mvar']:.0f} Mvar ({t['buses_away']} buses away): "
+                      f"{'solves, Vmin %.3f pu at %s' % (t['vmin'], t['vmin_bus']) if t['converged'] else 'does not solve'}")
         for c in g.get("collapse", []):
-            print(f"collapse: {c['label']} ({c.get('scenario')}): solves up to {c['last_solved_mw']} MW of plant output, "
-                  f"fails from {c['first_failed_mw']} MW")
+            print(f"collapse: {c['label']} ({c.get('scenario')}): solves up to {c['last_solved_mw']} MW of plant output "
+                  f"(Vmin {c.get('vmin_at_last_solved_pu')} pu at {c.get('vmin_bus_at_last_solved')}), "
+                  f"fails from {c['first_failed_mw']} MW; without the plant Vmin {c.get('vmin_without_plant_pu')} pu at "
+                  f"{c.get('vmin_bus_without_plant')}; first below {c.get('v_floor_pu')} pu at "
+                  f"{c.get('first_mw_below_floor')} MW")
         scx = g["short_circuit"]
         for key in ("existing", "with_upgrades"):
             x = scx[key]
@@ -126,9 +152,40 @@ def main() -> None:
                   f"+{x['ik_ka_ibr_existing']:.2f} kA; project +{x['ik_ka_project']:.2f} kA; total {x['ik_ka_total']:.2f} kA; "
                   f"SCR {x['scr']:.1f}")
     for r in s.get("sensitivity", {}).get("rows", []):
+        print(f"load x{r['load_factor']:.2f} {r['poi']}: screened strict / attributable "
+              f"{r.get('strict_mw_screened')} / {r.get('attributable_mw_screened')} MW")
         print(f"load x{r['load_factor']:.2f} {r['poi']}: strict {r['strict_mw']:.0f} MW ({r.get('strict_type')} "
               f"{r.get('strict_element')} / {r.get('strict_event')}), attributable {r['attributable_mw']:.0f} MW "
               f"({r.get('attr_type')} {r.get('attr_element')} / {r.get('attr_event')}), monotonic {r.get('monotonic')}")
+    sc_path = res / "sensitivity_confirmations.csv"
+    if sc_path.exists():
+        for c in pd.read_csv(sc_path).itertuples():
+            print(f"full N-1 check x{c.load_factor:.2f} {c.poi} {c.limit}: {c.mw:.0f} MW (screened {c.screened_mw:.0f}), "
+                  f"{c.events_run} events, {'pass' if c.ok else 'FAIL'}"
+                  + ("" if c.ok else f" ({c.vtype} {c.element} / {c.event}: {c.value}, DFAX {c.dfax})"))
+    rs_path = res / "slack_reserve_sensitivity.csv"
+    if rs_path.exists():
+        for r in pd.read_csv(rs_path).itertuples():
+            print(f"slack reserve {100 * r.slack_reserve:.0f}% {r.poi}: study-case slack {r.slack_pg_mw:,.1f} MW; strict "
+                  f"{r.strict_mw:.0f} MW (screened {r.strict_mw_screened:.0f}; {r.strict_type} {r.strict_element}, "
+                  f"{r.strict_value}), attributable {r.attributable_mw:.0f} MW (screened {r.attributable_mw_screened:.0f})")
+    shares, diffs, flips = [], [], 0
+    for p in s.get("large_load", {}).get("pois", []):
+        cv = pd.read_csv(res / f"large_load_curve_{p['poi']['key']}.csv")
+        if "loss_share" in cv:
+            shares += cv.loss_share.abs().dropna().tolist()
+            diffs += cv.max_dfax_loss_diff.dropna().tolist()
+            flips += int(cv.n_loss_alt_flips.sum())
+    for rd in (g or {}).get("rounds", []):
+        for r in rd["table"]:
+            if r.get("loss_share") is not None:
+                shares.append(abs(r["loss_share"]))
+                diffs.append(r["max_dfax_loss_diff"])
+                flips += int(r["n_loss_alt_flips"])
+    if shares:
+        print(f"DFAX loss remainder at the slack bus: {100 * min(shares):.1f}-{100 * max(shares):.1f}% of project MW "
+              f"over {len(shares)} steps/scenarios; largest branch-factor change if withdrawn at loads "
+              f"{100 * max(diffs):.2f} pp; impact decisions changed {flips}")
     print(f"runtime {s['runtime_s'] / 60:.1f} min")
 
 

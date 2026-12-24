@@ -61,6 +61,32 @@ def limit_text(st: dict, prefix: str) -> str:
     return f"{VNAME[t]} on {st.get(f'{prefix}_element')} ({val(t, st.get(f'{prefix}_value'))}{pre}) for \"{ev}\""
 
 
+def lim_txt(st: dict, key: str, step) -> str:
+    """Confirmed limit, with the screened-search value when the full N-1 check lowered it."""
+    sc = st.get(f"{key}_screened")
+    t = mw_txt(st[key], step)
+    return t + (f" (screened search {mw_txt(sc, step)})" if sc is not None and sc != st[key] else "")
+
+
+def loss_stats(res: Path, ll: dict, gi: dict) -> dict:
+    """DFAX loss-remainder comparison over every large-load step and solar + BESS scenario."""
+    sh, diff, flips = [], [], 0
+    for p in ll.get("pois", []):
+        cv = pd.read_csv(res / f"large_load_curve_{p['poi']['key']}.csv")
+        if "loss_share" in cv:
+            sh += cv.loss_share.dropna().abs().tolist()
+            diff += cv.max_dfax_loss_diff.dropna().tolist()
+            flips += int(cv.n_loss_alt_flips.sum())
+    for rd in gi.get("rounds", []):
+        t = pd.DataFrame(rd["table"])
+        if "loss_share" in t:
+            sh += t.loss_share.dropna().abs().tolist()
+            diff += t.max_dfax_loss_diff.dropna().tolist()
+            flips += int(t.n_loss_alt_flips.sum())
+    return {"share_max": max(sh) if sh else None, "share_min": min(sh) if sh else None,
+            "diff_max": max(diff) if diff else None, "flips": flips, "n": len(sh)}
+
+
 def best_round(rounds: list[dict]) -> dict:
     """Round with the fewest new project-related violations (an upgrade that made things worse is rejected)."""
     return min(rounds, key=lambda r: (r["n_new"], r["round"]))
@@ -134,11 +160,18 @@ def build(res: Path, rep: Path) -> str:
       f"{f(sp.get('slack_pmin_mw'), 1)} / Pmax {f(sp.get('slack_pmax_mw'), 1)} MW; "
       f"{sp.get('units_outside_limits')} online units are outside Pmin/Pmax.")
     k = n1["events_by_kind"]
+    dv_pre = {}
+    if gi:
+        t0g = pd.DataFrame(gi["rounds"][0]["table"])
+        dv_pre = {r.scenario: int(r.p1_diverged_pre) for r in t0g.itertuples() if getattr(r, "p1_diverged_pre", 0)}
     w(f"* **N-1 (P1).** {n1['events_ac_solved']:,} single-element events solved in full AC ({k['branch']:,} branch, "
       f"{k['gen']} generating unit, {k['shunt']} shunt): "
       f"{n_txt(n1['events_with_thermal_violation'], 'event', 'events')} with thermal "
       f"violations, {n1['events_with_voltage_violation']} with voltages outside "
-      f"{c['v_min_emergency']:.2f}-{c['v_max_emergency']:.2f} pu, {n1['diverged']} non-convergent, "
+      f"{c['v_min_emergency']:.2f}-{c['v_max_emergency']:.2f} pu, {n1['diverged']} non-convergent in the study case"
+      + ("" if not dv_pre else " (" + ", ".join(f"{k}: {n} pre-existing non-convergent event{'s' if n != 1 else ''}"
+                                                for k, n in dv_pre.items()) + "; section 7)")
+      + f", "
       f"{n1['islanding_events']} island-forming. Highest post-contingency loading "
       f"{n1['max_post_ctg_loading_pct']:.1f}% of Rate A; voltages {n1['min_post_ctg_vm_pu']:.3f}-{n1['max_post_ctg_vm_pu']:.3f} pu. "
       f"Separately, {n1['events_with_deviation_violation']} events carry a voltage-stability review flag (deviation "
@@ -159,11 +192,12 @@ def build(res: Path, rep: Path) -> str:
         a, b = st[0], best_stage(st, "strict_mw")
         bb = best_stage(st, "attributable_mw")
         w(f"* **Large load at {p['poi']['key'].replace('_', ' ')}** ({p['poi']['kv']:.0f} kV): strict limit "
-          f"{mw_txt(a['strict_mw'], step)} MW on the existing network ({limit_text(a, 'strict')}); attributable "
-          f"limit {f(a['attributable_mw'], 0)} MW. With tested upgrades: attributable {f(bb['attributable_mw'], 0)} MW "
+          f"{lim_txt(a, 'strict_mw', step)} MW on the existing network ({limit_text(a, 'strict')}); attributable "
+          f"limit {lim_txt(a, 'attributable_mw', step)} MW. With tested upgrades: attributable {lim_txt(bb, 'attributable_mw', step)} MW "
           f"after {n_txt(len(bb['upgrades']), 'upgrade', 'upgrades')}; best strict {mw_txt(b['strict_mw'], step)} MW "
           f"(round {b['round']}). Pass/fail monotonic in MW: "
-          f"{'yes' if all(x.get('monotonic', True) for x in st) else 'no (see section 6)'}.")
+          f"{'yes' if all(x.get('monotonic', True) for x in st) else 'no (see section 6)'}. Every limit is "
+          "confirmed with full N-1.")
     sens = s.get("sensitivity", {}).get("rows", [])
     if sens:
         sd = pd.DataFrame(sens)
@@ -183,8 +217,11 @@ def build(res: Path, rep: Path) -> str:
         if col:
             w(f"* **Solar + BESS: non-convergent outages.** With the project on the existing network, "
               + "; ".join(f"\"{x['label']}\" in {x['scenario']} no longer solves from {f(x['first_failed_mw'], 0)} MW "
-                          f"of plant output (solves up to {f(x['last_solved_mw'], 0)} MW, full output "
-                          f"{f(x['plant_mw_full'], 0)} MW)" if x["first_failed_mw"] is not None else
+                          f"of plant output; at {f(x['last_solved_mw'], 0)} MW it still solves but with "
+                          f"{x['vmin_bus_at_last_solved']} at {f(x.get('vmin_at_last_solved_pu'), 3)} pu, and the event "
+                          + (f"first falls below {x['v_floor_pu']:.2f} pu at {f(x['first_mw_below_floor'], 0)} MW"
+                             if x.get("first_mw_below_floor") is not None else "stays above the P1 voltage floor")
+                          + f" (full output {f(x['plant_mw_full'], 0)} MW)" if x["first_failed_mw"] is not None else
                           f"\"{x['label']}\" in {x['scenario']} solves at every output up to full output in the sweep"
                           for x in col) + ".")
         w(f"* **Solar + BESS at {gi['poi']['key'].replace('_', ' ')}** ({gi['plant']['solar_mw']} MW solar + "
@@ -247,6 +284,7 @@ def build(res: Path, rep: Path) -> str:
         {"a": "Shunts", "b": "case shunts fixed in P1 (no post-contingency switching); light-load scenarios set case capacitors by the switching rule in section 7, and the same rule is applied again after the solar + BESS plant is added; new project banks switch automatically (in below 0.97 pu, out above 1.03 pu)"},
         {"a": "Project attribution", "b": f"new violation, or pre-existing violation worsened by > {c['worsen_loading_pp']:.0f} pp loading / > {c['worsen_voltage_pu']:.2f} pu (review flags: > {100 * c['worsen_deviation']:.0f} points); new voltage violations counted beyond {c['new_voltage_margin_pu']:.3f} pu of the limit; any event that solved before the project and does not with it is a new collapse"},
         {"a": "Strict limit (headline)", "b": "highest load step below the first step with any counted violation (thermal, voltage, non-convergence), anywhere in the monitored system"},
+        {"a": "Limit confirmation", "b": "the search solves a screened P1 set at each step; every reported limit (strict and attributable, every POI, load level and round) is then checked with full N-1 (every P1 event in AC) at its last passing step, and lowered one step at a time until a step passes the full check"},
         {"a": "Project distribution factor (DFAX)", "b": "(DC flow with the project - DC flow without it) / project MW, from the actual redispatch (units at a limit take no share); after an outage: DFAX + LODF x DFAX of the outaged branch"},
         {"a": "Project-impact screen (attributable limit)", "b": f"an overload counts if the project's post-outage DFAX on the branch is >= {100 * c['min_dfax']:.0f}%; a voltage violation or review flag counts if the bus is within {c['voltage_hops']} buses of the POI or the outaged branch carries a DFAX >= {100 * c['min_dfax']:.0f}%; every non-convergence that is new with the project counts, wherever it is"},
     ], ["a", "b"], ["Criterion", "Value"]))
@@ -384,7 +422,9 @@ def build(res: Path, rep: Path) -> str:
           "POI, and every event that violated before the project) in full AC. Two limits are reported: the "
           "**strict limit** (no new or worsened thermal or voltage violation and no new non-convergence, anywhere) and the **attributable limit** "
           "(violations the project materially affects, section 3); both are the highest step below the first "
-          "failing step. Voltage-stability review flags are counted but never set a limit. The search continues two "
+          "failing step. Each limit found by the screened search is then confirmed with full N-1 at that step; "
+          "if the full check fails, the limit is lowered one step and checked again, and the reported limiting "
+          "violation is the one the full check found. Voltage-stability review flags are counted but never set a limit. The search continues two "
           "steps past the first attributable failure to check whether pass/fail is monotonic in MW. After each "
           "round the governing attributable "
           "violation selects one upgrade and the search restarts from the first step, so every lower load is "
@@ -400,10 +440,10 @@ def build(res: Path, rep: Path) -> str:
             rows = []
             for st in p["stages"]:
                 rows.append({"r": st["round"], "u": "; ".join(st["upgrades"]) or "existing network",
-                             "s": mw_txt(st["strict_mw"], a["step_mw"]),
+                             "s": lim_txt(st, "strict_mw", a["step_mw"]),
                              "sl": (limit_text(st, "strict") + f" at {f(st.get('strict_limit_step_mw'), 0)} MW")
                              if st.get("strict_type") else f"none up to {f(a['max_mw'], 0)} MW",
-                             "m": f(st["attributable_mw"], 0),
+                             "m": lim_txt(st, "attributable_mw", a["step_mw"]),
                              "l": (limit_text(st, "attr") + f" at {f(st.get('attr_limit_step_mw'), 0)} MW")
                              if st.get("attr_type") else f"none up to {f(a['max_mw'], 0)} MW",
                              "mo": "yes" if st.get("monotonic", True) else "no"})
@@ -411,7 +451,27 @@ def build(res: Path, rep: Path) -> str:
                                                           "Attributable limit (MW)", "Attributable limiting violation",
                                                           "Monotonic"]))
             w("")
+            conf = pd.DataFrame([dict(x, rnd=st["round"]) for st in p["stages"] for x in st.get("confirmations", [])])
+            if len(conf):
+                w(f"Full N-1 confirmation ({int(conf.events_run.max()):,} events per check):")
+                w("")
+                w(table([{"r": x.rnd, "k": x.limit, "s": f(x.screened_mw, 0), "m": f(x.mw, 0), "e": f"{x.events_run:,}",
+                          "o": "pass" if x.ok else "fail: " + limit_text(
+                              {"x_type": x.vtype, "x_event": getattr(x, "event", ""), "x_element": getattr(x, "element", ""),
+                               "x_value": getattr(x, "value", None),
+                               "x_ref_value": None if pd.isna(getattr(x, "ref_value", None)) else x.ref_value}, "x")
+                          + ("" if pd.isna(getattr(x, "dfax", None)) else f", DFAX {100 * abs(x.dfax):.2f}%"),
+                          "sl": f(x.max_event_slack_pg_mw, 1)} for x in conf.itertuples()],
+                        ["r", "k", "s", "m", "e", "o", "sl"],
+                        ["Round", "Limit", "Screened (MW)", "Checked at (MW)", "Events", "Result",
+                         "Largest slack output over the events (MW)"]))
+                w("")
             st0 = p["stages"][0]
+            if st0.get("strict_type") == "thermal" and st0.get("strict_value") is not None:
+                w(f"Margin at the strict limit: the governing overload reaches {st0['strict_value']:.2f}% of Rate A "
+                  f"at {f(st0.get('strict_limit_step_mw'), 0)} MW against the {c['n1_limit_pct_of_rate_a']:.0f}% P1 limit, "
+                  f"{st0['strict_value'] - c['n1_limit_pct_of_rate_a']:.2f} percentage points over.")
+                w("")
             if st0.get("strict_type") and not st0.get("strict_project_related"):
                 pre = pre_loading(n1r, st0.get("strict_event"), st0.get("strict_element"))
                 w(f"The strict limit is set by {st0['strict_type'] == 'thermal' and 'an overload of ' or ''}"
@@ -457,8 +517,8 @@ def build(res: Path, rep: Path) -> str:
           "level the pre-project N-1 is re-run as the attribution reference.")
         w("")
         sd = pd.DataFrame(sens).sort_values(["poi", "load_factor"])
-        rows = [{"p": r.poi.replace("_", " "), "lf": f"x{r.load_factor:.2f}", "s": mw_txt(r.strict_mw, step),
-                 "sl": limit_text(r._asdict(), "strict"), "a": f(r.attributable_mw, 0),
+        rows = [{"p": r.poi.replace("_", " "), "lf": f"x{r.load_factor:.2f}", "s": lim_txt(r._asdict(), "strict_mw", step),
+                 "sl": limit_text(r._asdict(), "strict"), "a": lim_txt(r._asdict(), "attributable_mw", step),
                  "al": limit_text({k.replace("attr_", "attr_"): v for k, v in r._asdict().items()}, "attr"),
                  "mo": "yes" if r.monotonic in (True, None) or pd.isna(r.monotonic) else "no"}
                 for r in sd.itertuples(index=False)]
@@ -466,7 +526,25 @@ def build(res: Path, rep: Path) -> str:
                                                             "Attributable (MW)", "Attributable limiting violation", "Monotonic"]))
         w("")
         w("The strict limits depend on the load level: they are set by near-limit elements of the existing system "
-          "whose loading moves with the background load.")
+          "whose loading moves with the background load. Every limit in this table is confirmed with full N-1 "
+          "(`results/sensitivity_confirmations.csv`).")
+        w("")
+    rs_path = res / "slack_reserve_sensitivity.csv"
+    if rs_path.exists() and ll:
+        rs = pd.read_csv(rs_path).sort_values(["poi", "slack_reserve"])
+        w("### Slack-reserve sensitivity")
+        w("")
+        w("The slack unit is scheduled at or below (1 - reserve) x Pmax; the study uses a 10% reserve (an "
+          "assumption). `scripts/slack_reserve_sensitivity.py` rebuilds the study case for each reserve, re-runs its "
+          "pre-project N-1, and finds the round-0 limits with the same method as above (screened search, then full "
+          "N-1 confirmation of each limit).")
+        w("")
+        w(table([{"p": r.poi.replace("_", " "), "res": f"{100 * r.slack_reserve:.0f}%", "sl": f(r.slack_pg_mw, 1),
+                  "s": lim_txt(r._asdict(), "strict_mw", step), "st": limit_text(r._asdict(), "strict"),
+                  "a": lim_txt(r._asdict(), "attributable_mw", step)} for r in rs.itertuples(index=False)],
+                ["p", "res", "sl", "s", "st", "a"],
+                ["POI", "Slack reserve", "Slack output, study case (MW)", "Strict (MW)", "Strict limiting violation",
+                 "Attributable (MW)"]))
         w("")
     # ---------------- gen
     if gi:
@@ -495,11 +573,57 @@ def build(res: Path, rep: Path) -> str:
               "project and do not solve with it. The plant output (solar and BESS scaled together) was stepped in "
               f"{f(col[0]['step_mw'], 0)} MW increments to find where each event stops solving:")
             w("")
-            w(table([{"e": x["label"], "s": x["scenario"], "ok": f(x["last_solved_mw"], 0),
+            w(table([{"e": x["label"], "s": x["scenario"],
+                      "v0": f"{f(x.get('vmin_without_plant_pu'), 3)} ({x.get('vmin_bus_without_plant', '')})",
+                      "b9": f(x.get("first_mw_below_floor"), 0) if x.get("first_mw_below_floor") is not None else "none",
+                      "ok": f(x["last_solved_mw"], 0),
+                      "vl": f"{f(x.get('vmin_at_last_solved_pu'), 3)} ({x.get('vmin_bus_at_last_solved', '')})",
                       "bad": f(x["first_failed_mw"], 0) if x["first_failed_mw"] is not None else "solves at all steps",
                       "full": f(x["plant_mw_full"], 0)} for x in col],
-                    ["e", "s", "ok", "bad", "full"], ["Event", "Scenario", "Solves up to (MW)", "First failing output (MW)",
-                                                      "Full plant output (MW)"]))
+                    ["e", "s", "v0", "b9", "ok", "vl", "bad", "full"],
+                    ["Event", "Scenario", "Lowest voltage for the event without the plant (pu)",
+                     f"First output with the event below {col[0].get('v_floor_pu', 0.9):.2f} pu (MW)",
+                     "Solves up to (MW)", "Lowest voltage at that output (pu)", "First failing output (MW)",
+                     "Full plant output (MW)"]))
+            w("")
+            if any(x.get("first_mw_below_floor") is not None and x["first_failed_mw"] is not None
+                   and x["first_mw_below_floor"] < x["first_failed_mw"] for x in col):
+                w("A solved case is not an acceptable one: the event's voltages fall below the P1 floor at a lower "
+                  "plant output than the one where it stops solving.")
+            w("Each sweep step is in `results/gen_collapse_sweep_*.csv`.")
+            w("")
+        diag = gi.get("pre_project_divergence", [])
+        if diag:
+            per = []
+            for d in diag:
+                pre_r, post_r = [], []
+                for rd in gi["rounds"]:
+                    for r in rd["table"]:
+                        if r["scenario"] != d["scenario"]:
+                            continue
+                        if d["label"] in str(r.get("p1_diverged_pre_events") or "").split("; "):
+                            pre_r.append(rd["round"])
+                            if d["label"] in str(r.get("p1_diverged_post_events") or "").split("; "):
+                                post_r.append(rd["round"])
+                solves = [x for x in pre_r if x not in post_r]
+                per.append(f"in {d['scenario']} it does not solve without the plant in round(s) "
+                           f"{', '.join(map(str, pre_r))}; with the plant it still does not solve in round(s) "
+                           f"{', '.join(map(str, post_r)) or 'none'}"
+                           + (f" and solves in round(s) {', '.join(map(str, solves))}" if solves else ""))
+            d0 = diag[0]
+            w(f"**Non-convergent event without the project (light load): \"{d0['label']}\".** "
+              + "; ".join(per)[:1].upper() + "; ".join(per)[1:] + ". It is not new with the project and is not counted against it (column "
+              "'P1 non-convergent pre / post' in the round tables). "
+              + (f"The light-load switching rule has {d0['caps_out_nearby']} case capacitors out within six buses of "
+                 "the outaged element; restoring them one at a time, nearest first ("
+                 + d0["scenario"] + "): "
+                 + "; ".join(f"{t['capacitor']} {f(t['mvar'], 0)} Mvar ({t['buses_away']} buses away): "
+                             + (f"the event solves, lowest voltage {f(t['vmin'], 3)} pu at {t['vmin_bus']}"
+                                if t["converged"] else "still does not solve") for t in d0["tries"][:4]) + "."
+                 if d0["tries"] else "No switched-out case capacitor lies within six buses of the outaged element.")
+              + (" Restoring a capacitor the light-load switching rule had taken out makes the event solve, so the "
+                 "non-convergence is a reactive shortage created by that rule, which does not look ahead to "
+                 "contingencies." if any(t["converged"] for d in diag for t in d["tries"]) else ""))
             w("")
         for rd in gi["rounds"]:
             t = pd.DataFrame(rd["table"])
@@ -515,13 +639,14 @@ def build(res: Path, rep: Path) -> str:
                      "n": f"{r.p0_new} / {r.p1_new}", "e": f"{r.events_run_pre} / {r.events_run}",
                      "rs": getattr(r, "caps_reswitched_post", ""),
                      "dc": f"{getattr(r, 'units_decommitted', 0)} + {getattr(r, 'units_decommitted_post', 0)}",
-                     "sl": f"{f(getattr(r, 'slack_pg_post', None), 0)} ({f(getattr(r, 'max_event_slack_pg_post', None), 0)})"}
+                     "sl": f"{f(getattr(r, 'slack_pg_post', None), 0)} ({f(getattr(r, 'max_event_slack_pg_post', None), 0)})",
+                     "dv": f"{getattr(r, 'p1_diverged_pre', '')} / {getattr(r, 'p1_diverged_post', '')}"}
                     for r in t.itertuples()]
-            w(table(rows, ["s", "ld", "ws", "cap", "rs", "dc", "p", "q", "p0", "p1", "v1", "n", "e", "sl"],
+            w(table(rows, ["s", "ld", "ws", "cap", "rs", "dc", "p", "q", "p0", "p1", "v1", "dv", "n", "e", "sl"],
                     ["Scenario", "Load MW", "Wind+solar MW", "Caps out", "Caps re-switched with plant",
                      "Units decommitted (scenario + plant)", "Plant MW", "Plant Mvar",
                      "P0 max load pre / post (%)", "P1 max load pre / post (%)", "P1 V range pre / post (pu)",
-                     "New P0 / P1", "P1 events pre / post", "Slack MW P0 (max over events)"]))
+                     "P1 non-convergent pre / post", "New P0 / P1", "P1 events pre / post", "Slack MW P0 (max over events)"]))
             w("")
             sl = t.iloc[0]
             w(f"Slack unit limits: Pmin {f(sl.get('slack_pmin_mw'), 1)} MW, Pmax {f(sl.get('slack_pmax_mw'), 1)} MW. "
@@ -608,8 +733,20 @@ def build(res: Path, rep: Path) -> str:
     w("* Shunts do not switch after a contingency (except the new project banks, which switch automatically).")
     w("* Dispatch by participation factors, not security-constrained economic dispatch; commitment by a fixed "
       "decommitment order, not a unit-commitment optimisation.")
-    w("* Large-load P1 sets are screened (DC ranking, local events and every event that violated before the load); "
-      "the solar + BESS study solves every P1 event.")
+    w("* The large-load search solves a screened P1 set at each step (DC ranking, local events and every event that "
+      "violated before the load); every reported limit is then confirmed with full N-1. The solar + BESS study "
+      "solves every P1 event.")
+    w(f"* The study load level (published loads x{sp['load_factor']:.2f}) is a load-growth assumption, not a "
+      "forecast; section 6 shows how the limits move with it.")
+    ls = loss_stats(res, ll, gi)
+    if ls["n"]:
+        w(f"* The project distribution factors come from the actual redispatch, which also carries the change in "
+          f"losses; in the DC model that remainder ({100 * ls['share_min']:.1f}-{100 * ls['share_max']:.1f}% of the "
+          f"project MW over {ls['n']} large-load steps and solar + BESS scenarios) is taken at the slack bus "
+          f"({sp.get('slack_unit')}), so factors on paths to it carry an error of that order. Withdrawing the "
+          f"remainder at the load buses instead changes a branch factor by at most "
+          f"{100 * ls['diff_max']:.2f} percentage points, and changes the impact decision for {ls['flips']} counted "
+          "violation records.")
     w("* The 8% voltage-deviation review flag is reported, but the further voltage-stability analysis it calls for "
       "is not performed.")
     w("* Upgrade options are tested electrically; costs, routing and outage scheduling are out of scope.")
@@ -619,16 +756,22 @@ def build(res: Path, rep: Path) -> str:
     w("")
     w(f"Run `python scripts/run_study.py` then `python scripts/make_report.py`. Total stage runtime "
       f"{s['runtime_s'] / 60:.1f} min on a laptop with four worker processes, measured while other work shared the "
-      "machine, so times are indicative only. Per-event results: "
+      "machine, so times are indicative. Per-event results: "
       "`results/n1_results.csv`; violations: `results/n1_violations.csv`; large-load search steps: "
-      "`results/large_load_curve_*.csv`; solar + BESS tables: `results/gen_round*_table.csv`; all headline values: "
-      "`results/summary.json`.")
+      "`results/large_load_curve_*.csv`; full N-1 limit checks: `results/large_load_confirmations.csv` and "
+      "`results/sensitivity_confirmations.csv`; solar + BESS tables: `results/gen_round*_table.csv`; all headline "
+      "values: `results/summary.json`. The slack-reserve sensitivity is run separately with "
+      "`python scripts/slack_reserve_sensitivity.py`.")
     w("")
     viol = pd.read_csv(res / "n1_violations.csv")
     w("## Appendix B. P1 violations (pre-project study case)")
     w("")
     if len(viol):
-        w(f"All {len(viol)} violations:")
+        nv = int(viol.vtype.isin(["thermal", "low_v", "high_v"]).sum())
+        nf = int((viol.vtype == "dev_v").sum())
+        w(f"All {nv} violations ({int((viol.vtype == 'thermal').sum())} thermal, {int((viol.vtype == 'low_v').sum())} "
+          f"low voltage, {int((viol.vtype == 'high_v').sum())} high voltage) and {nf} voltage-stability review flags "
+          "(8% deviation, not violations):")
         w("")
         w(table(viol_rows(viol, None), ["label", "vtype", "element", "value_txt"], ["Event", "Type", "Element", "Value"]))
     else:
