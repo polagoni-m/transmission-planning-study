@@ -1,30 +1,43 @@
 """Large-load (data-center) interconnection study.
 
-For each candidate point of interconnection (POI) a constant-power load is stepped up in
-fixed increments. At each step the case is redispatched (participation factors), the P0
-case is solved, and a screened P1 set (DC-flagged events, DC top-N, all branch outages
-within two buses of the POI, plus every event that violated in the pre-project case) is
-solved in full AC. The maximum load is the last step with no violation attributable to
-the load (new, or pre-existing and worsened beyond the criteria margins). The governing
-violation then drives an upgrade, and the search resumes from the previous maximum.
+For each candidate point of interconnection (POI) a constant-power load (0.98 pf lagging) is
+stepped up in fixed increments from the first step. At each step the case is redispatched
+(participation factors), P0 is solved, and a screened P1 set (DC-flagged events, DC top-N, every
+outage within two buses of the POI, plus every event that violated in the pre-project N-1) is
+solved in full AC. Each with-project violation is compared with the pre-project reference
+(tps.contingency.attributable) and with the project impact screen (tps.dcscreen.impact_filter).
+
+Two limits are reported for every round:
+  * strict limit: the largest step below the first step with ANY new or worsened violation
+    (thermal, voltage, voltage deviation or non-convergence, anywhere in the monitored system);
+  * attributable limit: the same, counting only violations the project materially affects
+    (post-outage distribution factor >= 3% for overloads, within five buses of the POI for
+    voltage and non-convergence). Violations set aside by this screen are listed.
+
+The governing attributable violation at the first failing step selects an upgrade; the search
+then restarts from the first step with the upgrade in place, so every lower load is rechecked.
 """
 from __future__ import annotations
 
-import copy
 from dataclasses import dataclass, field
 
 import numpy as np
 import pandas as pd
 
-from .contingency import ContingencyEngine, attributable, p1_contingencies, worst_violation
+from .contingency import ContingencyEngine, attributable, concat, p1_contingencies, worst_violation
 from .criteria import Criteria
-from .dcscreen import DCScreen, bus_hops, impact_filter, project_dfax, select_events
+from .dcscreen import DCScreen, dc_matrices, impact_filter, project_dfax, select_events
 from .dispatch import redispatch
-from .network import branch_table
+from .grid import Grid
+from .powerflow import solve_robust
+from .shortcircuit import fault_level
 
 RECONDUCTOR_RATE_FACTOR = 1.5   # assumed: higher-capacity conductor on the same right of way
 RECONDUCTOR_R_FACTOR = 0.7      # assumed: lower resistance of the larger conductor
-CAP_BANK_MVAR = 150.0           # assumed switched shunt capacitor size at the POI
+BANK_PCT_OF_FAULT_MVA = 0.03    # shunt bank sized at 3% of the bus's synchronous fault MVA ...
+BANK_STEP_MVAR = 25.0           # ... rounded to 25 Mvar, between 25 and 300 Mvar
+BANK_MIN_MVAR, BANK_MAX_MVAR = 25.0, 300.0
+BANK_V_IN, BANK_V_OUT = 0.97, 1.03   # capacitor switches in below 0.97 pu and out above 1.03 pu
 
 
 @dataclass
@@ -37,156 +50,205 @@ class Upgrade:
 @dataclass
 class StepResult:
     mw: float
-    ok: bool
-    p0_ok: bool
+    strict_ok: bool
+    attr_ok: bool
     events_run: int
     max_loading_pct: float
     vmin_pu: float
+    vmax_pu: float
     violations: pd.DataFrame = field(default_factory=pd.DataFrame)
 
 
-def _add_parallel(net, etype: str, eidx: int, suffix: str) -> int:
-    new = int(net[etype].index.max()) + 1
-    net[etype].loc[new] = net[etype].loc[eidx]
-    net[etype].at[new, "name"] = f"{net[etype].at[eidx, 'name'] or etype}-{suffix}"
-    return new
+def bank_size_mvar(g: Grid, bus: int) -> float:
+    sk = fault_level(g, bus)["sk_mva_sync"]
+    q = round(BANK_PCT_OF_FAULT_MVA * sk / BANK_STEP_MVAR) * BANK_STEP_MVAR
+    return float(min(max(q, BANK_MIN_MVAR), BANK_MAX_MVAR))
 
 
-def apply_upgrade(net, br: pd.DataFrame, worst: pd.Series, poi_bus: int, history: list[Upgrade]) -> Upgrade:
-    """Choose and apply a mitigation for the governing violation."""
-    if worst["vtype"] == "thermal":
-        row = int(worst["row"])
-        et, ei, name = br.at[row, "etype"], int(br.at[row, "eidx"]), br.at[row, "name"]
-        already = sum(1 for u in history if u.element == name)
-        if et == "line" and already == 0:
-            net.line.at[ei, "rate_a_mva"] *= RECONDUCTOR_RATE_FACTOR
-            net.line.at[ei, "r_ohm_per_km"] *= RECONDUCTOR_R_FACTOR
-            net.line.at[ei, "max_i_ka"] *= RECONDUCTOR_RATE_FACTOR
-            return Upgrade("reconductor", f"Reconductor {name}: Rate A x{RECONDUCTOR_RATE_FACTOR:g}", name)
-        _add_parallel(net, et, ei, "new")
-        what = "second circuit" if et == "line" else "parallel transformer"
-        return Upgrade("new_circuit" if et == "line" else "new_xfmr", f"Add {what} alongside {name}", name)
+def add_switched_bank(g: Grid, bus: int, reactor: bool = False) -> Upgrade:
+    q = bank_size_mvar(g, bus)
+    if reactor:
+        g.add_shunt(bus, -q, f"Switched reactor {g.bus_name[bus]} (new)", auto=True, vlow=BANK_V_IN,
+                    vhigh=BANK_V_OUT, on=False)
+        return Upgrade("reactor", f"Add {q:.0f} Mvar switched shunt reactor at {g.bus_name[bus]} "
+                                  f"({g.kv[bus]:.0f} kV)", f"reactor@{bus}")
+    g.add_shunt(bus, q, f"Switched capacitor {g.bus_name[bus]} (new)", auto=True, vlow=BANK_V_IN, vhigh=BANK_V_OUT,
+                on=False)
+    return Upgrade("cap_bank", f"Add {q:.0f} Mvar switched shunt capacitor at {g.bus_name[bus]} "
+                               f"({g.kv[bus]:.0f} kV)", f"cap@{bus}")
+
+
+def _corridor(g: Grid, k: int) -> np.ndarray:
+    """In-service branches of the same kind between the same two buses as branch k."""
+    f, t = sorted((int(g.br_f[k]), int(g.br_t[k])))
+    lo, hi = np.minimum(g.br_f, g.br_t), np.maximum(g.br_f, g.br_t)
+    return np.flatnonzero(g.br_on & (lo == f) & (hi == t) & (g.br_kind == g.br_kind[k]))
+
+
+def strengthen_branch(g: Grid, k: int, history: list[Upgrade]) -> Upgrade:
+    """Reconductor every parallel circuit of a line corridor once; after that, or for a
+    transformer, add one more parallel element."""
+    group = _corridor(g, k)
+    f, t = sorted((int(g.br_f[k]), int(g.br_t[k])))
+    key = f"{g.bus_name[f]} - {g.bus_name[t]}"
+    done = any(u.kind == "reconductor" and u.element == key for u in history)
+    if g.br_kind[k] == "line" and not done:
+        g.br_rate_a[group] *= RECONDUCTOR_RATE_FACTOR
+        g.br_r[group] *= RECONDUCTOR_R_FACTOR
+        n = len(group)
+        return Upgrade("reconductor", f"Reconductor {key} ({n} circuit{'s' if n > 1 else ''}): "
+                                      f"Rate A x{RECONDUCTOR_RATE_FACTOR:g}", key)
+    g.add_parallel_branch(k, "new")
+    n = len(group) + 1
+    if g.br_kind[k] == "line":
+        return Upgrade("new_circuit", f"Add circuit {n} between {key}", key)
+    return Upgrade("new_xfmr", f"Add transformer {n} between {key}", key)
+
+
+def apply_upgrade(g: Grid, worst: pd.Series, poi_bus: int, history: list[Upgrade], ctg_by_cid: dict) -> Upgrade:
+    """Choose and apply a mitigation for the governing violation (already screened as project-related)."""
     vt = worst["vtype"]
-    if vt == "diverged" and worst.get("strengthen_outaged", False):
-        cid = str(worst["cid"])
-        et = {"L": "line", "T": "trafo", "I": "impedance"}[cid[0]]
-        ei = int(cid[1:])
-        name = br.name[(br.etype == et) & (br.eidx == ei)].iloc[0]
-        _add_parallel(net, et, ei, "new")
-        return Upgrade("new_circuit" if et == "line" else "new_xfmr",
-                       f"Add {'second circuit' if et == 'line' else 'parallel transformer'} alongside {name}", name)
-    bus = poi_bus
-    if vt in ("low_v", "high_v") and not pd.isna(worst.get("bus", np.nan)):
-        bus = int(worst["bus"])
-    import pandapower as pp
+    if vt == "thermal":
+        return strengthen_branch(g, g.branch_index(str(g.br_id[int(worst["row"])])), history)
+    if vt == "diverged":
+        c = ctg_by_cid.get(str(worst["cid"]))
+        if c is not None and c.kind == "branch":
+            return _parallel(g, c.idx)
+        return add_switched_bank(g, poi_bus)
+    bus = int(worst["bus"])
     if vt == "high_v":
-        pp.create_shunt(net, bus, q_mvar=CAP_BANK_MVAR, p_mw=0.0, name=f"reactor-{bus}")
-        return Upgrade("reactor", f"Add {CAP_BANK_MVAR:.0f} Mvar shunt reactor at {net.bus.name.at[bus]}",
-                       f"reactor@{bus}")
-    pp.create_shunt(net, bus, q_mvar=-CAP_BANK_MVAR, p_mw=0.0, name=f"cap-{bus}")
-    return Upgrade("cap_bank", f"Add {CAP_BANK_MVAR:.0f} Mvar shunt capacitor at {net.bus.name.at[bus]}",
-                   f"cap@{bus}")
+        return add_switched_bank(g, bus, reactor=True)
+    return add_switched_bank(g, bus)
+
+
+def _parallel(g: Grid, k: int) -> Upgrade:
+    """A non-convergent outage of branch k: add one more element in parallel so the outage leaves a path."""
+    n = len(_corridor(g, k)) + 1
+    f, t = sorted((int(g.br_f[k]), int(g.br_t[k])))
+    key = f"{g.bus_name[f]} - {g.bus_name[t]}"
+    g.add_parallel_branch(k, "new")
+    what = "circuit" if g.br_kind[k] == "line" else "transformer"
+    return Upgrade("new_circuit" if what == "circuit" else "new_xfmr", f"Add {what} {n} between {key}", key)
 
 
 class LargeLoadStudy:
-    def __init__(self, base_net, crit: Criteria, ref_p0: pd.DataFrame, ref_p1: pd.DataFrame,
-                 pf: float = 0.98, step_mw: float = 100.0, max_mw: float = 3000.0, hops: int = 2,
-                 top_n: int = 40, progress: bool = True):
-        self.base_net, self.crit = base_net, crit
+    def __init__(self, base: Grid, crit: Criteria, ref_p0: pd.DataFrame, ref_p1: pd.DataFrame, pf: float = 0.98,
+                 step_mw: float = 100.0, max_mw: float = 3000.0, hops: int = 2, top_n: int = 40,
+                 progress: bool = True):
+        self.base, self.crit = base, crit
         self.ref_p0, self.ref_p1 = ref_p0, ref_p1
         self.tanphi = float(np.tan(np.arccos(pf)))
         self.step, self.max_mw, self.hops, self.top_n = step_mw, max_mw, hops, top_n
         self.ref_cids = set(ref_p1.cid) if len(ref_p1) else set()
         self.progress = progress
+        self._dc = None
 
-    def _set_load(self, net, lidx: int, mw: float) -> None:
-        old = float(net.load.at[lidx, "p_mw"])
-        net.load.at[lidx, "p_mw"] = mw
-        net.load.at[lidx, "q_mvar"] = mw * self.tanphi
-        redispatch(net, mw - old)
-
-    def evaluate(self, net, lidx: int, poi_bus: int, mw: float) -> StepResult:
-        self._set_load(net, lidx, mw)
-        br = branch_table(net, self.crit.monitor_kv)
+    def evaluate(self, g: Grid, lidx: int, poi_bus: int, mw: float) -> StepResult:
+        """`g` holds the pre-project dispatch with the load at 0 MW; it is left unchanged."""
+        saved = g.g_p.copy()
+        g.ld_p[lidx], g.ld_q[lidx] = mw, mw * self.tanphi
+        redispatch(g, mw)
         try:
-            eng = ContingencyEngine(net, br, self.crit)
-        except Exception:
-            v = pd.DataFrame([{"cid": "BASE", "label": "System intact (P0)", "vtype": "diverged",
-                               "element": "", "value": np.nan, "limit": np.nan, "ref_value": np.nan}])
-            return StepResult(mw, False, False, 0, np.nan, np.nan, v)
-        scr = DCScreen(net, br, eng.base_flows)
-        dfax = project_dfax(scr, net, poi_bus, inject=False)
-        hops = bus_hops(br, poi_bus, self.crit.voltage_hops)
-        s0, v0, _ = eng.run(None)
-        att0 = impact_filter(attributable(pd.DataFrame(v0), self.ref_p0, self.crit), dfax, hops, self.crit)
-        if len(att0):
-            return StepResult(mw, False, False, 0, s0["max_loading_pct"], s0["vmin"], att0)
-        ctgs = p1_contingencies(net, br)
-        sel, _ = select_events(net, br, ctgs, self.crit, eng.base_flows, poi_bus, self.hops, self.top_n,
-                               self.ref_cids)
-        res, viol, _ = eng.run_many(sel)
-        att = impact_filter(attributable(viol, self.ref_p1, self.crit), dfax, hops, self.crit)
-        conv = res[res.converged]
-        return StepResult(mw, len(att) == 0, True, len(sel), float(conv.max_loading_pct.max()),
-                          float(conv.vmin.min()), att)
+            base = solve_robust(g)
+            if not base.converged:
+                v = attributable(pd.DataFrame([{"cid": "BASE", "label": "System intact (P0)", "vtype": "diverged",
+                                                "element": "", "value": np.nan, "limit": np.nan}]),
+                                 self.ref_p0, self.crit)
+                v["dfax"], v["hops"], v["impact"] = np.nan, 0, True
+                return StepResult(mw, False, False, 0, np.nan, np.nan, np.nan, v)
+            eng = ContingencyEngine(g, self.crit, base)
+            scr = DCScreen(g, base, self.crit.monitor_kv, matrices=self._dc)
+            dfax = project_dfax(scr, g, poi_bus, inject=False)
+            s0, v0, _ = eng.run(None)
+            ctgs = p1_contingencies(g)
+            by_cid = {c.cid: c for c in ctgs}
+            sel, _ = select_events(g, scr, ctgs, self.crit, poi_bus, self.hops, self.top_n, self.ref_cids)
+            res, viol, _ = eng.run_many(sel)
+            att = concat([attributable(pd.DataFrame(v0), self.ref_p0, self.crit),
+                          attributable(viol, self.ref_p1, self.crit)])
+            att = impact_filter(att, g, scr, dfax, poi_bus, self.crit, by_cid)
+            counted = att[att.counts] if len(att) else att.assign(impact=pd.Series(dtype=bool))
+            conv = res[res.converged]
+            return StepResult(mw, not len(counted), not counted.impact.any(), len(sel),
+                              float(max(conv.max_loading_pct.max(), s0["max_loading_pct"])),
+                              float(min(conv.vmin.min(), s0["vmin"])), float(max(conv.vmax.max(), s0["vmax"])), att)
+        finally:
+            g.ld_p[lidx], g.ld_q[lidx] = 0.0, 0.0
+            g.g_p = saved
 
-    def search(self, net, lidx: int, poi_bus: int, start_mw: float, curve: list) -> tuple[float, StepResult | None]:
-        """Step up from start_mw; return (max acceptable MW, first failing step)."""
-        best = start_mw
-        mw = start_mw + self.step
+    def search(self, g: Grid, lidx: int, poi_bus: int, rnd: int, curve: list, filtered: list):
+        """Step up from the first step. Returns (strict limit, attributable limit, first strict-failing step,
+        first attributable-failing step)."""
+        self._dc = dc_matrices(g, solve_robust(g).ref)
+        strict = attr = 0.0
+        strict_fail = attr_fail = None
+        mw = self.step
         while mw <= self.max_mw + 1e-9:
-            gen_before = net.gen.p_mw.copy()
-            load_before = float(net.load.at[lidx, "p_mw"])
-            r = self.evaluate(net, lidx, poi_bus, mw)
-            curve.append({"mw": mw, "ok": r.ok, "max_loading_pct": r.max_loading_pct, "vmin_pu": r.vmin_pu,
-                          "events_run": r.events_run})
+            r = self.evaluate(g, lidx, poi_bus, mw)
+            cnt = r.violations[r.violations.counts] if len(r.violations) else r.violations
+            curve.append({"round": rnd, "mw": mw, "strict_ok": r.strict_ok, "attr_ok": r.attr_ok,
+                          "max_loading_pct": r.max_loading_pct, "vmin_pu": r.vmin_pu, "vmax_pu": r.vmax_pu,
+                          "events_run": r.events_run, "n_new": int(len(cnt)),
+                          "n_new_project_related": int(cnt.impact.sum()) if len(cnt) else 0})
+            if len(cnt):
+                aside = cnt[~cnt.impact.astype(bool)]
+                filtered.extend(aside.assign(round=rnd, mw=mw).to_dict("records"))
             if self.progress:
-                print(f"    {mw:6.0f} MW  ok={r.ok}  events={r.events_run}  maxload={r.max_loading_pct:.1f}%",
-                      flush=True)
-            # restore the load/dispatch to the last acceptable point
-            net.load.at[lidx, "p_mw"] = load_before
-            net.load.at[lidx, "q_mvar"] = load_before * self.tanphi
-            net.gen["p_mw"] = gen_before
-            if not r.ok:
-                return best, r
-            best = mw
-            self._set_load(net, lidx, mw)
+                print(f"    round {rnd} {mw:6.0f} MW strict={r.strict_ok} attributable={r.attr_ok} "
+                      f"events={r.events_run} new={len(cnt)}", flush=True)
+            if strict_fail is None:
+                if r.strict_ok:
+                    strict = mw
+                else:
+                    strict_fail = r
+            if not r.attr_ok:
+                attr_fail = r
+                break
+            attr = mw
             mw += self.step
-        return best, None
+        return strict, attr, strict_fail, attr_fail
 
     def run_poi(self, poi: dict, rounds: int = 3) -> dict:
-        net = copy.deepcopy(self.base_net)
+        g = self.base.copy()
         bus = int(poi["bus"])
-        import pandapower as pp
-        lidx = pp.create_load(net, bus, p_mw=0.0, q_mvar=0.0, name=f"DC-{poi['key']}")
+        lidx = g.add_load(bus, 0.0, 0.0, f"DATA CENTER {poi['key']}")
         history: list[Upgrade] = []
-        stages = []
-        curve: list = []
-        start = 0.0
+        stages, curve, filtered = [], [], []
         for rnd in range(rounds + 1):
-            best, fail = self.search(net, lidx, bus, start, curve)
-            stage = {"round": rnd, "upgrades": [u.description for u in history], "max_mw": best}
-            if fail is not None:
-                w = worst_violation(fail.violations)
-                stage.update(limit_mw=fail.mw, limit_type=w["vtype"], limit_element=w["element"],
-                             limit_event=w["label"], limit_value=None if pd.isna(w["value"]) else float(w["value"]),
-                             limit_ref_value=None if pd.isna(w.get("ref_value", np.nan)) else float(w["ref_value"]),
-                             n_attributable=int(len(fail.violations)))
+            strict, attr, sfail, afail = self.search(g, lidx, bus, rnd, curve, filtered)
+            stage = {"round": rnd, "upgrades": [u.description for u in history], "strict_mw": strict,
+                     "attributable_mw": attr}
+            if sfail is not None:
+                v = sfail.violations[sfail.violations.counts]
+                w = worst_violation(v)
+                stage.update(strict_limit_step_mw=sfail.mw, strict_type=w["vtype"], strict_element=w["element"],
+                             strict_event=w["label"], strict_value=_num(w["value"]),
+                             strict_ref_value=_num(w["ref_value"]), strict_project_related=bool(w["impact"]),
+                             strict_n_new=int(len(v)))
+            if afail is not None:
+                v = afail.violations[afail.violations.counts & afail.violations.impact]
+                w = worst_violation(v)
+                stage.update(attr_limit_step_mw=afail.mw, attr_type=w["vtype"], attr_element=w["element"],
+                             attr_event=w["label"], attr_value=_num(w["value"]), attr_ref_value=_num(w["ref_value"]),
+                             attr_dfax=_num(w["dfax"]), attr_n=int(len(v)))
             stages.append(stage)
-            if fail is None or rnd == rounds:
+            if afail is None or rnd == rounds:
                 break
-            br = branch_table(net, self.crit.monitor_kv)
-            up = apply_upgrade(net, br, w, bus, history)
+            by_cid = {c.cid: c for c in p1_contingencies(g)}
+            up = apply_upgrade(g, w, bus, history, by_cid)
             history.append(up)
-            stages[-1]["next_upgrade"] = up.description
+            stage["next_upgrade"] = up.description
             if self.progress:
                 print(f"  upgrade: {up.description}", flush=True)
-            start = best
-        return {"poi": poi, "stages": stages, "curve": curve,
+        return {"poi": poi, "stages": stages, "curve": curve, "filtered": filtered,
                 "upgrades": [{"kind": u.kind, "description": u.description} for u in history]}
 
 
-def best_stage(stages: list[dict]) -> dict:
-    """Highest acceptable load, reached with the fewest upgrades (later upgrades may not help)."""
-    top = max(s["max_mw"] for s in stages)
-    return next(s for s in stages if s["max_mw"] == top)
+def _num(x):
+    return None if x is None or (isinstance(x, float) and not np.isfinite(x)) or pd.isna(x) else float(x)
+
+
+def best_stage(stages: list[dict], key: str = "strict_mw") -> dict:
+    """Highest limit, reached with the fewest upgrades (later upgrades may not help)."""
+    top = max(s[key] for s in stages)
+    return next(s for s in stages if s[key] == top)
