@@ -1,115 +1,790 @@
-cid,label,vtype,element,value,limit,row,bus,ref_value,basis,counts,category,dfax,hops,impact,scenario
-B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,low_v,NOTREES 0 (115 kV),0.89957,0.9,,17.0,,below_margin,False,P1,,4,True,SP_DIS
-B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,low_v,ODESSA 6 0 (115 kV),0.87625,0.9,,23.0,0.89352,worsened,True,P1,,5,True,SP_DIS
-B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,dev_v,NOTREES 0 (115 kV),0.08527,0.08,,17.0,,new,True,P1,,4,True,SP_DIS
-B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,dev_v,ODESSA 6 0 (115 kV),0.11132,0.08,,23.0,0.10263,pre_existing,False,P1,,5,True,SP_DIS
-B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,112.52998,110.0,115.0,,,new,True,P1,0.38957,0,True,SP_DIS
-B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,low_v,SANDERSON 0 (115 kV),0.87682,0.9,,11.0,,new,True,P1,,4,True,SP_DIS
-B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.10013,0.08,,11.0,,new,True,P1,,4,True,SP_DIS
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,diverged,,,,,,,new_collapse,True,P1,-0.35452,1,True,SP_DIS
-B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,thermal,MONAHANS 1 0 - ODESSA 4 0 ckt 1,118.75317,110.0,34.0,,,new,True,P1,0.12199,2,True,SP_DIS
-B119,Open ODESSA 1 10 - STERLING CITY 1 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,140.1021,110.0,115.0,,,new,True,P1,0.53639,0,True,SP_DIS
-B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,low_v,WINTERS 0 (115 kV),0.89586,0.9,,362.0,,below_margin,False,P1,,99,False,SP_DIS
-B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,dev_v,WINTERS 0 (115 kV),0.08463,0.08,,362.0,,below_margin,False,P1,,99,False,SP_DIS
-B329,Open CHRISTOVAL 1 - CHRISTOVAL 0 ckt 1,thermal,CHRISTOVAL 1 - CHRISTOVAL 0 ckt 2,111.82756,110.0,329.0,,,new,True,P1,-0.00977,2,False,SP_DIS
-B330,Open CHRISTOVAL 1 - CHRISTOVAL 0 ckt 2,thermal,CHRISTOVAL 1 - CHRISTOVAL 0 ckt 1,111.82706,110.0,328.0,,,new,True,P1,-0.00977,2,False,SP_DIS
-B1686,Open AUSTIN 37 0 - LEANDER 2 0 ckt 1,high_v,LEANDER 2 0 (115 kV),1.05358,1.05,,1256.0,1.05468,pre_existing,False,P1,,99,False,SP_DIS
-B2242,Open NURSERY 2 - NURSERY 1 ckt 1,dev_v,NURSERY 2 (115 kV),0.08795,0.08,,1427.0,0.08873,pre_existing,False,P1,,99,False,SP_DIS
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,thermal,WHARTON 1 0 - WADSWORTH 0 ckt 1,117.16073,110.0,2450.0,,115.7886,pre_existing,False,P1,0.02659,99,False,SP_DIS
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,thermal,BAY CITY 0 - WADSWORTH 1 ckt 1,117.31813,110.0,2452.0,,116.03565,pre_existing,False,P1,0.00342,99,False,SP_DIS
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,PORT O CONNOR 0 (115 kV),0.89586,0.9,,1478.0,0.89352,pre_existing,False,P1,,99,False,SP_DIS
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,SEADRIFT 0 (115 kV),0.88488,0.9,,1530.0,0.88263,pre_existing,False,P1,,99,False,SP_DIS
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,PALACIOS 0 (115 kV),0.87303,0.9,,1560.0,0.87287,pre_existing,False,P1,,99,False,SP_DIS
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,PORT O CONNOR 0 (115 kV),0.0912,0.08,,1478.0,0.09316,pre_existing,False,P1,,99,False,SP_DIS
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,SEADRIFT 0 (115 kV),0.10148,0.08,,1530.0,0.10343,pre_existing,False,P1,,99,False,SP_DIS
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,PALACIOS 0 (115 kV),0.11556,0.08,,1560.0,0.11582,pre_existing,False,P1,,99,False,SP_DIS
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.08037,0.08,,11.0,,below_margin,False,P1,,4,True,SP_CHG
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.08795,0.08,,274.0,,new,True,P1,,3,True,SP_CHG
-B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05888,1.05,,273.0,1.06723,pre_existing,False,P1,,2,True,SP_CHG
-B1686,Open AUSTIN 37 0 - LEANDER 2 0 ckt 1,high_v,LEANDER 2 0 (115 kV),1.05437,1.05,,1256.0,1.05468,pre_existing,False,P1,,99,False,SP_CHG
-B2242,Open NURSERY 2 - NURSERY 1 ckt 1,dev_v,NURSERY 2 (115 kV),0.08844,0.08,,1427.0,0.08873,pre_existing,False,P1,,99,False,SP_CHG
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,thermal,WHARTON 1 0 - WADSWORTH 0 ckt 1,115.9405,110.0,2450.0,,115.7886,pre_existing,False,P1,0.02659,99,False,SP_CHG
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,thermal,BAY CITY 0 - WADSWORTH 1 ckt 1,116.20636,110.0,2452.0,,116.03565,pre_existing,False,P1,0.00342,99,False,SP_CHG
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,PORT O CONNOR 0 (115 kV),0.8953,0.9,,1478.0,0.89352,pre_existing,False,P1,,99,False,SP_CHG
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,SEADRIFT 0 (115 kV),0.88452,0.9,,1530.0,0.88263,pre_existing,False,P1,,99,False,SP_CHG
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,PALACIOS 0 (115 kV),0.87454,0.9,,1560.0,0.87287,pre_existing,False,P1,,99,False,SP_CHG
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,PORT O CONNOR 0 (115 kV),0.09161,0.08,,1478.0,0.09316,pre_existing,False,P1,,99,False,SP_CHG
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,SEADRIFT 0 (115 kV),0.10174,0.08,,1530.0,0.10343,pre_existing,False,P1,,99,False,SP_CHG
-B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,PALACIOS 0 (115 kV),0.11422,0.08,,1560.0,0.11582,pre_existing,False,P1,,99,False,SP_CHG
-BASE,System intact (P0),low_v,DEL RIO 0 (230 kV),0.94893,0.95,,273.0,,below_margin,False,P0,,2,True,LL_DIS
-BASE,System intact (P0),low_v,DEL RIO 1 (115 kV),0.934,0.95,,274.0,,new,True,P0,,3,True,LL_DIS
-B24,Open DEL RIO 1 - SANDERSON 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.08409,0.08,,11.0,,below_margin,False,P1,,4,True,LL_DIS
-B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,dev_v,ODESSA 6 0 (115 kV),0.08888,0.08,,23.0,,new,True,P1,,5,True,LL_DIS
-B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,122.67523,110.0,115.0,,,new,True,P1,0.38998,0,True,LL_DIS
-B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,low_v,SANDERSON 0 (115 kV),0.85493,0.9,,11.0,,new,True,P1,,4,True,LL_DIS
-B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.88345,0.9,,274.0,,new,True,P1,,3,True,LL_DIS
-B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.10357,0.08,,11.0,,new,True,P1,,4,True,LL_DIS
-B93,Open LENORAH 0 - BIG SPRING 3 0 ckt 1,thermal,BIG SPRING 7 0 - BIG SPRING 5 0 ckt 1,137.54649,110.0,13.0,,124.55518,worsened,True,P1,0.02283,5,False,LL_DIS
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,diverged,,,,,,,new_collapse,True,P1,-0.35253,1,True,LL_DIS
-B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,thermal,MONAHANS 1 0 - ODESSA 4 0 ckt 1,116.96001,110.0,34.0,,,new,True,P1,0.12198,2,True,LL_DIS
-B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.89462,0.9,,274.0,,new,True,P1,,3,True,LL_DIS
-B119,Open ODESSA 1 10 - STERLING CITY 1 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,150.9858,110.0,115.0,,,new,True,P1,0.53661,0,True,LL_DIS
-B119,Open ODESSA 1 10 - STERLING CITY 1 0 ckt 1,low_v,DEL RIO 0 (230 kV),0.8996,0.9,,273.0,,below_margin,False,P1,,2,True,LL_DIS
-B119,Open ODESSA 1 10 - STERLING CITY 1 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.88206,0.9,,274.0,,new,True,P1,,3,True,LL_DIS
-B332,Open CHRISTOVAL 0 - DEL RIO 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.88451,0.9,,274.0,,new,True,P1,,3,True,LL_DIS
-B337,Open ANSON 0 - LUEDERS 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,111.81707,110.0,434.0,,111.28265,pre_existing,False,P1,0.00398,3,False,LL_DIS
-B337,Open ANSON 0 - LUEDERS 0 ckt 1,high_v,STAMFORD 0 (115 kV),1.05003,1.05,,246.0,1.0576,pre_existing,False,P1,,99,False,LL_DIS
-B368,Open ROSCOE 2 1 - HERMLEIGH 2 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,116.14767,110.0,363.0,,112.67841,worsened,True,P1,0.00536,4,False,LL_DIS
-B376,Open SILVER 0 - ROSCOE 5 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,117.39118,110.0,115.0,,,new,True,P1,0.36828,0,True,LL_DIS
-B377,Open SILVER 0 - STERLING CITY 1 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,114.97813,110.0,115.0,,,new,True,P1,0.36909,0,True,LL_DIS
-B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,115.22583,110.0,363.0,,112.22756,worsened,True,P1,0.00501,4,False,LL_DIS
-B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,116.56628,110.0,434.0,,116.05404,pre_existing,False,P1,0.00401,3,False,LL_DIS
-B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,high_v,ROSCOE 5 1 (115 kV),1.06565,1.05,,270.0,1.07429,pre_existing,False,P1,,4,True,LL_DIS
-B383,Open ROSCOE 5 0 - HERMLEIGH 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,110.71703,110.0,434.0,,111.53503,pre_existing,False,P1,0.00089,3,False,LL_DIS
-B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,115.64477,110.0,115.0,,,new,True,P1,0.37567,0,True,LL_DIS
-B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05612,1.05,,273.0,1.08371,pre_existing,False,P1,,2,True,LL_DIS
-B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.08855,0.08,,11.0,,new,True,P1,,4,True,LL_DIS
-B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.11899,0.08,,274.0,,new,True,P1,,3,True,LL_DIS
-B430,Open HERMLEIGH 1 - HERMLEIGH 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,110.15199,110.0,363.0,,,new,True,P1,0.00316,4,False,LL_DIS
-B432,Open HERMLEIGH 0 - SNYDER 2 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,111.05745,110.0,363.0,,,new,True,P1,0.00318,4,False,LL_DIS
-B433,Open HERMLEIGH 2 - HERMLEIGH 1 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,116.09621,110.0,363.0,,112.61799,worsened,True,P1,0.00536,4,False,LL_DIS
-B457,Open DYESS AFB 0 - HAWLEY 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,121.47004,110.0,434.0,,120.64899,pre_existing,False,P1,0.00484,3,False,LL_DIS
-B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,117.12629,110.0,457.0,,112.03284,worsened,True,P1,0.0095,99,False,LL_DIS
-B464,Open MARBLE FALLS 3 0 - BUCHANAN DAM 1 0 ckt 1,thermal,BURNET 1 - BUCHANAN DAM 2 0 ckt 1,129.19537,110.0,460.0,,116.94142,worsened,True,P1,-0.02583,99,False,LL_DIS
-B470,Open SYNDER 0 - ROTAN 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,112.00176,110.0,363.0,,,new,True,P1,0.00389,4,False,LL_DIS
-B768,Open SARITA 1 1 - SARITA 2 0 ckt 1,thermal,ARMSTRONG 1 1 - ARMSTRONG 1 0 ckt 1,112.18427,110.0,775.0,,112.58636,pre_existing,False,P1,-0.00053,99,False,LL_DIS
-B768,Open SARITA 1 1 - SARITA 2 0 ckt 1,thermal,ARMSTRONG 1 1 - ARMSTRONG 1 0 ckt 2,112.18427,110.0,776.0,,112.58636,pre_existing,False,P1,-0.00053,99,False,LL_DIS
-B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,dev_v,FREER 0 (115 kV),0.08582,0.08,,499.0,0.08622,pre_existing,False,P1,,99,False,LL_DIS
-B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.08718,0.08,,548.0,0.08751,pre_existing,False,P1,,99,False,LL_DIS
-S32,Trip Capacitor DEL RIO 0 (65 Mvar),low_v,DEL RIO 1 (115 kV),0.89243,0.9,,274.0,,new,True,P1,,3,True,LL_DIS
-B69,Open FORT STOCKTON 3 0 - FORT STOCKTON 1 0 ckt 1,high_v,MARFA 0 (115 kV),1.05013,1.05,,14.0,1.05005,pre_existing,False,P1,,99,False,LL_CHG
-B69,Open FORT STOCKTON 3 0 - FORT STOCKTON 1 0 ckt 1,high_v,FORT STOCKTON 3 0 (115 kV),1.05081,1.05,,82.0,1.05058,pre_existing,False,P1,,4,True,LL_CHG
-B78,Open SHEFFIELD 0 - OZONA 0 ckt 1,high_v,OZONA 0 (115 kV),1.06547,1.05,,45.0,1.07138,pre_existing,False,P1,,99,False,LL_CHG
-B93,Open LENORAH 0 - BIG SPRING 3 0 ckt 1,thermal,BIG SPRING 7 0 - BIG SPRING 5 0 ckt 1,128.80864,110.0,13.0,,124.55518,worsened,True,P1,0.02283,5,False,LL_CHG
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,low_v,SANDERSON 0 (115 kV),0.89885,0.9,,11.0,,below_margin,False,P1,,4,True,LL_CHG
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,low_v,DEL RIO 0 (230 kV),0.89288,0.9,,273.0,,new,True,P1,,2,True,LL_CHG
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.8749,0.9,,274.0,,new,True,P1,,3,True,LL_CHG
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.09394,0.08,,11.0,,new,True,P1,,4,True,LL_CHG
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,OZONA 0 (115 kV),0.08309,0.08,,45.0,,below_margin,False,P1,,99,False,LL_CHG
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,SONORA 0 (115 kV),0.08839,0.08,,232.0,,new,True,P1,,5,True,LL_CHG
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.10704,0.08,,274.0,,new,True,P1,,3,True,LL_CHG
-B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,JUNCTION 0 (115 kV),0.08583,0.08,,369.0,,new,True,P1,,99,False,LL_CHG
-B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,111.01469,110.0,434.0,,111.71267,pre_existing,False,P1,-0.00306,3,False,LL_CHG
-B337,Open ANSON 0 - LUEDERS 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,111.45214,110.0,434.0,,111.28265,pre_existing,False,P1,0.00398,3,False,LL_CHG
-B337,Open ANSON 0 - LUEDERS 0 ckt 1,high_v,STAMFORD 0 (115 kV),1.05579,1.05,,246.0,1.0576,pre_existing,False,P1,,99,False,LL_CHG
-B368,Open ROSCOE 2 1 - HERMLEIGH 2 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,113.76948,110.0,363.0,,112.67841,pre_existing,False,P1,0.00536,4,False,LL_CHG
-B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,113.16253,110.0,363.0,,112.22756,pre_existing,False,P1,0.00501,4,False,LL_CHG
-B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,116.18666,110.0,434.0,,116.05404,pre_existing,False,P1,0.00401,3,False,LL_CHG
-B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,high_v,ROSCOE 5 1 (115 kV),1.07235,1.05,,270.0,1.07429,pre_existing,False,P1,,4,True,LL_CHG
-B383,Open ROSCOE 5 0 - HERMLEIGH 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,111.36202,110.0,434.0,,111.53503,pre_existing,False,P1,0.00089,3,False,LL_CHG
-B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,SANDERSON 0 (115 kV),1.05548,1.05,,11.0,1.06418,pre_existing,False,P1,,4,True,LL_CHG
-B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,MARFA 0 (115 kV),1.05092,1.05,,14.0,1.05426,pre_existing,False,P1,,99,False,LL_CHG
-B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.07436,1.05,,273.0,1.08371,pre_existing,False,P1,,2,True,LL_CHG
-B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 1 (115 kV),1.06383,1.05,,274.0,1.07337,pre_existing,False,P1,,3,True,LL_CHG
-B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.08578,0.08,,274.0,,new,True,P1,,3,True,LL_CHG
-B432,Open HERMLEIGH 0 - SNYDER 2 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,110.28086,110.0,363.0,,,new,True,P1,0.00318,4,False,LL_CHG
-B433,Open HERMLEIGH 2 - HERMLEIGH 1 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,113.71197,110.0,363.0,,112.61799,pre_existing,False,P1,0.00536,4,False,LL_CHG
-B457,Open DYESS AFB 0 - HAWLEY 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,120.97287,110.0,434.0,,120.64899,pre_existing,False,P1,0.00484,3,False,LL_CHG
-B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,113.7513,110.0,457.0,,112.03284,pre_existing,False,P1,0.0095,99,False,LL_CHG
-B464,Open MARBLE FALLS 3 0 - BUCHANAN DAM 1 0 ckt 1,thermal,BURNET 1 - BUCHANAN DAM 2 0 ckt 1,121.27209,110.0,460.0,,116.94142,worsened,True,P1,-0.02583,99,False,LL_CHG
-B470,Open SYNDER 0 - ROTAN 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,110.62324,110.0,363.0,,,new,True,P1,0.00389,4,False,LL_CHG
-B768,Open SARITA 1 1 - SARITA 2 0 ckt 1,thermal,ARMSTRONG 1 1 - ARMSTRONG 1 0 ckt 1,112.4613,110.0,775.0,,112.58636,pre_existing,False,P1,-0.00053,99,False,LL_CHG
-B768,Open SARITA 1 1 - SARITA 2 0 ckt 1,thermal,ARMSTRONG 1 1 - ARMSTRONG 1 0 ckt 2,112.4613,110.0,776.0,,112.58636,pre_existing,False,P1,-0.00053,99,False,LL_CHG
-B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,dev_v,FREER 0 (115 kV),0.08602,0.08,,499.0,0.08622,pre_existing,False,P1,,99,False,LL_CHG
-B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.08733,0.08,,548.0,0.08751,pre_existing,False,P1,,99,False,LL_CHG
-G8,"Trip MCCAMEY 1 1 unit 1 (wind, 208 MW)",high_v,MARFA 0 (115 kV),1.0517,1.05,,14.0,1.05888,pre_existing,False,P1,,99,False,LL_CHG
+cid,label,vtype,element,value,limit,row,bus,ref_value,basis,counts,review_flag,category,dfax,hops,impact,impact_old_rule,scenario
+B9,Open ODONNELL 0 - O DONNELL 1 0 ckt 1,low_v,ODONNELL 0 (115 kV),0.88728,0.9,,54.0,0.89804,worsened,True,False,P1,0.02601,99,False,False,SP_DIS
+B9,Open ODONNELL 0 - O DONNELL 1 0 ckt 1,low_v,LAMESA 0 (115 kV),0.89041,0.9,,88.0,,new,True,False,P1,0.02601,99,False,False,SP_DIS
+B9,Open ODONNELL 0 - O DONNELL 1 0 ckt 1,dev_v,ODONNELL 0 (115 kV),0.11231,0.08,,54.0,0.10552,pre_existing,False,False,P1,0.02601,99,False,False,SP_DIS
+B9,Open ODONNELL 0 - O DONNELL 1 0 ckt 1,dev_v,LAMESA 0 (115 kV),0.09017,0.08,,88.0,0.0828,pre_existing,False,False,P1,0.02601,99,False,False,SP_DIS
+B30,Open GARDEN CITY 0 - BIG SPRING 4 0 ckt 1,high_v,GARDEN CITY 0 (115 kV),1.05204,1.05,,15.0,1.05204,pre_existing,False,False,P1,0.02263,99,False,False,SP_DIS
+B33,Open ODESSA 4 0 - MIDLAND 3 0 ckt 1,high_v,MIDLAND 3 0 (115 kV),1.06602,1.05,,28.0,1.07444,pre_existing,False,False,P1,0.02572,4,True,True,SP_DIS
+B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,low_v,NOTREES 0 (115 kV),0.89962,0.9,,17.0,,below_margin,False,False,P1,-0.01308,4,True,True,SP_DIS
+B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,low_v,ODESSA 6 0 (115 kV),0.8763,0.9,,23.0,0.89357,worsened,True,False,P1,-0.01308,5,True,True,SP_DIS
+B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,dev_v,NOTREES 0 (115 kV),0.08525,0.08,,17.0,,new,False,True,P1,-0.01308,4,True,True,SP_DIS
+B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,dev_v,ODESSA 6 0 (115 kV),0.1113,0.08,,23.0,0.10259,pre_existing,False,False,P1,-0.01308,5,True,True,SP_DIS
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,112.48357,110.0,115.0,,,new,True,False,P1,0.38932,0,True,True,SP_DIS
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,low_v,SANDERSON 0 (115 kV),0.87447,0.9,,11.0,,new,True,False,P1,0.14033,4,True,True,SP_DIS
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.1013,0.08,,11.0,,new,False,True,P1,0.14033,4,True,True,SP_DIS
+B88,Open STANTON 0 - LENORAH 0 ckt 1,dev_v,STANTON 0 (115 kV),0.09968,0.08,,53.0,0.10155,pre_existing,False,False,P1,-0.02601,99,False,False,SP_DIS
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,diverged,,,,,,,new_collapse,True,False,P1,-0.35506,1,True,True,SP_DIS
+B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,thermal,MONAHANS 1 0 - ODESSA 4 0 ckt 1,118.65046,110.0,34.0,,,new,True,False,P1,0.12191,2,True,True,SP_DIS
+B119,Open ODESSA 1 10 - STERLING CITY 1 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,139.93409,110.0,115.0,,,new,True,False,P1,0.536,0,True,True,SP_DIS
+B135,Open SAVOY 1 - BELLS 0 ckt 1,low_v,BELLS 0 (161 kV),0.89764,0.9,,137.0,0.89854,pre_existing,False,False,P1,-0.0006,99,False,False,SP_DIS
+B135,Open SAVOY 1 - BELLS 0 ckt 1,low_v,DENISON 1 0 (161 kV),0.89929,0.9,,182.0,,below_margin,False,False,P1,-0.0006,99,False,False,SP_DIS
+B135,Open SAVOY 1 - BELLS 0 ckt 1,dev_v,GORDONVILLE 0 (161 kV),0.08202,0.08,,124.0,0.08156,pre_existing,False,False,P1,-0.0006,99,False,False,SP_DIS
+B135,Open SAVOY 1 - BELLS 0 ckt 1,dev_v,POTTSBORO 0 (161 kV),0.0904,0.08,,136.0,0.08989,pre_existing,False,False,P1,-0.0006,99,False,False,SP_DIS
+B135,Open SAVOY 1 - BELLS 0 ckt 1,dev_v,BELLS 0 (161 kV),0.10471,0.08,,137.0,0.10408,pre_existing,False,False,P1,-0.0006,99,False,False,SP_DIS
+B135,Open SAVOY 1 - BELLS 0 ckt 1,dev_v,DENISON 2 0 (161 kV),0.09575,0.08,,153.0,0.09519,pre_existing,False,False,P1,-0.0006,99,False,False,SP_DIS
+B135,Open SAVOY 1 - BELLS 0 ckt 1,dev_v,DENISON 1 0 (161 kV),0.10026,0.08,,182.0,0.09967,pre_existing,False,False,P1,-0.0006,99,False,False,SP_DIS
+B141,Open IOWA PARK 0 - WICHITA FALLS 2 0 ckt 1,high_v,IOWA PARK 0 (161 kV),1.06468,1.05,,99.0,1.07047,pre_existing,False,False,P1,0.00312,99,False,False,SP_DIS
+B150,Open PANHANDLE 2 1 - PANHANDLE 6 0 ckt 1,low_v,PANHANDLE 6 0 (161 kV),0.894,0.9,,142.0,,new,True,False,P1,-0.0027,99,False,False,SP_DIS
+B150,Open PANHANDLE 2 1 - PANHANDLE 6 0 ckt 1,dev_v,MEMPHIS 0 (161 kV),0.10897,0.08,,98.0,0.10428,pre_existing,False,False,P1,-0.0027,99,False,False,SP_DIS
+B150,Open PANHANDLE 2 1 - PANHANDLE 6 0 ckt 1,dev_v,CHILDRESS 0 (161 kV),0.09256,0.08,,104.0,0.0887,pre_existing,False,False,P1,-0.0027,99,False,False,SP_DIS
+B150,Open PANHANDLE 2 1 - PANHANDLE 6 0 ckt 1,dev_v,PANHANDLE 6 0 (161 kV),0.12105,0.08,,142.0,0.11579,pre_existing,False,False,P1,-0.0027,99,False,False,SP_DIS
+B157,Open HOWE 0 - SHERMAN 3 0 ckt 1,dev_v,SHERMAN 3 0 (161 kV),0.08415,0.08,,106.0,0.08427,pre_existing,False,False,P1,0.0006,99,False,False,SP_DIS
+B232,Open HOWE 0 - PROSPER 0 ckt 1,high_v,HOWE 0 (161 kV),1.05852,1.05,,159.0,1.05903,pre_existing,False,False,P1,-0.00038,99,False,False,SP_DIS
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,PANHANDLE 2 0 (500 kV),1.0556,1.05,,101.0,1.06014,pre_existing,False,False,P1,0.02487,99,False,False,SP_DIS
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,MIAMI 0 (500 kV),1.05624,1.05,,217.0,1.06063,pre_existing,False,False,P1,0.02487,99,False,False,SP_DIS
+B318,Open ABILENE 4 0 - ABILENE 6 0 ckt 1,high_v,ABILENE 4 0 (115 kV),1.06325,1.05,,236.0,1.07257,pre_existing,False,False,P1,0.00033,99,False,False,SP_DIS
+B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,low_v,WINTERS 0 (115 kV),0.89419,0.9,,362.0,,new,True,False,P1,0.0123,99,False,False,SP_DIS
+B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,dev_v,WINTERS 0 (115 kV),0.08602,0.08,,362.0,,new,False,True,P1,0.0123,99,False,False,SP_DIS
+B329,Open CHRISTOVAL 1 - CHRISTOVAL 0 ckt 1,thermal,CHRISTOVAL 1 - CHRISTOVAL 0 ckt 2,111.75477,110.0,329.0,,,new,True,False,P1,-0.00973,2,False,False,SP_DIS
+B330,Open CHRISTOVAL 1 - CHRISTOVAL 0 ckt 2,thermal,CHRISTOVAL 1 - CHRISTOVAL 0 ckt 1,111.75427,110.0,328.0,,,new,True,False,P1,-0.00973,2,False,False,SP_DIS
+B341,Open ANSON 0 - STAMFORD 0 ckt 1,high_v,STAMFORD 0 (115 kV),1.07554,1.05,,246.0,1.0812,pre_existing,False,False,P1,-0.00484,99,False,False,SP_DIS
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,low_v,SAN ANGELO 1 0 (115 kV),0.86318,0.9,,253.0,,new,True,False,P1,0.02234,5,True,True,SP_DIS
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,low_v,BALLINGER 0 (115 kV),0.87566,0.9,,263.0,,new,True,False,P1,0.02234,99,False,False,SP_DIS
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,low_v,MILES 0 (115 kV),0.86855,0.9,,295.0,,new,True,False,P1,0.02234,99,False,False,SP_DIS
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,low_v,MASON 0 (115 kV),0.89589,0.9,,298.0,,below_margin,False,False,P1,0.02234,99,False,False,SP_DIS
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,dev_v,SAN ANGELO 1 0 (115 kV),0.12588,0.08,,253.0,0.09854,worsened,False,True,P1,0.02234,5,True,True,SP_DIS
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,dev_v,BALLINGER 0 (115 kV),0.10279,0.08,,263.0,0.08209,worsened,False,True,P1,0.02234,99,False,False,SP_DIS
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,dev_v,MILES 0 (115 kV),0.11754,0.08,,295.0,0.09274,worsened,False,True,P1,0.02234,99,False,False,SP_DIS
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,dev_v,MENARD 0 (115 kV),0.08577,0.08,,361.0,,new,False,True,P1,0.02234,99,False,False,SP_DIS
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,dev_v,GOODFELLOW AFB 0 (115 kV),0.09479,0.08,,365.0,,new,False,True,P1,0.02234,99,False,False,SP_DIS
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,high_v,ROSCOE 5 1 (115 kV),1.06716,1.05,,270.0,1.07434,pre_existing,False,False,P1,0.01448,4,True,True,SP_DIS
+B424,Open UVALDE 0 - BRACKETTVILLE 2 0 ckt 1,low_v,UVALDE 0 (115 kV),0.83964,0.9,,346.0,0.84722,pre_existing,False,False,P1,-0.00386,99,False,False,SP_DIS
+B424,Open UVALDE 0 - BRACKETTVILLE 2 0 ckt 1,dev_v,UVALDE 0 (115 kV),0.1513,0.08,,346.0,0.14606,pre_existing,False,False,P1,-0.00386,99,False,False,SP_DIS
+B424,Open UVALDE 0 - BRACKETTVILLE 2 0 ckt 1,dev_v,SABINAL 0 (115 kV),0.08916,0.08,,349.0,0.08594,pre_existing,False,False,P1,-0.00386,99,False,False,SP_DIS
+B465,Open KEMPNER 0 - LAMPASAS 0 ckt 1,high_v,LAMPASAS 0 (115 kV),1.0623,1.05,,370.0,1.06748,pre_existing,False,False,P1,-0.00754,99,False,False,SP_DIS
+B480,Open SABINAL 0 - UVALDE 0 ckt 1,high_v,SABINAL 0 (115 kV),1.05487,1.05,,349.0,1.05954,pre_existing,False,False,P1,-0.00386,99,False,False,SP_DIS
+B491,Open EDINBURG 3 0 - MISSION 4 1 ckt 1,low_v,RIO GRANDE CITY 0 (115 kV),0.89968,0.9,,497.0,,below_margin,False,False,P1,-0.00128,99,False,False,SP_DIS
+B491,Open EDINBURG 3 0 - MISSION 4 1 ckt 1,dev_v,RIO GRANDE CITY 0 (115 kV),0.08015,0.08,,497.0,0.08005,pre_existing,False,False,P1,-0.00128,99,False,False,SP_DIS
+B536,Open MERCEDES 0 - SANTA MARIA 0 ckt 1,high_v,SANTA MARIA 0 (115 kV),1.0732,1.05,,490.0,1.07329,pre_existing,False,False,P1,-0.00048,99,False,False,SP_DIS
+B567,Open SARITA 1 1 - KINGSVILLE 0 ckt 1,low_v,KINGSVILLE 0 (115 kV),0.88192,0.9,,401.0,0.88173,pre_existing,False,False,P1,0.00176,99,False,False,SP_DIS
+B567,Open SARITA 1 1 - KINGSVILLE 0 ckt 1,dev_v,KINGSVILLE 0 (115 kV),0.09343,0.08,,401.0,0.09358,pre_existing,False,False,P1,0.00176,99,False,False,SP_DIS
+B575,Open PEARSALL 1 - CRYSTAL CITY 0 ckt 1,low_v,CRYSTAL CITY 0 (115 kV),0.89916,0.9,,405.0,,below_margin,False,False,P1,-0.00063,99,False,False,SP_DIS
+B575,Open PEARSALL 1 - CRYSTAL CITY 0 ckt 1,dev_v,CRYSTAL CITY 0 (115 kV),0.08692,0.08,,405.0,0.0845,pre_existing,False,False,P1,-0.00063,99,False,False,SP_DIS
+B581,Open BEEVILLE 0 - GOLIAD 0 ckt 1,high_v,GOLIAD 0 (115 kV),1.08684,1.05,,547.0,1.08581,pre_existing,False,False,P1,0.0,99,False,False,SP_DIS
+B615,Open RIO HONDO 0 - SEBASTIAN 2 0 ckt 1,high_v,RIO HONDO 0 (115 kV),1.06023,1.05,,455.0,1.06016,pre_existing,False,False,P1,-0.00145,99,False,False,SP_DIS
+B692,Open CORPUS CHRISTI 6 0 - CORPUS CHRISTI 5 0 ckt 1,high_v,CORPUS CHRISTI 5 0 (115 kV),1.05913,1.05,,456.0,1.05905,pre_existing,False,False,P1,-0.00052,99,False,False,SP_DIS
+B711,Open LAREDO 2 0 - LAREDO 3 0 ckt 1,high_v,LAREDO 2 0 (115 kV),1.06355,1.05,,544.0,1.06354,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,GEORGE WEST 0 (115 kV),0.88894,0.9,,487.0,0.88882,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,PREMONT 0 (115 kV),0.82182,0.9,,498.0,0.82163,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,FREER 0 (115 kV),0.83649,0.9,,499.0,0.8363,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,THREE RIVERS 0 (115 kV),0.85254,0.9,,517.0,0.85239,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,SAN DIEGO 0 (115 kV),0.83324,0.9,,548.0,0.83306,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,GEORGE WEST 0 (115 kV),0.08799,0.08,,487.0,0.08803,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,PREMONT 0 (115 kV),0.19829,0.08,,498.0,0.19899,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,FREER 0 (115 kV),0.1805,0.08,,499.0,0.1813,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,THREE RIVERS 0 (115 kV),0.13321,0.08,,517.0,0.1335,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.17127,0.08,,548.0,0.17195,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,high_v,PREMONT 0 (115 kV),1.06607,1.05,,498.0,1.06688,pre_existing,False,False,P1,0.00273,99,False,False,SP_DIS
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,high_v,FREER 0 (115 kV),1.08415,1.05,,499.0,1.08499,pre_existing,False,False,P1,0.00273,99,False,False,SP_DIS
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,low_v,THREE RIVERS 0 (115 kV),0.89908,0.9,,517.0,0.89897,pre_existing,False,False,P1,0.00273,99,False,False,SP_DIS
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,low_v,SAN DIEGO 0 (115 kV),0.87996,0.9,,548.0,0.87985,pre_existing,False,False,P1,0.00273,99,False,False,SP_DIS
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,dev_v,THREE RIVERS 0 (115 kV),0.08589,0.08,,517.0,0.08614,pre_existing,False,False,P1,0.00273,99,False,False,SP_DIS
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.12481,0.08,,548.0,0.12544,pre_existing,False,False,P1,0.00273,99,False,False,SP_DIS
+B773,Open THREE RIVERS 0 - SAN DIEGO 0 ckt 1,high_v,FREER 0 (115 kV),1.05049,1.05,,499.0,1.05137,pre_existing,False,False,P1,-0.00273,99,False,False,SP_DIS
+B795,Open FALLS CITY 0 - PLEASANTON 0 ckt 1,high_v,FALLS CITY 0 (115 kV),1.05294,1.05,,1270.0,1.05205,pre_existing,False,False,P1,-0.00383,99,False,False,SP_DIS
+B798,Open ATASCOSA 0 - LYTLE 0 ckt 1,high_v,LYTLE 0 (115 kV),1.05525,1.05,,543.0,1.05514,pre_existing,False,False,P1,0.00019,99,False,False,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,low_v,DEL RIO 0 (230 kV),0.8994,0.9,,273.0,,below_margin,False,False,P1,0.01068,2,True,True,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.8776,0.9,,274.0,,new,True,False,P1,0.01068,3,True,True,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,low_v,EAGLE PASS 0 (230 kV),0.894,0.9,,383.0,,new,True,False,P1,0.01068,3,True,True,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,low_v,EAGLE PASS 1 (115 kV),0.89659,0.9,,384.0,,below_margin,False,False,P1,0.01068,4,True,True,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,low_v,ENCINAL 0 (115 kV),0.89891,0.9,,391.0,,below_margin,False,False,P1,0.01068,99,False,False,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,low_v,COTULLA 0 (115 kV),0.89619,0.9,,556.0,,below_margin,False,False,P1,0.01068,99,False,False,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,high_v,OILTON 0 (500 kV),1.06642,1.05,,564.0,1.06622,pre_existing,False,False,P1,0.01068,99,False,False,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.08094,0.08,,274.0,,below_margin,False,False,P1,0.01068,3,True,True,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,dev_v,LAREDO 7 1 (115 kV),0.0933,0.08,,374.0,,new,False,True,P1,0.01068,5,True,True,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,dev_v,EAGLE PASS 1 (115 kV),0.10265,0.08,,384.0,,new,False,True,P1,0.01068,4,True,True,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,dev_v,ENCINAL 0 (115 kV),0.09373,0.08,,391.0,,new,False,True,P1,0.01068,99,False,False,SP_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,dev_v,COTULLA 0 (115 kV),0.08796,0.08,,556.0,,new,False,True,P1,0.01068,99,False,False,SP_DIS
+B816,Open OILTON 0 - ELMENDORF 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.89406,0.9,,274.0,,new,True,False,P1,0.01068,3,True,True,SP_DIS
+B892,Open FORT WORTH 23 0 - FORT WORTH 24 0 ckt 1,high_v,FORT WORTH 24 0 (161 kV),1.07111,1.05,,662.0,1.07262,pre_existing,False,False,P1,0.00108,99,False,False,SP_DIS
+B973,Open MABANK 2 3 - MABANK 2 2 ckt 1,high_v,MABANK 2 2 (115 kV),1.05882,1.05,,625.0,1.05829,pre_existing,False,False,P1,0.0,99,False,False,SP_DIS
+B1008,Open TERRELL 1 1 - TERRELL 1 0 ckt 1,high_v,TERRELL 1 1 (115 kV),1.06028,1.05,,641.0,1.05982,pre_existing,False,False,P1,-0.00244,99,False,False,SP_DIS
+B1009,Open TERRELL 2 0 - TERRELL 1 0 ckt 1,high_v,TERRELL 1 0 (161 kV),1.06025,1.05,,640.0,1.0598,pre_existing,False,False,P1,0.00244,99,False,False,SP_DIS
+B1009,Open TERRELL 2 0 - TERRELL 1 0 ckt 1,high_v,TERRELL 1 1 (115 kV),1.06025,1.05,,641.0,1.0598,pre_existing,False,False,P1,0.00244,99,False,False,SP_DIS
+B1010,Open WILLS POINT 0 - TERRELL 1 1 ckt 1,high_v,TERRELL 1 1 (115 kV),1.07834,1.05,,641.0,1.07857,pre_existing,False,False,P1,-0.00244,99,False,False,SP_DIS
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,dev_v,TROY 0 (161 kV),0.08079,0.08,,593.0,0.08043,pre_existing,False,False,P1,0.00096,99,False,False,SP_DIS
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,dev_v,TEMPLE 2 0 (161 kV),0.09763,0.08,,842.0,0.0978,pre_existing,False,False,P1,0.00096,99,False,False,SP_DIS
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,dev_v,TEMPLE 1 1 (161 kV),0.10555,0.08,,844.0,0.10558,pre_existing,False,False,P1,0.00096,99,False,False,SP_DIS
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,dev_v,TEMPLE 3 0 (161 kV),0.09528,0.08,,1025.0,0.09509,pre_existing,False,False,P1,0.00096,99,False,False,SP_DIS
+B1413,Open TEMPLE 1 1 - TEMPLE 3 0 ckt 1,dev_v,TEMPLE 3 0 (161 kV),0.08463,0.08,,1025.0,0.0832,pre_existing,False,False,P1,-0.01078,99,False,False,SP_DIS
+B1516,Open BRIDGEPORT 1 - BRIDGEPORT 0 ckt 1,dev_v,BRIDGEPORT 1 (161 kV),0.09488,0.08,,926.0,0.09288,pre_existing,False,False,P1,0.00171,99,False,False,SP_DIS
+B1553,Open GRANBURY 2 1 - GRANBURY 2 0 ckt 1,dev_v,GRANBURY 2 1 (161 kV),0.08201,0.08,,966.0,0.08177,pre_existing,False,False,P1,-0.00268,99,False,False,SP_DIS
+B1581,Open COPPERAS COVE 1 - COPPERAS COVE 0 ckt 1,dev_v,COPPERAS COVE 1 (161 kV),0.10184,0.08,,1016.0,0.10185,pre_existing,False,False,P1,0.00507,99,False,False,SP_DIS
+B1590,Open CONVERSE 0 - UNIVERSAL CITY 0 ckt 1,high_v,CONVERSE 0 (115 kV),1.05797,1.05,,1050.0,1.05775,pre_existing,False,False,P1,-0.00191,99,False,False,SP_DIS
+B1630,Open SAN ANTONIO 40 0 - SAN ANTONIO 34 0 ckt 1,high_v,SAN ANTONIO 34 0 (115 kV),1.05718,1.05,,1403.0,1.05713,pre_existing,False,False,P1,-0.0014,99,False,False,SP_DIS
+B1663,Open AUSTIN 10 0 - AUSTIN 17 0 ckt 1,high_v,AUSTIN 10 0 (115 kV),1.06514,1.05,,1073.0,1.06388,pre_existing,False,False,P1,-0.00448,99,False,False,SP_DIS
+B1686,Open AUSTIN 37 0 - LEANDER 2 0 ckt 1,high_v,LEANDER 2 0 (115 kV),1.05398,1.05,,1256.0,1.05508,pre_existing,False,False,P1,-0.00261,99,False,False,SP_DIS
+B1775,Open BRENHAM 2 - BRENHAM 1 ckt 1,dev_v,BRENHAM 2 (115 kV),0.09154,0.08,,1113.0,0.09121,pre_existing,False,False,P1,-0.0069,99,False,False,SP_DIS
+B1799,Open LA GRANGE 2 - FAYETTEVILLE 0 ckt 1,dev_v,FAYETTEVILLE 0 (115 kV),0.08842,0.08,,1184.0,0.08726,pre_existing,False,False,P1,0.00583,99,False,False,SP_DIS
+B1815,Open CUERO 1 0 - GONZALES 0 ckt 1,high_v,GONZALES 0 (115 kV),1.05163,1.05,,1141.0,1.05011,pre_existing,False,False,P1,-0.00566,99,False,False,SP_DIS
+B1816,Open GONZALES 0 - NIXON 0 ckt 1,high_v,GONZALES 0 (115 kV),1.07447,1.05,,1141.0,1.07356,pre_existing,False,False,P1,-0.00566,99,False,False,SP_DIS
+B1824,Open HUTTO 0 - GEORGETOWN 1 0 ckt 1,high_v,GEORGETOWN 1 0 (115 kV),1.07298,1.05,,1405.0,1.07246,pre_existing,False,False,P1,-0.00315,99,False,False,SP_DIS
+B1934,Open SHINER 0 - SCHULENBURG 0 ckt 1,high_v,SCHULENBURG 0 (115 kV),1.0532,1.05,,1200.0,1.05074,pre_existing,False,False,P1,0.00809,99,False,False,SP_DIS
+B1948,Open WASHINGTON 0 - CHAPPELL HILL 0 ckt 1,high_v,WASHINGTON 0 (115 kV),1.06015,1.05,,1207.0,1.05713,pre_existing,False,False,P1,-0.00101,99,False,False,SP_DIS
+B1949,Open NAVASOTA 0 - WASHINGTON 0 ckt 1,high_v,WASHINGTON 0 (115 kV),1.06714,1.05,,1207.0,1.06473,pre_existing,False,False,P1,-0.00101,99,False,False,SP_DIS
+B1975,Open CUERO 2 1 - CUERO 1 0 ckt 1,high_v,GONZALES 0 (115 kV),1.07282,1.05,,1141.0,1.07133,pre_existing,False,False,P1,-0.00566,99,False,False,SP_DIS
+B1975,Open CUERO 2 1 - CUERO 1 0 ckt 1,high_v,CUERO 1 0 (115 kV),1.08091,1.05,,1314.0,1.07942,pre_existing,False,False,P1,-0.00566,99,False,False,SP_DIS
+B2036,Open LEANDER 2 0 - AUSTIN 33 0 ckt 1,high_v,LEANDER 2 0 (115 kV),1.05908,1.05,,1256.0,1.06057,pre_existing,False,False,P1,0.00494,99,False,False,SP_DIS
+B2105,Open KENEDY 1 - KENEDY 0 ckt 1,low_v,KENEDY 1 (115 kV),0.88777,0.9,,1313.0,0.88759,pre_existing,False,False,P1,-0.00326,99,False,False,SP_DIS
+B2105,Open KENEDY 1 - KENEDY 0 ckt 1,dev_v,KENEDY 1 (115 kV),0.11352,0.08,,1313.0,0.11329,pre_existing,False,False,P1,-0.00326,99,False,False,SP_DIS
+B2123,Open COMFORT 0 - BOERNE 2 1 ckt 1,dev_v,COMFORT 0 (115 kV),0.08974,0.08,,1377.0,0.08917,pre_existing,False,False,P1,-0.00032,99,False,False,SP_DIS
+B2242,Open NURSERY 2 - NURSERY 1 ckt 1,dev_v,NURSERY 2 (115 kV),0.08707,0.08,,1427.0,0.08822,pre_existing,False,False,P1,0.00131,99,False,False,SP_DIS
+B2587,Open CONROE 2 0 - CONROE 4 0 ckt 1,high_v,CONROE 1 0 (115 kV),1.05183,1.05,,1418.0,,below_margin,False,False,P1,0.002,99,False,False,SP_DIS
+B2587,Open CONROE 2 0 - CONROE 4 0 ckt 1,high_v,CONROE 2 0 (115 kV),1.06701,1.05,,1707.0,1.06495,pre_existing,False,False,P1,0.002,99,False,False,SP_DIS
+B2774,Open HOUSTON 30 0 - HOUSTON 54 0 ckt 1,high_v,HOUSTON 30 0 (115 kV),1.05734,1.05,,1643.0,1.05608,pre_existing,False,False,P1,0.00122,99,False,False,SP_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,BAY CITY 1 (115 kV),0.86806,0.9,,1669.0,0.86678,pre_existing,False,False,P1,0.00012,99,False,False,SP_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,SWEENY 0 (115 kV),0.85893,0.9,,1709.0,0.85775,pre_existing,False,False,P1,0.00012,99,False,False,SP_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,BRAZORIA 0 (115 kV),0.87829,0.9,,1833.0,0.87727,pre_existing,False,False,P1,0.00012,99,False,False,SP_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,BAY CITY 1 (115 kV),0.15353,0.08,,1669.0,0.15441,pre_existing,False,False,P1,0.00012,99,False,False,SP_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,SWEENY 0 (115 kV),0.1454,0.08,,1709.0,0.14618,pre_existing,False,False,P1,0.00012,99,False,False,SP_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,BRAZORIA 0 (115 kV),0.11095,0.08,,1833.0,0.11159,pre_existing,False,False,P1,0.00012,99,False,False,SP_DIS
+B2826,Open BAY CITY 1 - SWEENY 0 ckt 1,dev_v,SWEENY 0 (115 kV),0.09335,0.08,,1709.0,0.09343,pre_existing,False,False,P1,-0.00012,99,False,False,SP_DIS
+B2843,Open GANADO 0 - EDNA 0 ckt 1,high_v,GANADO 0 (115 kV),1.06715,1.05,,1684.0,1.06559,pre_existing,False,False,P1,-0.00199,99,False,False,SP_DIS
+B2901,Open FREEPORT 1 2 - FREEPORT 1 1 ckt 1,dev_v,FREEPORT 3 0 (115 kV),0.08073,0.08,,1787.0,0.08093,pre_existing,False,False,P1,-4e-05,99,False,False,SP_DIS
+B2902,Open FREEPORT 1 2 - FREEPORT 3 0 ckt 1,dev_v,FREEPORT 3 0 (115 kV),0.08153,0.08,,1787.0,0.08172,pre_existing,False,False,P1,4e-05,99,False,False,SP_DIS
+B2998,Open MADISONVILLE 0 - CENTERVILLE 0 ckt 1,high_v,CENTERVILLE 0 (115 kV),1.07006,1.05,,1842.0,1.06938,pre_existing,False,False,P1,-0.00825,99,False,False,SP_DIS
+B3004,Open ARP 0 - TYLER 2 0 ckt 1,dev_v,ARP 0 (115 kV),0.08555,0.08,,1841.0,0.08576,pre_existing,False,False,P1,4e-05,99,False,False,SP_DIS
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,dev_v,POLLOK 0 (115 kV),0.08303,0.08,,1976.0,0.08301,pre_existing,False,False,P1,0.00267,99,False,False,SP_DIS
+B3021,Open PALESTINE 2 0 - TENNESSEE COLONY 0 ckt 1,low_v,PALESTINE 2 0 (115 kV),0.89999,0.9,,1911.0,0.89929,pre_existing,False,False,P1,0.00037,99,False,False,SP_DIS
+B3038,Open TYLER 4 1 - TYLER 8 0 ckt 1,dev_v,TYLER 8 0 (115 kV),0.09092,0.08,,1891.0,0.09077,pre_existing,False,False,P1,-0.00144,99,False,False,SP_DIS
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,dev_v,NACOGDOCHES 2 0 (115 kV),0.08317,0.08,,1880.0,0.08925,pre_existing,False,False,P1,0.00571,99,False,False,SP_DIS
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,dev_v,GARRISON 0 (115 kV),0.09312,0.08,,1860.0,0.10154,pre_existing,False,False,P1,-0.00857,99,False,False,SP_DIS
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,dev_v,NACOGDOCHES 2 0 (115 kV),0.09057,0.08,,1880.0,0.09838,pre_existing,False,False,P1,-0.00857,99,False,False,SP_DIS
+B3172,Open JACKSONVILLE 1 2 - JACKSONVILLE 1 1 ckt 1,low_v,JACKSONVILLE 1 2 (115 kV),0.88661,0.9,,1953.0,0.88268,pre_existing,False,False,P1,-0.00308,99,False,False,SP_DIS
+B3172,Open JACKSONVILLE 1 2 - JACKSONVILLE 1 1 ckt 1,low_v,JACKSONVILLE 2 0 (115 kV),0.89616,0.9,,1960.0,0.89228,pre_existing,False,False,P1,-0.00308,99,False,False,SP_DIS
+B3172,Open JACKSONVILLE 1 2 - JACKSONVILLE 1 1 ckt 1,dev_v,PALESTINE 1 0 (115 kV),0.08371,0.08,,1864.0,0.08572,pre_existing,False,False,P1,-0.00308,99,False,False,SP_DIS
+B3172,Open JACKSONVILLE 1 2 - JACKSONVILLE 1 1 ckt 1,dev_v,JACKSONVILLE 1 2 (115 kV),0.12713,0.08,,1953.0,0.12995,pre_existing,False,False,P1,-0.00308,99,False,False,SP_DIS
+B3172,Open JACKSONVILLE 1 2 - JACKSONVILLE 1 1 ckt 1,dev_v,JACKSONVILLE 2 0 (115 kV),0.10534,0.08,,1960.0,0.10758,pre_existing,False,False,P1,-0.00308,99,False,False,SP_DIS
+B3176,Open CROCKETT 0 - GRAPELAND 0 ckt 1,high_v,GRAPELAND 0 (115 kV),1.05288,1.05,,1990.0,1.05155,pre_existing,False,False,P1,-0.0059,99,False,False,SP_DIS
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,BUFFALO 0 (115 kV),0.8964,0.9,,1893.0,0.89081,pre_existing,False,False,P1,-0.00301,99,False,False,SP_DIS
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,TEAGUE 0 (115 kV),0.88834,0.9,,1971.0,0.8827,pre_existing,False,False,P1,-0.00301,99,False,False,SP_DIS
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,dev_v,BUFFALO 0 (115 kV),0.08625,0.08,,1893.0,0.09038,pre_existing,False,False,P1,-0.00301,99,False,False,SP_DIS
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,dev_v,TEAGUE 0 (115 kV),0.09395,0.08,,1971.0,0.09856,pre_existing,False,False,P1,-0.00301,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 2 0 (161 kV),1.05738,1.05,,90.0,1.06552,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MEMPHIS 0 (161 kV),1.05799,1.05,,98.0,1.06652,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 2 0 (500 kV),1.08131,1.05,,101.0,1.08923,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 2 1 (161 kV),1.07285,1.05,,102.0,1.08113,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,CHILDRESS 0 (161 kV),1.05376,1.05,,104.0,1.06236,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 4 0 (500 kV),1.08778,1.05,,107.0,1.09599,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 4 1 (161 kV),1.0815,1.05,,108.0,1.08971,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,WHEELER 0 (161 kV),1.07014,1.05,,116.0,1.07831,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,SILVERTON 0 (161 kV),1.05726,1.05,,119.0,1.06578,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 3 0 (161 kV),1.07382,1.05,,131.0,1.08213,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 6 0 (161 kV),1.06129,1.05,,142.0,1.06973,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,WHITE DEER 0 (161 kV),1.07388,1.05,,148.0,1.08219,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 5 0 (161 kV),1.07741,1.05,,183.0,1.08565,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 0 (500 kV),1.06976,1.05,,186.0,1.07844,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 1 (230 kV),1.06421,1.05,,187.0,1.07292,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 2 (161 kV),1.0601,1.05,,188.0,1.06833,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 1 0 (161 kV),1.07418,1.05,,213.0,1.08248,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MIAMI 0 (500 kV),1.08075,1.05,,217.0,1.08845,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MIAMI 1 (161 kV),1.07254,1.05,,218.0,1.08055,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MEMPHIS 0 (161 kV),1.05072,1.05,,98.0,1.0593,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 2 0 (500 kV),1.07902,1.05,,101.0,1.08697,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 2 1 (161 kV),1.067,1.05,,102.0,1.07529,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 4 0 (500 kV),1.06641,1.05,,107.0,1.07454,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 4 1 (161 kV),1.06543,1.05,,108.0,1.07358,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,WHEELER 0 (161 kV),1.06694,1.05,,116.0,1.07515,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 3 0 (161 kV),1.06828,1.05,,131.0,1.07662,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 6 0 (161 kV),1.05466,1.05,,142.0,1.06313,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,WHITE DEER 0 (161 kV),1.06873,1.05,,148.0,1.07706,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 5 0 (161 kV),1.06676,1.05,,183.0,1.07499,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 0 (500 kV),1.05381,1.05,,186.0,1.06249,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 2 (161 kV),1.05001,1.05,,188.0,1.05829,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 1 0 (161 kV),1.06878,1.05,,213.0,1.0771,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MIAMI 0 (500 kV),1.0798,1.05,,217.0,1.08754,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MIAMI 1 (161 kV),1.07038,1.05,,218.0,1.07843,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S29,Trip Capacitor SAN ANGELO 1 0 (80 Mvar),low_v,SAN ANGELO 1 0 (115 kV),0.88004,0.9,,253.0,,new,True,False,P1,,5,True,True,SP_DIS
+S29,Trip Capacitor SAN ANGELO 1 0 (80 Mvar),low_v,MILES 0 (115 kV),0.8979,0.9,,295.0,,below_margin,False,False,P1,,99,False,False,SP_DIS
+S29,Trip Capacitor SAN ANGELO 1 0 (80 Mvar),dev_v,SAN ANGELO 1 0 (115 kV),0.10882,0.08,,253.0,0.09696,worsened,False,True,P1,,5,True,True,SP_DIS
+S29,Trip Capacitor SAN ANGELO 1 0 (80 Mvar),dev_v,MILES 0 (115 kV),0.08772,0.08,,295.0,,new,False,True,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,EDINBURG 3 0 (115 kV),0.87134,0.9,,372.0,0.87533,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MCALLEN 2 0 (115 kV),0.87387,0.9,,376.0,0.87804,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,EDINBURG 2 0 (115 kV),0.88133,0.9,,382.0,0.88536,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MCALLEN 3 0 (115 kV),0.88516,0.9,,396.0,0.88945,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,HIDALGO 0 (115 kV),0.88428,0.9,,403.0,0.88813,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MISSION 4 1 (115 kV),0.89916,0.9,,409.0,,below_margin,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,SAN JUAN 0 (230 kV),0.89515,0.9,,410.0,0.89899,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,SAN JUAN 1 (115 kV),0.88843,0.9,,411.0,0.89262,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,LA JOYA 0 (115 kV),0.89642,0.9,,417.0,,below_margin,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,WESLACO 0 (115 kV),0.88573,0.9,,435.0,0.89003,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,ELSA 0 (115 kV),0.88504,0.9,,437.0,0.88898,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MISSION 3 0 (115 kV),0.88236,0.9,,448.0,0.88622,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,PHARR 0 (115 kV),0.89334,0.9,,457.0,0.89768,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,EDINBURG 1 0 (115 kV),0.88107,0.9,,472.0,0.88509,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,DONNA 0 (115 kV),0.88325,0.9,,476.0,0.8875,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MCALLEN 1 0 (115 kV),0.88089,0.9,,491.0,0.885,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,RIO GRANDE CITY 0 (115 kV),0.88476,0.9,,497.0,0.88845,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,PENITAS 0 (115 kV),0.89009,0.9,,523.0,0.89387,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MISSION 2 0 (115 kV),0.87765,0.9,,526.0,0.88167,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,EDINBURG 3 0 (115 kV),0.10847,0.08,,372.0,0.10469,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MCALLEN 2 0 (115 kV),0.11058,0.08,,376.0,0.1067,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,EDINBURG 2 0 (115 kV),0.10624,0.08,,382.0,0.10247,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MCALLEN 3 0 (115 kV),0.11002,0.08,,396.0,0.10608,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,HIDALGO 0 (115 kV),0.10062,0.08,,403.0,0.09704,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MISSION 4 1 (115 kV),0.10917,0.08,,409.0,0.10596,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,SAN JUAN 1 (115 kV),0.10559,0.08,,411.0,0.10175,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,LA JOYA 0 (115 kV),0.09237,0.08,,417.0,0.08916,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,WESLACO 0 (115 kV),0.10871,0.08,,435.0,0.10473,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,ELSA 0 (115 kV),0.10088,0.08,,437.0,0.09711,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MISSION 3 0 (115 kV),0.11257,0.08,,448.0,0.10908,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,PHARR 0 (115 kV),0.10911,0.08,,457.0,0.10518,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,EDINBURG 1 0 (115 kV),0.10639,0.08,,472.0,0.10257,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,DONNA 0 (115 kV),0.10781,0.08,,476.0,0.10388,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MCALLEN 1 0 (115 kV),0.11127,0.08,,491.0,0.10749,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,RIO GRANDE CITY 0 (115 kV),0.09541,0.08,,497.0,0.09186,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,PENITAS 0 (115 kV),0.09498,0.08,,523.0,0.09166,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,SULLIVAN CITY 0 (115 kV),0.09106,0.08,,524.0,0.08791,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MISSION 2 0 (115 kV),0.11288,0.08,,526.0,0.10919,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,GRULLA 0 (115 kV),0.08225,0.08,,533.0,,below_margin,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,MCALLEN 2 0 (115 kV),0.88225,0.9,,376.0,0.88332,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,EDINBURG 2 0 (115 kV),0.89979,0.9,,382.0,,below_margin,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,MCALLEN 3 0 (115 kV),0.87674,0.9,,396.0,0.87784,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,HIDALGO 0 (115 kV),0.89832,0.9,,403.0,0.8993,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,SAN JUAN 1 (115 kV),0.88998,0.9,,411.0,0.89107,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,WESLACO 0 (115 kV),0.89307,0.9,,435.0,0.89415,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,PHARR 0 (115 kV),0.87741,0.9,,457.0,0.87851,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,DONNA 0 (115 kV),0.88858,0.9,,476.0,0.88966,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,MCALLEN 2 0 (115 kV),0.10205,0.08,,376.0,0.10133,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,EDINBURG 2 0 (115 kV),0.08753,0.08,,382.0,0.08682,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,MCALLEN 3 0 (115 kV),0.11848,0.08,,396.0,0.11775,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,HIDALGO 0 (115 kV),0.08635,0.08,,403.0,0.08568,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,SAN JUAN 1 (115 kV),0.10403,0.08,,411.0,0.10331,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,WESLACO 0 (115 kV),0.10133,0.08,,435.0,0.10058,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,ELSA 0 (115 kV),0.0829,0.08,,437.0,0.08221,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,PHARR 0 (115 kV),0.125,0.08,,457.0,0.12428,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,DONNA 0 (115 kV),0.10242,0.08,,476.0,0.10169,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,MCALLEN 1 0 (115 kV),0.08912,0.08,,491.0,0.0884,pre_existing,False,False,P1,,99,False,False,SP_DIS
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,MISSION 2 0 (115 kV),0.08204,0.08,,526.0,0.08134,pre_existing,False,False,P1,,99,False,False,SP_DIS
+B9,Open ODONNELL 0 - O DONNELL 1 0 ckt 1,low_v,ODONNELL 0 (115 kV),0.89524,0.9,,54.0,0.89804,pre_existing,False,False,P1,0.02601,99,False,False,SP_CHG
+B9,Open ODONNELL 0 - O DONNELL 1 0 ckt 1,low_v,LAMESA 0 (115 kV),0.89833,0.9,,88.0,,below_margin,False,False,P1,0.02601,99,False,False,SP_CHG
+B9,Open ODONNELL 0 - O DONNELL 1 0 ckt 1,dev_v,ODONNELL 0 (115 kV),0.10723,0.08,,54.0,0.10552,pre_existing,False,False,P1,0.02601,99,False,False,SP_CHG
+B9,Open ODONNELL 0 - O DONNELL 1 0 ckt 1,dev_v,LAMESA 0 (115 kV),0.08491,0.08,,88.0,0.0828,pre_existing,False,False,P1,0.02601,99,False,False,SP_CHG
+B24,Open DEL RIO 1 - SANDERSON 0 ckt 1,high_v,SANDERSON 0 (115 kV),1.0598,1.05,,11.0,1.06465,pre_existing,False,False,P1,-0.01526,4,True,True,SP_CHG
+B30,Open GARDEN CITY 0 - BIG SPRING 4 0 ckt 1,high_v,GARDEN CITY 0 (115 kV),1.05204,1.05,,15.0,1.05204,pre_existing,False,False,P1,0.02263,99,False,False,SP_CHG
+B31,Open MIDLAND 1 0 - GARDEN CITY 0 ckt 1,high_v,GARDEN CITY 0 (115 kV),1.05212,1.05,,15.0,1.05311,pre_existing,False,False,P1,0.02263,99,False,False,SP_CHG
+B33,Open ODESSA 4 0 - MIDLAND 3 0 ckt 1,high_v,MIDLAND 3 0 (115 kV),1.07214,1.05,,28.0,1.07444,pre_existing,False,False,P1,0.02571,4,True,True,SP_CHG
+B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,low_v,ODESSA 6 0 (115 kV),0.88921,0.9,,23.0,0.89357,pre_existing,False,False,P1,-0.01308,5,True,True,SP_CHG
+B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,dev_v,NOTREES 0 (115 kV),0.08102,0.08,,17.0,,below_margin,False,False,P1,-0.01308,4,True,True,SP_CHG
+B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,dev_v,ODESSA 6 0 (115 kV),0.10596,0.08,,23.0,0.10259,pre_existing,False,False,P1,-0.01308,5,True,True,SP_CHG
+B78,Open SHEFFIELD 0 - OZONA 0 ckt 1,high_v,OZONA 0 (115 kV),1.05612,1.05,,45.0,1.06161,pre_existing,False,False,P1,0.02706,99,False,False,SP_CHG
+B88,Open STANTON 0 - LENORAH 0 ckt 1,dev_v,STANTON 0 (115 kV),0.10185,0.08,,53.0,0.10155,pre_existing,False,False,P1,-0.02601,99,False,False,SP_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.08091,0.08,,11.0,,below_margin,False,False,P1,-0.35493,4,True,True,SP_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.08861,0.08,,274.0,,new,False,True,P1,-0.35493,3,True,True,SP_CHG
+B135,Open SAVOY 1 - BELLS 0 ckt 1,low_v,BELLS 0 (161 kV),0.89823,0.9,,137.0,0.89854,pre_existing,False,False,P1,-0.00061,99,False,False,SP_CHG
+B135,Open SAVOY 1 - BELLS 0 ckt 1,low_v,DENISON 1 0 (161 kV),0.89988,0.9,,182.0,,below_margin,False,False,P1,-0.00061,99,False,False,SP_CHG
+B135,Open SAVOY 1 - BELLS 0 ckt 1,dev_v,GORDONVILLE 0 (161 kV),0.08173,0.08,,124.0,0.08156,pre_existing,False,False,P1,-0.00061,99,False,False,SP_CHG
+B135,Open SAVOY 1 - BELLS 0 ckt 1,dev_v,POTTSBORO 0 (161 kV),0.09007,0.08,,136.0,0.08989,pre_existing,False,False,P1,-0.00061,99,False,False,SP_CHG
+B135,Open SAVOY 1 - BELLS 0 ckt 1,dev_v,BELLS 0 (161 kV),0.10431,0.08,,137.0,0.10408,pre_existing,False,False,P1,-0.00061,99,False,False,SP_CHG
+B135,Open SAVOY 1 - BELLS 0 ckt 1,dev_v,DENISON 2 0 (161 kV),0.0954,0.08,,153.0,0.09519,pre_existing,False,False,P1,-0.00061,99,False,False,SP_CHG
+B135,Open SAVOY 1 - BELLS 0 ckt 1,dev_v,DENISON 1 0 (161 kV),0.09988,0.08,,182.0,0.09967,pre_existing,False,False,P1,-0.00061,99,False,False,SP_CHG
+B141,Open IOWA PARK 0 - WICHITA FALLS 2 0 ckt 1,high_v,IOWA PARK 0 (161 kV),1.06849,1.05,,99.0,1.07047,pre_existing,False,False,P1,0.00313,99,False,False,SP_CHG
+B141,Open IOWA PARK 0 - WICHITA FALLS 2 0 ckt 1,high_v,ELECTRA 0 (161 kV),1.0535,1.05,,139.0,1.0559,pre_existing,False,False,P1,0.00313,99,False,False,SP_CHG
+B150,Open PANHANDLE 2 1 - PANHANDLE 6 0 ckt 1,low_v,PANHANDLE 6 0 (161 kV),0.89824,0.9,,142.0,,below_margin,False,False,P1,-0.00271,99,False,False,SP_CHG
+B150,Open PANHANDLE 2 1 - PANHANDLE 6 0 ckt 1,dev_v,MEMPHIS 0 (161 kV),0.10575,0.08,,98.0,0.10428,pre_existing,False,False,P1,-0.00271,99,False,False,SP_CHG
+B150,Open PANHANDLE 2 1 - PANHANDLE 6 0 ckt 1,dev_v,CHILDRESS 0 (161 kV),0.08989,0.08,,104.0,0.0887,pre_existing,False,False,P1,-0.00271,99,False,False,SP_CHG
+B150,Open PANHANDLE 2 1 - PANHANDLE 6 0 ckt 1,dev_v,PANHANDLE 6 0 (161 kV),0.11745,0.08,,142.0,0.11579,pre_existing,False,False,P1,-0.00271,99,False,False,SP_CHG
+B157,Open HOWE 0 - SHERMAN 3 0 ckt 1,dev_v,SHERMAN 3 0 (161 kV),0.08423,0.08,,106.0,0.08427,pre_existing,False,False,P1,0.00061,99,False,False,SP_CHG
+B232,Open HOWE 0 - PROSPER 0 ckt 1,high_v,HOWE 0 (161 kV),1.05886,1.05,,159.0,1.05903,pre_existing,False,False,P1,-0.00039,99,False,False,SP_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,PANHANDLE 2 0 (500 kV),1.05905,1.05,,101.0,1.06014,pre_existing,False,False,P1,0.02489,99,False,False,SP_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,PANHANDLE 4 0 (500 kV),1.05051,1.05,,107.0,1.05167,pre_existing,False,False,P1,0.02489,99,False,False,SP_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,MIAMI 0 (500 kV),1.05958,1.05,,217.0,1.06063,pre_existing,False,False,P1,0.02489,99,False,False,SP_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,MIAMI 1 (161 kV),1.05078,1.05,,218.0,1.05188,pre_existing,False,False,P1,0.02489,99,False,False,SP_CHG
+B310,Open SANTA ANNA 0 - COLEMAN 0 ckt 1,high_v,SANTA ANNA 0 (115 kV),1.05026,1.05,,366.0,1.06235,pre_existing,False,False,P1,0.00775,99,False,False,SP_CHG
+B318,Open ABILENE 4 0 - ABILENE 6 0 ckt 1,high_v,ABILENE 4 0 (115 kV),1.06993,1.05,,236.0,1.07257,pre_existing,False,False,P1,0.00032,99,False,False,SP_CHG
+B337,Open ANSON 0 - LUEDERS 0 ckt 1,high_v,STAMFORD 0 (115 kV),1.0506,1.05,,246.0,1.05256,pre_existing,False,False,P1,0.01316,99,False,False,SP_CHG
+B341,Open ANSON 0 - STAMFORD 0 ckt 1,high_v,STAMFORD 0 (115 kV),1.07937,1.05,,246.0,1.0812,pre_existing,False,False,P1,-0.00484,99,False,False,SP_CHG
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,low_v,SAN ANGELO 1 0 (115 kV),0.89791,0.9,,253.0,,below_margin,False,False,P1,0.02233,5,True,True,SP_CHG
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,dev_v,SAN ANGELO 1 0 (115 kV),0.10541,0.08,,253.0,0.09854,pre_existing,False,False,P1,0.02233,5,True,True,SP_CHG
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,dev_v,BALLINGER 0 (115 kV),0.08743,0.08,,263.0,0.08209,pre_existing,False,False,P1,0.02233,99,False,False,SP_CHG
+B354,Open SAN ANGELO 2 0 - SAN ANGELO 1 0 ckt 1,dev_v,MILES 0 (115 kV),0.09904,0.08,,295.0,0.09274,pre_existing,False,False,P1,0.02233,99,False,False,SP_CHG
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,high_v,ROSCOE 5 1 (115 kV),1.07247,1.05,,270.0,1.07434,pre_existing,False,False,P1,0.01448,4,True,True,SP_CHG
+B385,Open ROSCOE 5 1 - ROSCOE 4 0 ckt 1,high_v,ROSCOE 5 1 (115 kV),1.05229,1.05,,270.0,1.0561,pre_existing,False,False,P1,-0.02121,4,True,True,SP_CHG
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05877,1.05,,273.0,1.06718,pre_existing,False,False,P1,-0.12337,2,True,True,SP_CHG
+B424,Open UVALDE 0 - BRACKETTVILLE 2 0 ckt 1,low_v,UVALDE 0 (115 kV),0.84515,0.9,,346.0,0.84722,pre_existing,False,False,P1,-0.00384,99,False,False,SP_CHG
+B424,Open UVALDE 0 - BRACKETTVILLE 2 0 ckt 1,dev_v,UVALDE 0 (115 kV),0.1475,0.08,,346.0,0.14606,pre_existing,False,False,P1,-0.00384,99,False,False,SP_CHG
+B424,Open UVALDE 0 - BRACKETTVILLE 2 0 ckt 1,dev_v,SABINAL 0 (115 kV),0.08684,0.08,,349.0,0.08594,pre_existing,False,False,P1,-0.00384,99,False,False,SP_CHG
+B465,Open KEMPNER 0 - LAMPASAS 0 ckt 1,high_v,LOMETA 0 (115 kV),1.05189,1.05,,252.0,1.05356,pre_existing,False,False,P1,-0.00747,99,False,False,SP_CHG
+B465,Open KEMPNER 0 - LAMPASAS 0 ckt 1,high_v,LAMPASAS 0 (115 kV),1.06575,1.05,,370.0,1.06748,pre_existing,False,False,P1,-0.00747,99,False,False,SP_CHG
+B478,Open ROSCOE 1 0 - ROSCOE 3 0 ckt 1,high_v,ROSCOE 3 0 (115 kV),1.05303,1.05,,352.0,1.05783,pre_existing,False,False,P1,-0.00673,5,True,True,SP_CHG
+B480,Open SABINAL 0 - UVALDE 0 ckt 1,high_v,SABINAL 0 (115 kV),1.05831,1.05,,349.0,1.05954,pre_existing,False,False,P1,-0.00384,99,False,False,SP_CHG
+B491,Open EDINBURG 3 0 - MISSION 4 1 ckt 1,low_v,RIO GRANDE CITY 0 (115 kV),0.89999,0.9,,497.0,,below_margin,False,False,P1,-0.00128,99,False,False,SP_CHG
+B491,Open EDINBURG 3 0 - MISSION 4 1 ckt 1,dev_v,RIO GRANDE CITY 0 (115 kV),0.08006,0.08,,497.0,0.08005,pre_existing,False,False,P1,-0.00128,99,False,False,SP_CHG
+B536,Open MERCEDES 0 - SANTA MARIA 0 ckt 1,high_v,SANTA MARIA 0 (115 kV),1.07331,1.05,,490.0,1.07329,pre_existing,False,False,P1,-0.00048,99,False,False,SP_CHG
+B567,Open SARITA 1 1 - KINGSVILLE 0 ckt 1,low_v,KINGSVILLE 0 (115 kV),0.88182,0.9,,401.0,0.88173,pre_existing,False,False,P1,0.00174,99,False,False,SP_CHG
+B567,Open SARITA 1 1 - KINGSVILLE 0 ckt 1,dev_v,KINGSVILLE 0 (115 kV),0.09354,0.08,,401.0,0.09358,pre_existing,False,False,P1,0.00174,99,False,False,SP_CHG
+B575,Open PEARSALL 1 - CRYSTAL CITY 0 ckt 1,dev_v,CRYSTAL CITY 0 (115 kV),0.08514,0.08,,405.0,0.0845,pre_existing,False,False,P1,-0.00062,99,False,False,SP_CHG
+B581,Open BEEVILLE 0 - GOLIAD 0 ckt 1,high_v,GOLIAD 0 (115 kV),1.0862,1.05,,547.0,1.08581,pre_existing,False,False,P1,-8e-05,99,False,False,SP_CHG
+B615,Open RIO HONDO 0 - SEBASTIAN 2 0 ckt 1,high_v,RIO HONDO 0 (115 kV),1.0602,1.05,,455.0,1.06016,pre_existing,False,False,P1,-0.00148,99,False,False,SP_CHG
+B692,Open CORPUS CHRISTI 6 0 - CORPUS CHRISTI 5 0 ckt 1,high_v,CORPUS CHRISTI 5 0 (115 kV),1.0591,1.05,,456.0,1.05905,pre_existing,False,False,P1,-0.00047,99,False,False,SP_CHG
+B711,Open LAREDO 2 0 - LAREDO 3 0 ckt 1,high_v,LAREDO 2 0 (115 kV),1.06355,1.05,,544.0,1.06354,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,GEORGE WEST 0 (115 kV),0.88891,0.9,,487.0,0.88882,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,PREMONT 0 (115 kV),0.82177,0.9,,498.0,0.82163,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,FREER 0 (115 kV),0.83644,0.9,,499.0,0.8363,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,THREE RIVERS 0 (115 kV),0.8525,0.9,,517.0,0.85239,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,SAN DIEGO 0 (115 kV),0.83319,0.9,,548.0,0.83306,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,GEORGE WEST 0 (115 kV),0.08801,0.08,,487.0,0.08803,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,PREMONT 0 (115 kV),0.19872,0.08,,498.0,0.19899,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,FREER 0 (115 kV),0.181,0.08,,499.0,0.1813,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,THREE RIVERS 0 (115 kV),0.13338,0.08,,517.0,0.1335,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.17169,0.08,,548.0,0.17195,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,high_v,PREMONT 0 (115 kV),1.06667,1.05,,498.0,1.06688,pre_existing,False,False,P1,0.00273,99,False,False,SP_CHG
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,high_v,FREER 0 (115 kV),1.08477,1.05,,499.0,1.08499,pre_existing,False,False,P1,0.00273,99,False,False,SP_CHG
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,low_v,THREE RIVERS 0 (115 kV),0.89904,0.9,,517.0,0.89897,pre_existing,False,False,P1,0.00273,99,False,False,SP_CHG
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,low_v,SAN DIEGO 0 (115 kV),0.87992,0.9,,548.0,0.87985,pre_existing,False,False,P1,0.00273,99,False,False,SP_CHG
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,dev_v,THREE RIVERS 0 (115 kV),0.08607,0.08,,517.0,0.08614,pre_existing,False,False,P1,0.00273,99,False,False,SP_CHG
+B750,Open FREER 0 - SAN DIEGO 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.12523,0.08,,548.0,0.12544,pre_existing,False,False,P1,0.00273,99,False,False,SP_CHG
+B773,Open THREE RIVERS 0 - SAN DIEGO 0 ckt 1,high_v,FREER 0 (115 kV),1.05113,1.05,,499.0,1.05137,pre_existing,False,False,P1,-0.00273,99,False,False,SP_CHG
+B795,Open FALLS CITY 0 - PLEASANTON 0 ckt 1,high_v,FALLS CITY 0 (115 kV),1.0524,1.05,,1270.0,1.05205,pre_existing,False,False,P1,-0.00377,99,False,False,SP_CHG
+B798,Open ATASCOSA 0 - LYTLE 0 ckt 1,high_v,LYTLE 0 (115 kV),1.05522,1.05,,543.0,1.05514,pre_existing,False,False,P1,0.00019,99,False,False,SP_CHG
+B815,Open OILTON 1 - OILTON 0 ckt 1,high_v,OILTON 0 (500 kV),1.06631,1.05,,564.0,1.06622,pre_existing,False,False,P1,0.0102,99,False,False,SP_CHG
+B815,Open OILTON 1 - OILTON 0 ckt 1,dev_v,EAGLE PASS 1 (115 kV),0.08112,0.08,,384.0,,below_margin,False,False,P1,0.0102,4,True,True,SP_CHG
+B892,Open FORT WORTH 23 0 - FORT WORTH 24 0 ckt 1,high_v,FORT WORTH 24 0 (161 kV),1.07209,1.05,,662.0,1.07262,pre_existing,False,False,P1,0.00107,99,False,False,SP_CHG
+B973,Open MABANK 2 3 - MABANK 2 2 ckt 1,high_v,MABANK 2 2 (115 kV),1.05848,1.05,,625.0,1.05829,pre_existing,False,False,P1,0.0,99,False,False,SP_CHG
+B1008,Open TERRELL 1 1 - TERRELL 1 0 ckt 1,high_v,TERRELL 1 1 (115 kV),1.05999,1.05,,641.0,1.05982,pre_existing,False,False,P1,-0.00243,99,False,False,SP_CHG
+B1009,Open TERRELL 2 0 - TERRELL 1 0 ckt 1,high_v,TERRELL 1 0 (161 kV),1.05996,1.05,,640.0,1.0598,pre_existing,False,False,P1,0.00243,99,False,False,SP_CHG
+B1009,Open TERRELL 2 0 - TERRELL 1 0 ckt 1,high_v,TERRELL 1 1 (115 kV),1.05996,1.05,,641.0,1.0598,pre_existing,False,False,P1,0.00243,99,False,False,SP_CHG
+B1010,Open WILLS POINT 0 - TERRELL 1 1 ckt 1,high_v,TERRELL 1 1 (115 kV),1.07849,1.05,,641.0,1.07857,pre_existing,False,False,P1,-0.00243,99,False,False,SP_CHG
+B1272,Open GORDON 0 - DE LEON 0 ckt 1,high_v,DE LEON 0 (161 kV),1.05403,1.05,,828.0,1.05624,pre_existing,False,False,P1,-0.00484,99,False,False,SP_CHG
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,dev_v,TROY 0 (161 kV),0.08054,0.08,,593.0,0.08043,pre_existing,False,False,P1,0.00101,99,False,False,SP_CHG
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,dev_v,TEMPLE 2 0 (161 kV),0.09773,0.08,,842.0,0.0978,pre_existing,False,False,P1,0.00101,99,False,False,SP_CHG
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,dev_v,TEMPLE 1 1 (161 kV),0.10556,0.08,,844.0,0.10558,pre_existing,False,False,P1,0.00101,99,False,False,SP_CHG
+B1408,Open TEMPLE 1 1 - TEMPLE 1 0 ckt 1,dev_v,TEMPLE 3 0 (161 kV),0.09514,0.08,,1025.0,0.09509,pre_existing,False,False,P1,0.00101,99,False,False,SP_CHG
+B1413,Open TEMPLE 1 1 - TEMPLE 3 0 ckt 1,dev_v,TEMPLE 3 0 (161 kV),0.08368,0.08,,1025.0,0.0832,pre_existing,False,False,P1,-0.01069,99,False,False,SP_CHG
+B1516,Open BRIDGEPORT 1 - BRIDGEPORT 0 ckt 1,dev_v,BRIDGEPORT 1 (161 kV),0.09354,0.08,,926.0,0.09288,pre_existing,False,False,P1,0.00171,99,False,False,SP_CHG
+B1553,Open GRANBURY 2 1 - GRANBURY 2 0 ckt 1,dev_v,GRANBURY 2 1 (161 kV),0.08185,0.08,,966.0,0.08177,pre_existing,False,False,P1,-0.00271,99,False,False,SP_CHG
+B1581,Open COPPERAS COVE 1 - COPPERAS COVE 0 ckt 1,dev_v,COPPERAS COVE 1 (161 kV),0.10184,0.08,,1016.0,0.10185,pre_existing,False,False,P1,0.00497,99,False,False,SP_CHG
+B1590,Open CONVERSE 0 - UNIVERSAL CITY 0 ckt 1,high_v,CONVERSE 0 (115 kV),1.05786,1.05,,1050.0,1.05775,pre_existing,False,False,P1,-0.00187,99,False,False,SP_CHG
+B1630,Open SAN ANTONIO 40 0 - SAN ANTONIO 34 0 ckt 1,high_v,SAN ANTONIO 34 0 (115 kV),1.05718,1.05,,1403.0,1.05713,pre_existing,False,False,P1,-0.00138,99,False,False,SP_CHG
+B1663,Open AUSTIN 10 0 - AUSTIN 17 0 ckt 1,high_v,AUSTIN 10 0 (115 kV),1.06433,1.05,,1073.0,1.06388,pre_existing,False,False,P1,-0.00442,99,False,False,SP_CHG
+B1686,Open AUSTIN 37 0 - LEANDER 2 0 ckt 1,high_v,LEANDER 2 0 (115 kV),1.05477,1.05,,1256.0,1.05508,pre_existing,False,False,P1,-0.00261,99,False,False,SP_CHG
+B1775,Open BRENHAM 2 - BRENHAM 1 ckt 1,dev_v,BRENHAM 2 (115 kV),0.09133,0.08,,1113.0,0.09121,pre_existing,False,False,P1,-0.00683,99,False,False,SP_CHG
+B1799,Open LA GRANGE 2 - FAYETTEVILLE 0 ckt 1,dev_v,FAYETTEVILLE 0 (115 kV),0.08767,0.08,,1184.0,0.08726,pre_existing,False,False,P1,0.00578,99,False,False,SP_CHG
+B1815,Open CUERO 1 0 - GONZALES 0 ckt 1,high_v,GONZALES 0 (115 kV),1.05066,1.05,,1141.0,1.05011,pre_existing,False,False,P1,-0.00553,99,False,False,SP_CHG
+B1816,Open GONZALES 0 - NIXON 0 ckt 1,high_v,GONZALES 0 (115 kV),1.07388,1.05,,1141.0,1.07356,pre_existing,False,False,P1,-0.00553,99,False,False,SP_CHG
+B1824,Open HUTTO 0 - GEORGETOWN 1 0 ckt 1,high_v,GEORGETOWN 1 0 (115 kV),1.07266,1.05,,1405.0,1.07246,pre_existing,False,False,P1,-0.0031,99,False,False,SP_CHG
+B1934,Open SHINER 0 - SCHULENBURG 0 ckt 1,high_v,SCHULENBURG 0 (115 kV),1.05161,1.05,,1200.0,1.05074,pre_existing,False,False,P1,0.00794,99,False,False,SP_CHG
+B1948,Open WASHINGTON 0 - CHAPPELL HILL 0 ckt 1,high_v,WASHINGTON 0 (115 kV),1.05818,1.05,,1207.0,1.05713,pre_existing,False,False,P1,-0.00103,99,False,False,SP_CHG
+B1949,Open NAVASOTA 0 - WASHINGTON 0 ckt 1,high_v,WASHINGTON 0 (115 kV),1.06558,1.05,,1207.0,1.06473,pre_existing,False,False,P1,-0.00103,99,False,False,SP_CHG
+B1975,Open CUERO 2 1 - CUERO 1 0 ckt 1,high_v,GONZALES 0 (115 kV),1.07187,1.05,,1141.0,1.07133,pre_existing,False,False,P1,-0.00553,99,False,False,SP_CHG
+B1975,Open CUERO 2 1 - CUERO 1 0 ckt 1,high_v,CUERO 1 0 (115 kV),1.07996,1.05,,1314.0,1.07942,pre_existing,False,False,P1,-0.00553,99,False,False,SP_CHG
+B2036,Open LEANDER 2 0 - AUSTIN 33 0 ckt 1,high_v,LEANDER 2 0 (115 kV),1.06015,1.05,,1256.0,1.06057,pre_existing,False,False,P1,0.00492,99,False,False,SP_CHG
+B2105,Open KENEDY 1 - KENEDY 0 ckt 1,low_v,KENEDY 1 (115 kV),0.88771,0.9,,1313.0,0.88759,pre_existing,False,False,P1,-0.00329,99,False,False,SP_CHG
+B2105,Open KENEDY 1 - KENEDY 0 ckt 1,dev_v,KENEDY 1 (115 kV),0.11336,0.08,,1313.0,0.11329,pre_existing,False,False,P1,-0.00329,99,False,False,SP_CHG
+B2123,Open COMFORT 0 - BOERNE 2 1 ckt 1,dev_v,COMFORT 0 (115 kV),0.0893,0.08,,1377.0,0.08917,pre_existing,False,False,P1,-0.00031,99,False,False,SP_CHG
+B2242,Open NURSERY 2 - NURSERY 1 ckt 1,dev_v,NURSERY 2 (115 kV),0.08781,0.08,,1427.0,0.08822,pre_existing,False,False,P1,0.00122,99,False,False,SP_CHG
+B2587,Open CONROE 2 0 - CONROE 4 0 ckt 1,high_v,CONROE 1 0 (115 kV),1.05033,1.05,,1418.0,,below_margin,False,False,P1,0.00196,99,False,False,SP_CHG
+B2587,Open CONROE 2 0 - CONROE 4 0 ckt 1,high_v,CONROE 2 0 (115 kV),1.06567,1.05,,1707.0,1.06495,pre_existing,False,False,P1,0.00196,99,False,False,SP_CHG
+B2774,Open HOUSTON 30 0 - HOUSTON 54 0 ckt 1,high_v,HOUSTON 30 0 (115 kV),1.05652,1.05,,1643.0,1.05608,pre_existing,False,False,P1,0.0012,99,False,False,SP_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,BAY CITY 1 (115 kV),0.86727,0.9,,1669.0,0.86678,pre_existing,False,False,P1,-9e-05,99,False,False,SP_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,SWEENY 0 (115 kV),0.8582,0.9,,1709.0,0.85775,pre_existing,False,False,P1,-9e-05,99,False,False,SP_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,BRAZORIA 0 (115 kV),0.87766,0.9,,1833.0,0.87727,pre_existing,False,False,P1,-9e-05,99,False,False,SP_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,BAY CITY 1 (115 kV),0.15406,0.08,,1669.0,0.15441,pre_existing,False,False,P1,-9e-05,99,False,False,SP_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,SWEENY 0 (115 kV),0.14587,0.08,,1709.0,0.14618,pre_existing,False,False,P1,-9e-05,99,False,False,SP_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,BRAZORIA 0 (115 kV),0.11133,0.08,,1833.0,0.11159,pre_existing,False,False,P1,-9e-05,99,False,False,SP_CHG
+B2826,Open BAY CITY 1 - SWEENY 0 ckt 1,dev_v,SWEENY 0 (115 kV),0.0934,0.08,,1709.0,0.09343,pre_existing,False,False,P1,9e-05,99,False,False,SP_CHG
+B2843,Open GANADO 0 - EDNA 0 ckt 1,high_v,GANADO 0 (115 kV),1.06614,1.05,,1684.0,1.06559,pre_existing,False,False,P1,-0.00191,99,False,False,SP_CHG
+B2901,Open FREEPORT 1 2 - FREEPORT 1 1 ckt 1,dev_v,FREEPORT 3 0 (115 kV),0.08086,0.08,,1787.0,0.08093,pre_existing,False,False,P1,-6e-05,99,False,False,SP_CHG
+B2902,Open FREEPORT 1 2 - FREEPORT 3 0 ckt 1,dev_v,FREEPORT 3 0 (115 kV),0.08165,0.08,,1787.0,0.08172,pre_existing,False,False,P1,6e-05,99,False,False,SP_CHG
+B2998,Open MADISONVILLE 0 - CENTERVILLE 0 ckt 1,high_v,CENTERVILLE 0 (115 kV),1.06961,1.05,,1842.0,1.06938,pre_existing,False,False,P1,-0.00814,99,False,False,SP_CHG
+B3004,Open ARP 0 - TYLER 2 0 ckt 1,dev_v,ARP 0 (115 kV),0.08568,0.08,,1841.0,0.08576,pre_existing,False,False,P1,4e-05,99,False,False,SP_CHG
+B3010,Open POLLOK 0 - LUFKIN 3 1 ckt 1,dev_v,POLLOK 0 (115 kV),0.08301,0.08,,1976.0,0.08301,pre_existing,False,False,P1,0.00263,99,False,False,SP_CHG
+B3021,Open PALESTINE 2 0 - TENNESSEE COLONY 0 ckt 1,low_v,PALESTINE 2 0 (115 kV),0.89953,0.9,,1911.0,0.89929,pre_existing,False,False,P1,0.00036,99,False,False,SP_CHG
+B3038,Open TYLER 4 1 - TYLER 8 0 ckt 1,dev_v,TYLER 8 0 (115 kV),0.09082,0.08,,1891.0,0.09077,pre_existing,False,False,P1,-0.00143,99,False,False,SP_CHG
+B3047,Open GARRISON 0 - NACOGDOCHES 2 0 ckt 1,dev_v,NACOGDOCHES 2 0 (115 kV),0.0871,0.08,,1880.0,0.08925,pre_existing,False,False,P1,0.00562,99,False,False,SP_CHG
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,low_v,NACOGDOCHES 3 0 (115 kV),0.89802,0.9,,1902.0,0.89409,pre_existing,False,False,P1,-0.00844,99,False,False,SP_CHG
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,dev_v,GARRISON 0 (115 kV),0.09856,0.08,,1860.0,0.10154,pre_existing,False,False,P1,-0.00844,99,False,False,SP_CHG
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,dev_v,ETOILE 0 (115 kV),0.08295,0.08,,1861.0,0.0854,pre_existing,False,False,P1,-0.00844,99,False,False,SP_CHG
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,dev_v,NACOGDOCHES 2 0 (115 kV),0.09562,0.08,,1880.0,0.09838,pre_existing,False,False,P1,-0.00844,99,False,False,SP_CHG
+B3048,Open GARRISON 0 - HENDERSON 1 0 ckt 1,dev_v,NACOGDOCHES 3 0 (115 kV),0.08316,0.08,,1902.0,0.0856,pre_existing,False,False,P1,-0.00844,99,False,False,SP_CHG
+B3172,Open JACKSONVILLE 1 2 - JACKSONVILLE 1 1 ckt 1,low_v,JACKSONVILLE 1 2 (115 kV),0.88407,0.9,,1953.0,0.88268,pre_existing,False,False,P1,-0.00304,99,False,False,SP_CHG
+B3172,Open JACKSONVILLE 1 2 - JACKSONVILLE 1 1 ckt 1,low_v,JACKSONVILLE 2 0 (115 kV),0.89365,0.9,,1960.0,0.89228,pre_existing,False,False,P1,-0.00304,99,False,False,SP_CHG
+B3172,Open JACKSONVILLE 1 2 - JACKSONVILLE 1 1 ckt 1,dev_v,PALESTINE 1 0 (115 kV),0.08501,0.08,,1864.0,0.08572,pre_existing,False,False,P1,-0.00304,99,False,False,SP_CHG
+B3172,Open JACKSONVILLE 1 2 - JACKSONVILLE 1 1 ckt 1,dev_v,JACKSONVILLE 1 2 (115 kV),0.12895,0.08,,1953.0,0.12995,pre_existing,False,False,P1,-0.00304,99,False,False,SP_CHG
+B3172,Open JACKSONVILLE 1 2 - JACKSONVILLE 1 1 ckt 1,dev_v,JACKSONVILLE 2 0 (115 kV),0.10679,0.08,,1960.0,0.10758,pre_existing,False,False,P1,-0.00304,99,False,False,SP_CHG
+B3176,Open CROCKETT 0 - GRAPELAND 0 ckt 1,high_v,GRAPELAND 0 (115 kV),1.05201,1.05,,1990.0,1.05155,pre_existing,False,False,P1,-0.00582,99,False,False,SP_CHG
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,BUFFALO 0 (115 kV),0.89278,0.9,,1893.0,0.89081,pre_existing,False,False,P1,-0.00297,99,False,False,SP_CHG
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,low_v,TEAGUE 0 (115 kV),0.88469,0.9,,1971.0,0.8827,pre_existing,False,False,P1,-0.00297,99,False,False,SP_CHG
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,dev_v,BUFFALO 0 (115 kV),0.08893,0.08,,1893.0,0.09038,pre_existing,False,False,P1,-0.00297,99,False,False,SP_CHG
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,dev_v,OAKWOOD 0 (115 kV),0.08158,0.08,,1931.0,0.08286,pre_existing,False,False,P1,-0.00297,99,False,False,SP_CHG
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,dev_v,TEAGUE 0 (115 kV),0.09694,0.08,,1971.0,0.09856,pre_existing,False,False,P1,-0.00297,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 2 0 (161 kV),1.06291,1.05,,90.0,1.06552,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MEMPHIS 0 (161 kV),1.06372,1.05,,98.0,1.06652,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 2 0 (500 kV),1.08659,1.05,,101.0,1.08923,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 2 1 (161 kV),1.07838,1.05,,102.0,1.08113,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,CHILDRESS 0 (161 kV),1.05956,1.05,,104.0,1.06236,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 4 0 (500 kV),1.09327,1.05,,107.0,1.09599,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 4 1 (161 kV),1.08699,1.05,,108.0,1.08971,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,WHEELER 0 (161 kV),1.07559,1.05,,116.0,1.07831,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,SILVERTON 0 (161 kV),1.06302,1.05,,119.0,1.06578,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 3 0 (161 kV),1.07936,1.05,,131.0,1.08213,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,CROSBYTON 0 (161 kV),1.05106,1.05,,138.0,1.05341,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 6 0 (161 kV),1.06694,1.05,,142.0,1.06973,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,WHITE DEER 0 (161 kV),1.07942,1.05,,148.0,1.08219,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 5 0 (161 kV),1.08292,1.05,,183.0,1.08565,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 0 (500 kV),1.07563,1.05,,186.0,1.07844,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 1 (230 kV),1.07011,1.05,,187.0,1.07292,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 2 (161 kV),1.06569,1.05,,188.0,1.06833,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 1 0 (161 kV),1.07972,1.05,,213.0,1.08248,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MIAMI 0 (500 kV),1.08588,1.05,,217.0,1.08845,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MIAMI 1 (161 kV),1.07788,1.05,,218.0,1.08055,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 2 0 (161 kV),1.05375,1.05,,90.0,1.05631,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MEMPHIS 0 (161 kV),1.05655,1.05,,98.0,1.0593,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 2 0 (500 kV),1.08438,1.05,,101.0,1.08697,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 2 1 (161 kV),1.07259,1.05,,102.0,1.07529,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,CHILDRESS 0 (161 kV),1.05168,1.05,,104.0,1.05443,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 4 0 (500 kV),1.0719,1.05,,107.0,1.07454,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 4 1 (161 kV),1.07094,1.05,,108.0,1.07358,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,WHEELER 0 (161 kV),1.07247,1.05,,116.0,1.07515,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,SILVERTON 0 (161 kV),1.05469,1.05,,119.0,1.0574,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 3 0 (161 kV),1.07391,1.05,,131.0,1.07662,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 6 0 (161 kV),1.0604,1.05,,142.0,1.06313,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,WHITE DEER 0 (161 kV),1.07435,1.05,,148.0,1.07706,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 5 0 (161 kV),1.07232,1.05,,183.0,1.07499,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 0 (500 kV),1.05975,1.05,,186.0,1.06249,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 1 (230 kV),1.05562,1.05,,187.0,1.05836,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 2 (161 kV),1.0557,1.05,,188.0,1.05829,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 1 0 (161 kV),1.07439,1.05,,213.0,1.0771,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MIAMI 0 (500 kV),1.08501,1.05,,217.0,1.08754,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MIAMI 1 (161 kV),1.0758,1.05,,218.0,1.07843,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S29,Trip Capacitor SAN ANGELO 1 0 (80 Mvar),dev_v,SAN ANGELO 1 0 (115 kV),0.09848,0.08,,253.0,0.09696,pre_existing,False,False,P1,,5,True,True,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,EDINBURG 3 0 (115 kV),0.87479,0.9,,372.0,0.87533,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MCALLEN 2 0 (115 kV),0.87746,0.9,,376.0,0.87804,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,EDINBURG 2 0 (115 kV),0.8848,0.9,,382.0,0.88536,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MCALLEN 3 0 (115 kV),0.88885,0.9,,396.0,0.88945,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,HIDALGO 0 (115 kV),0.8876,0.9,,403.0,0.88813,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,SAN JUAN 0 (230 kV),0.89844,0.9,,410.0,0.89899,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,SAN JUAN 1 (115 kV),0.89203,0.9,,411.0,0.89262,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,LA JOYA 0 (115 kV),0.89955,0.9,,417.0,,below_margin,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,WESLACO 0 (115 kV),0.88944,0.9,,435.0,0.89003,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,ELSA 0 (115 kV),0.88846,0.9,,437.0,0.88898,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MISSION 3 0 (115 kV),0.88567,0.9,,448.0,0.88622,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,PHARR 0 (115 kV),0.89707,0.9,,457.0,0.89768,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,EDINBURG 1 0 (115 kV),0.88456,0.9,,472.0,0.88509,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,DONNA 0 (115 kV),0.88691,0.9,,476.0,0.8875,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MCALLEN 1 0 (115 kV),0.88443,0.9,,491.0,0.885,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,RIO GRANDE CITY 0 (115 kV),0.88797,0.9,,497.0,0.88845,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,PENITAS 0 (115 kV),0.89329,0.9,,523.0,0.89387,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),low_v,MISSION 2 0 (115 kV),0.8811,0.9,,526.0,0.88167,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,EDINBURG 3 0 (115 kV),0.1052,0.08,,372.0,0.10469,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MCALLEN 2 0 (115 kV),0.10723,0.08,,376.0,0.1067,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,EDINBURG 2 0 (115 kV),0.10298,0.08,,382.0,0.10247,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MCALLEN 3 0 (115 kV),0.10662,0.08,,396.0,0.10608,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,HIDALGO 0 (115 kV),0.09752,0.08,,403.0,0.09704,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MISSION 4 1 (115 kV),0.1064,0.08,,409.0,0.10596,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,SAN JUAN 1 (115 kV),0.10228,0.08,,411.0,0.10175,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,LA JOYA 0 (115 kV),0.08961,0.08,,417.0,0.08916,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,WESLACO 0 (115 kV),0.10527,0.08,,435.0,0.10473,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,ELSA 0 (115 kV),0.09761,0.08,,437.0,0.09711,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MISSION 3 0 (115 kV),0.10956,0.08,,448.0,0.10908,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,PHARR 0 (115 kV),0.10571,0.08,,457.0,0.10518,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,EDINBURG 1 0 (115 kV),0.10308,0.08,,472.0,0.10257,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,DONNA 0 (115 kV),0.10441,0.08,,476.0,0.10388,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MCALLEN 1 0 (115 kV),0.108,0.08,,491.0,0.10749,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,RIO GRANDE CITY 0 (115 kV),0.09234,0.08,,497.0,0.09186,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,PENITAS 0 (115 kV),0.09213,0.08,,523.0,0.09166,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,SULLIVAN CITY 0 (115 kV),0.08836,0.08,,524.0,0.08791,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S46,Trip Capacitor MISSION 4 1 (380 Mvar),dev_v,MISSION 2 0 (115 kV),0.1097,0.08,,526.0,0.10919,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,MCALLEN 2 0 (115 kV),0.88319,0.9,,376.0,0.88332,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,MCALLEN 3 0 (115 kV),0.8777,0.9,,396.0,0.87784,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,HIDALGO 0 (115 kV),0.89919,0.9,,403.0,0.8993,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,SAN JUAN 1 (115 kV),0.89093,0.9,,411.0,0.89107,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,WESLACO 0 (115 kV),0.89403,0.9,,435.0,0.89415,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,PHARR 0 (115 kV),0.87837,0.9,,457.0,0.87851,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),low_v,DONNA 0 (115 kV),0.88954,0.9,,476.0,0.88966,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,MCALLEN 2 0 (115 kV),0.10139,0.08,,376.0,0.10133,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,EDINBURG 2 0 (115 kV),0.08688,0.08,,382.0,0.08682,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,MCALLEN 3 0 (115 kV),0.11782,0.08,,396.0,0.11775,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,HIDALGO 0 (115 kV),0.08574,0.08,,403.0,0.08568,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,SAN JUAN 1 (115 kV),0.10338,0.08,,411.0,0.10331,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,WESLACO 0 (115 kV),0.10065,0.08,,435.0,0.10058,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,ELSA 0 (115 kV),0.08226,0.08,,437.0,0.08221,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,PHARR 0 (115 kV),0.12435,0.08,,457.0,0.12428,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,DONNA 0 (115 kV),0.10176,0.08,,476.0,0.10169,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,MCALLEN 1 0 (115 kV),0.08846,0.08,,491.0,0.0884,pre_existing,False,False,P1,,99,False,False,SP_CHG
+S50,Trip Capacitor PHARR 0 (283 Mvar),dev_v,MISSION 2 0 (115 kV),0.0814,0.08,,526.0,0.08134,pre_existing,False,False,P1,,99,False,False,SP_CHG
+BASE,System intact (P0),low_v,DEL RIO 1 (115 kV),0.94683,0.95,,274.0,,below_margin,False,False,P0,,3,True,True,LL_DIS
+B16,Open FORT DAVIS 0 - VAN HORN 0 ckt 1,high_v,PRESIDIO 2 0 (115 kV),1.07338,1.05,,1.0,1.07831,pre_existing,False,False,P1,0.00036,99,False,False,LL_DIS
+B16,Open FORT DAVIS 0 - VAN HORN 0 ckt 1,high_v,VAN HORN 0 (115 kV),1.08761,1.05,,6.0,1.09264,pre_existing,False,False,P1,0.00036,5,True,True,LL_DIS
+B16,Open FORT DAVIS 0 - VAN HORN 0 ckt 1,high_v,PRESIDIO 1 0 (115 kV),1.07424,1.05,,9.0,1.07906,pre_existing,False,False,P1,0.00036,5,True,True,LL_DIS
+B16,Open FORT DAVIS 0 - VAN HORN 0 ckt 1,high_v,MARFA 0 (115 kV),1.0839,1.05,,14.0,1.08887,pre_existing,False,False,P1,0.00036,99,False,False,LL_DIS
+B22,Open PRESIDIO 1 0 - ALPINE 0 ckt 1,high_v,PRESIDIO 2 0 (115 kV),1.05634,1.05,,1.0,1.05725,pre_existing,False,False,P1,0.00036,99,False,False,LL_DIS
+B22,Open PRESIDIO 1 0 - ALPINE 0 ckt 1,high_v,VAN HORN 0 (115 kV),1.05111,1.05,,6.0,1.05198,pre_existing,False,False,P1,0.00036,5,True,True,LL_DIS
+B22,Open PRESIDIO 1 0 - ALPINE 0 ckt 1,high_v,PRESIDIO 1 0 (115 kV),1.0611,1.05,,9.0,1.06201,pre_existing,False,False,P1,0.00036,5,True,True,LL_DIS
+B22,Open PRESIDIO 1 0 - ALPINE 0 ckt 1,high_v,MARFA 0 (115 kV),1.06058,1.05,,14.0,1.06148,pre_existing,False,False,P1,0.00036,99,False,False,LL_DIS
+B25,Open MONAHANS 2 0 - FORT DAVIS 0 ckt 1,high_v,PRESIDIO 2 0 (115 kV),1.07535,1.05,,1.0,1.08086,pre_existing,False,False,P1,0.00036,99,False,False,LL_DIS
+B25,Open MONAHANS 2 0 - FORT DAVIS 0 ckt 1,high_v,VAN HORN 0 (115 kV),1.09367,1.05,,6.0,1.09939,pre_existing,False,False,P1,0.00036,5,True,True,LL_DIS
+B25,Open MONAHANS 2 0 - FORT DAVIS 0 ckt 1,high_v,PRESIDIO 1 0 (115 kV),1.07627,1.05,,9.0,1.08162,pre_existing,False,False,P1,0.00036,5,True,True,LL_DIS
+B25,Open MONAHANS 2 0 - FORT DAVIS 0 ckt 1,high_v,MARFA 0 (115 kV),1.08749,1.05,,14.0,1.09307,pre_existing,False,False,P1,0.00036,99,False,False,LL_DIS
+B25,Open MONAHANS 2 0 - FORT DAVIS 0 ckt 1,high_v,FORT DAVIS 0 (115 kV),1.09187,1.05,,30.0,1.09768,pre_existing,False,False,P1,0.00036,4,True,True,LL_DIS
+B30,Open GARDEN CITY 0 - BIG SPRING 4 0 ckt 1,high_v,GARDEN CITY 0 (115 kV),1.10408,1.05,,15.0,1.11235,pre_existing,False,False,P1,0.02261,99,False,False,LL_DIS
+B30,Open GARDEN CITY 0 - BIG SPRING 4 0 ckt 1,high_v,MIDLAND 1 0 (115 kV),1.05102,1.05,,67.0,1.05887,pre_existing,False,False,P1,0.02261,5,True,True,LL_DIS
+B31,Open MIDLAND 1 0 - GARDEN CITY 0 ckt 1,high_v,GARDEN CITY 0 (115 kV),1.05668,1.05,,15.0,1.06212,pre_existing,False,False,P1,0.02261,99,False,False,LL_DIS
+B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,dev_v,ODESSA 6 0 (115 kV),0.0894,0.08,,23.0,,new,False,True,P1,-0.01305,5,True,True,LL_DIS
+B52,Open MIDLAND 2 0 - MIDLAND 5 0 ckt 1,high_v,MIDLAND 2 0 (115 kV),1.06181,1.05,,26.0,1.06839,pre_existing,False,False,P1,-0.01504,4,True,True,LL_DIS
+B55,Open MIDLAND 3 0 - LENORAH 0 ckt 1,low_v,MIDLAND 3 0 (115 kV),0.89881,0.9,,28.0,,below_margin,False,False,P1,0.0256,4,True,True,LL_DIS
+B55,Open MIDLAND 3 0 - LENORAH 0 ckt 1,dev_v,MIDLAND 3 0 (115 kV),0.08094,0.08,,28.0,,below_margin,False,False,P1,0.0256,4,True,True,LL_DIS
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,122.54633,110.0,115.0,,,new,True,False,P1,0.38965,0,True,True,LL_DIS
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,low_v,SANDERSON 0 (115 kV),0.87375,0.9,,11.0,,new,True,False,P1,0.14008,4,True,True,LL_DIS
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.0918,0.08,,11.0,,new,False,True,P1,0.14008,4,True,True,LL_DIS
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,MARFA 0 (115 kV),1.05129,1.05,,14.0,1.0599,pre_existing,False,False,P1,0.0,99,False,False,LL_DIS
+B93,Open LENORAH 0 - BIG SPRING 3 0 ckt 1,thermal,BIG SPRING 7 0 - BIG SPRING 5 0 ckt 1,137.13612,110.0,13.0,,124.5478,worsened,True,False,P1,0.02279,5,False,False,LL_DIS
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,diverged,,,,,,,new_collapse,True,False,P1,-0.35324,1,True,True,LL_DIS
+B116,Open ODESSA 1 10 - ODESSA 1 0 ckt 1,thermal,MONAHANS 1 0 - ODESSA 4 0 ckt 1,116.58487,110.0,34.0,,,new,True,False,P1,0.12187,2,True,True,LL_DIS
+B119,Open ODESSA 1 10 - STERLING CITY 1 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,147.17944,110.0,115.0,,,new,True,False,P1,0.53611,0,True,True,LL_DIS
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,PANHANDLE 2 0 (500 kV),1.05657,1.05,,101.0,1.06277,pre_existing,False,False,P1,0.02462,99,False,False,LL_DIS
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,MIAMI 0 (500 kV),1.05681,1.05,,217.0,1.0628,pre_existing,False,False,P1,0.02462,99,False,False,LL_DIS
+B292,Open LUEDERS 0 - HASKELL 1 ckt 1,high_v,HASKELL 2 (115 kV),1.05802,1.05,,222.0,1.06132,pre_existing,False,False,P1,0.00766,99,False,False,LL_DIS
+B310,Open SANTA ANNA 0 - COLEMAN 0 ckt 1,high_v,SANTA ANNA 0 (115 kV),1.05965,1.05,,366.0,1.10121,pre_existing,False,False,P1,0.00772,99,False,False,LL_DIS
+B310,Open SANTA ANNA 0 - COLEMAN 0 ckt 1,dev_v,SANTA ANNA 0 (115 kV),0.08273,0.08,,366.0,0.10055,pre_existing,False,False,P1,0.00772,99,False,False,LL_DIS
+B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,112.09282,110.0,434.0,,114.28032,pre_existing,False,False,P1,-0.00311,3,False,False,LL_DIS
+B337,Open ANSON 0 - LUEDERS 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,114.45284,110.0,434.0,,114.0613,pre_existing,False,False,P1,0.00386,3,False,False,LL_DIS
+B341,Open ANSON 0 - STAMFORD 0 ckt 1,high_v,STAMFORD 0 (115 kV),1.07287,1.05,,246.0,1.08065,pre_existing,False,False,P1,-0.00483,99,False,False,LL_DIS
+B368,Open ROSCOE 2 1 - HERMLEIGH 2 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,117.41939,110.0,363.0,,113.86535,worsened,True,False,P1,0.00533,4,False,False,LL_DIS
+B376,Open SILVER 0 - ROSCOE 5 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,116.82064,110.0,115.0,,,new,True,False,P1,0.36771,0,True,True,LL_DIS
+B377,Open SILVER 0 - STERLING CITY 1 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,114.67517,110.0,115.0,,,new,True,False,P1,0.36851,0,True,True,LL_DIS
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,116.31466,110.0,363.0,,113.2265,worsened,True,False,P1,0.00499,4,False,False,LL_DIS
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,119.35619,110.0,434.0,,118.91245,pre_existing,False,False,P1,0.0039,3,False,False,LL_DIS
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,high_v,ROSCOE 5 1 (115 kV),1.06006,1.05,,270.0,1.06998,pre_existing,False,False,P1,0.01443,4,True,True,LL_DIS
+B383,Open ROSCOE 5 0 - HERMLEIGH 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,113.25981,110.0,434.0,,114.42811,pre_existing,False,False,P1,0.00079,3,False,False,LL_DIS
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,thermal,ODESSA 1 10 - ODESSA 1 0 ckt 1,116.13759,110.0,115.0,,,new,True,False,P1,0.37543,0,True,True,LL_DIS
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,EAGLE PASS 1 (115 kV),1.05354,1.05,,384.0,,below_margin,False,False,P1,-0.12339,4,True,True,LL_DIS
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.09427,0.08,,274.0,,new,False,True,P1,-0.12339,3,True,True,LL_DIS
+B400,Open STERLING CITY 1 0 - WINGATE 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,110.75795,110.0,434.0,,,new,True,False,P1,0.01684,3,False,False,LL_DIS
+B401,Open MERKEL 1 0 - WINGATE 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,111.06815,110.0,434.0,,,new,True,False,P1,0.01252,3,False,False,LL_DIS
+B424,Open UVALDE 0 - BRACKETTVILLE 2 0 ckt 1,low_v,UVALDE 0 (115 kV),0.86488,0.9,,346.0,0.8651,pre_existing,False,False,P1,-0.00383,99,False,False,LL_DIS
+B424,Open UVALDE 0 - BRACKETTVILLE 2 0 ckt 1,dev_v,UVALDE 0 (115 kV),0.12257,0.08,,346.0,0.12164,pre_existing,False,False,P1,-0.00383,99,False,False,LL_DIS
+B430,Open HERMLEIGH 1 - HERMLEIGH 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,111.27753,110.0,363.0,,,new,True,False,P1,0.00315,4,False,False,LL_DIS
+B432,Open HERMLEIGH 0 - SNYDER 2 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,111.55429,110.0,363.0,,110.24598,pre_existing,False,False,P1,0.00318,4,False,False,LL_DIS
+B433,Open HERMLEIGH 2 - HERMLEIGH 1 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,117.36731,110.0,363.0,,113.80364,worsened,True,False,P1,0.00533,4,False,False,LL_DIS
+B457,Open DYESS AFB 0 - HAWLEY 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,124.2312,110.0,434.0,,123.50738,pre_existing,False,False,P1,0.0047,3,False,False,LL_DIS
+B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,118.92948,110.0,457.0,,114.07687,worsened,True,False,P1,0.00943,99,False,False,LL_DIS
+B464,Open MARBLE FALLS 3 0 - BUCHANAN DAM 1 0 ckt 1,thermal,BURNET 1 - BUCHANAN DAM 2 0 ckt 1,139.15418,110.0,460.0,,126.16598,worsened,True,False,P1,-0.02633,99,False,False,LL_DIS
+B470,Open SYNDER 0 - ROTAN 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,112.97779,110.0,363.0,,110.89651,worsened,True,False,P1,0.00387,4,False,False,LL_DIS
+B494,Open RIO GRANDE CITY 0 - EDINBURG 3 0 ckt 1,high_v,FALFURRIAS 0 (115 kV),1.05705,1.05,,493.0,1.05013,pre_existing,False,False,P1,-0.00029,99,False,False,LL_DIS
+B494,Open RIO GRANDE CITY 0 - EDINBURG 3 0 ckt 1,high_v,RIO GRANDE CITY 0 (115 kV),1.08288,1.05,,497.0,1.0754,pre_existing,False,False,P1,-0.00029,99,False,False,LL_DIS
+B536,Open MERCEDES 0 - SANTA MARIA 0 ckt 1,high_v,SANTA MARIA 0 (115 kV),1.06296,1.05,,490.0,1.06187,pre_existing,False,False,P1,-0.0005,99,False,False,LL_DIS
+B578,Open ODEM 0 - SINTON 0 ckt 1,high_v,SINTON 0 (115 kV),1.05811,1.05,,406.0,1.05701,pre_existing,False,False,P1,-0.00164,99,False,False,LL_DIS
+B619,Open ALICE 0 - BISHOP 0 ckt 1,high_v,ALICE 0 (115 kV),1.11627,1.05,,496.0,,new,True,False,P1,0.00074,99,False,False,LL_DIS
+B619,Open ALICE 0 - BISHOP 0 ckt 1,high_v,ORANGE GROVE 0 (115 kV),1.0526,1.05,,513.0,,below_margin,False,False,P1,0.00074,99,False,False,LL_DIS
+B619,Open ALICE 0 - BISHOP 0 ckt 1,dev_v,ALICE 0 (115 kV),0.08352,0.08,,496.0,0.09543,pre_existing,False,False,P1,0.00074,99,False,False,LL_DIS
+B711,Open LAREDO 2 0 - LAREDO 3 0 ckt 1,high_v,LAREDO 2 0 (115 kV),1.05713,1.05,,544.0,1.05453,pre_existing,False,False,P1,-0.00278,99,False,False,LL_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,PREMONT 0 (115 kV),0.87047,0.9,,498.0,0.8256,pre_existing,False,False,P1,-0.00278,99,False,False,LL_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,FREER 0 (115 kV),0.87993,0.9,,499.0,0.83563,pre_existing,False,False,P1,-0.00278,99,False,False,LL_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,SAN DIEGO 0 (115 kV),0.88757,0.9,,548.0,0.84386,pre_existing,False,False,P1,-0.00278,99,False,False,LL_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,PREMONT 0 (115 kV),0.14321,0.08,,498.0,0.1815,pre_existing,False,False,P1,-0.00278,99,False,False,LL_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,FREER 0 (115 kV),0.12261,0.08,,499.0,0.15783,pre_existing,False,False,P1,-0.00278,99,False,False,LL_DIS
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.11129,0.08,,548.0,0.14323,pre_existing,False,False,P1,-0.00278,99,False,False,LL_DIS
+B761,Open DEVINE 0 - PEARSALL 1 ckt 1,dev_v,DEVINE 0 (115 kV),0.08598,0.08,,1404.0,0.08597,pre_existing,False,False,P1,0.00154,99,False,False,LL_DIS
+B768,Open SARITA 1 1 - SARITA 2 0 ckt 1,thermal,ARMSTRONG 1 1 - ARMSTRONG 1 0 ckt 1,110.04896,110.0,775.0,,110.02634,pre_existing,False,False,P1,-0.00035,99,False,False,LL_DIS
+B768,Open SARITA 1 1 - SARITA 2 0 ckt 1,thermal,ARMSTRONG 1 1 - ARMSTRONG 1 0 ckt 2,110.04896,110.0,776.0,,110.02634,pre_existing,False,False,P1,-0.00035,99,False,False,LL_DIS
+B798,Open ATASCOSA 0 - LYTLE 0 ckt 1,high_v,LYTLE 0 (115 kV),1.0594,1.05,,543.0,1.05932,pre_existing,False,False,P1,0.00014,99,False,False,LL_DIS
+B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,dev_v,FREER 0 (115 kV),0.08984,0.08,,499.0,,not_comparable,False,False,P1,-0.00278,99,False,False,LL_DIS
+B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.09087,0.08,,548.0,,not_comparable,False,False,P1,-0.00278,99,False,False,LL_DIS
+B815,Open OILTON 1 - OILTON 0 ckt 1,high_v,OILTON 0 (500 kV),1.06923,1.05,,564.0,1.06912,pre_existing,False,False,P1,0.00973,99,False,False,LL_DIS
+B1775,Open BRENHAM 2 - BRENHAM 1 ckt 1,dev_v,BRENHAM 2 (115 kV),0.09292,0.08,,1113.0,0.09277,pre_existing,False,False,P1,-0.00738,99,False,False,LL_DIS
+B1813,Open WIMBERLEY 0 - AUSTIN 39 0 ckt 1,high_v,WIMBERLEY 0 (115 kV),1.07931,1.05,,1140.0,1.07932,pre_existing,False,False,P1,-0.00385,99,False,False,LL_DIS
+B1813,Open WIMBERLEY 0 - AUSTIN 39 0 ckt 1,high_v,CANYON LAKE 0 (115 kV),1.05262,1.05,,1300.0,1.05264,pre_existing,False,False,P1,-0.00385,99,False,False,LL_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,BAY CITY 1 (115 kV),0.82344,0.9,,1669.0,0.82352,pre_existing,False,False,P1,0.00056,99,False,False,LL_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,SWEENY 0 (115 kV),0.84483,0.9,,1709.0,0.84491,pre_existing,False,False,P1,0.00056,99,False,False,LL_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,BRAZORIA 0 (115 kV),0.88345,0.9,,1833.0,0.88353,pre_existing,False,False,P1,0.00056,99,False,False,LL_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,BAY CITY 1 (115 kV),0.18849,0.08,,1669.0,0.18828,pre_existing,False,False,P1,0.00056,99,False,False,LL_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,SWEENY 0 (115 kV),0.15882,0.08,,1709.0,0.15864,pre_existing,False,False,P1,0.00056,99,False,False,LL_DIS
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,BRAZORIA 0 (115 kV),0.11269,0.08,,1833.0,0.11257,pre_existing,False,False,P1,0.00056,99,False,False,LL_DIS
+B3012,Open FLINT 0 - TYLER 7 1 ckt 1,high_v,FLINT 0 (115 kV),1.09954,1.05,,1845.0,1.10016,pre_existing,False,False,P1,0.00116,99,False,False,LL_DIS
+B3012,Open FLINT 0 - TYLER 7 1 ckt 1,high_v,BULLARD 0 (115 kV),1.0687,1.05,,1846.0,1.06929,pre_existing,False,False,P1,0.00116,99,False,False,LL_DIS
+B3012,Open FLINT 0 - TYLER 7 1 ckt 1,dev_v,FLINT 0 (115 kV),0.08358,0.08,,1845.0,0.08389,pre_existing,False,False,P1,0.00116,99,False,False,LL_DIS
+B3049,Open ETOILE 0 - ZAVALLA 0 ckt 1,high_v,ETOILE 0 (115 kV),1.0542,1.05,,1861.0,1.05414,pre_existing,False,False,P1,0.00293,99,False,False,LL_DIS
+B3074,Open NACOGDOCHES 2 0 - NACOGDOCHES 3 0 ckt 1,high_v,GARRISON 0 (115 kV),1.05055,1.05,,1860.0,1.05039,pre_existing,False,False,P1,0.00583,99,False,False,LL_DIS
+B3074,Open NACOGDOCHES 2 0 - NACOGDOCHES 3 0 ckt 1,high_v,NACOGDOCHES 2 0 (115 kV),1.06736,1.05,,1880.0,1.0672,pre_existing,False,False,P1,0.00583,99,False,False,LL_DIS
+B3151,Open EDGEWOOD 0 - POINT 0 ckt 1,high_v,POINT 0 (115 kV),1.05117,1.05,,1949.0,1.05134,pre_existing,False,False,P1,-0.00138,99,False,False,LL_DIS
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,dev_v,TEAGUE 0 (115 kV),0.08052,0.08,,1971.0,0.08119,pre_existing,False,False,P1,-0.00315,99,False,False,LL_DIS
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,MARFA 0 (115 kV),1.05129,1.05,,14.0,1.0599,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 2 0 (161 kV),1.06059,1.05,,90.0,1.07054,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MEMPHIS 0 (161 kV),1.07444,1.05,,98.0,1.08486,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 2 0 (500 kV),1.09154,1.05,,101.0,1.10127,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 2 1 (161 kV),1.08377,1.05,,102.0,1.09392,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,CHILDRESS 0 (161 kV),1.06968,1.05,,104.0,1.08014,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 4 0 (500 kV),1.09639,1.05,,107.0,1.10649,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 4 1 (161 kV),1.09071,1.05,,108.0,1.1008,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,WHEELER 0 (161 kV),1.08189,1.05,,116.0,1.09191,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,SILVERTON 0 (161 kV),1.0695,1.05,,119.0,1.07987,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 3 0 (161 kV),1.08492,1.05,,131.0,1.09512,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 6 0 (161 kV),1.07698,1.05,,142.0,1.08731,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,WHITE DEER 0 (161 kV),1.08511,1.05,,148.0,1.0953,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 5 0 (161 kV),1.08752,1.05,,183.0,1.09764,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 0 (500 kV),1.07477,1.05,,186.0,1.08546,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 1 (230 kV),1.06838,1.05,,187.0,1.07911,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 2 (161 kV),1.06299,1.05,,188.0,1.07305,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 1 0 (161 kV),1.08531,1.05,,213.0,1.09549,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MIAMI 0 (500 kV),1.09061,1.05,,217.0,1.10008,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MIAMI 1 (161 kV),1.08305,1.05,,218.0,1.09288,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 2 0 (161 kV),1.05137,1.05,,90.0,1.06138,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MEMPHIS 0 (161 kV),1.06726,1.05,,98.0,1.07771,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 2 0 (500 kV),1.08928,1.05,,101.0,1.09905,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 2 1 (161 kV),1.07794,1.05,,102.0,1.0881,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,CHILDRESS 0 (161 kV),1.0618,1.05,,104.0,1.07231,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 4 0 (500 kV),1.07489,1.05,,107.0,1.08487,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 4 1 (161 kV),1.07456,1.05,,108.0,1.08457,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,WHEELER 0 (161 kV),1.07874,1.05,,116.0,1.08878,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,SILVERTON 0 (161 kV),1.06115,1.05,,119.0,1.07157,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 3 0 (161 kV),1.07941,1.05,,131.0,1.08962,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 6 0 (161 kV),1.07041,1.05,,142.0,1.08076,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,WHITE DEER 0 (161 kV),1.07999,1.05,,148.0,1.09019,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 5 0 (161 kV),1.07685,1.05,,183.0,1.08694,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 0 (500 kV),1.05872,1.05,,186.0,1.06941,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 1 (230 kV),1.05372,1.05,,187.0,1.06447,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 2 (161 kV),1.05293,1.05,,188.0,1.06305,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 1 0 (161 kV),1.07993,1.05,,213.0,1.09013,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MIAMI 0 (500 kV),1.0897,1.05,,217.0,1.09921,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MIAMI 1 (161 kV),1.08093,1.05,,218.0,1.09079,pre_existing,False,False,P1,,99,False,False,LL_DIS
+S29,Trip Capacitor SAN ANGELO 1 0 (80 Mvar),low_v,SAN ANGELO 1 0 (115 kV),0.89648,0.9,,253.0,,below_margin,False,False,P1,,5,True,True,LL_DIS
+S29,Trip Capacitor SAN ANGELO 1 0 (80 Mvar),dev_v,SAN ANGELO 1 0 (115 kV),0.10104,0.08,,253.0,0.09306,pre_existing,False,False,P1,,5,True,True,LL_DIS
+S29,Trip Capacitor SAN ANGELO 1 0 (80 Mvar),dev_v,MILES 0 (115 kV),0.08102,0.08,,295.0,,below_margin,False,False,P1,,99,False,False,LL_DIS
+B16,Open FORT DAVIS 0 - VAN HORN 0 ckt 1,high_v,PRESIDIO 2 0 (115 kV),1.07693,1.05,,1.0,1.07831,pre_existing,False,False,P1,0.00036,99,False,False,LL_CHG
+B16,Open FORT DAVIS 0 - VAN HORN 0 ckt 1,high_v,VAN HORN 0 (115 kV),1.09123,1.05,,6.0,1.09264,pre_existing,False,False,P1,0.00036,5,True,True,LL_CHG
+B16,Open FORT DAVIS 0 - VAN HORN 0 ckt 1,high_v,PRESIDIO 1 0 (115 kV),1.0777,1.05,,9.0,1.07906,pre_existing,False,False,P1,0.00036,5,True,True,LL_CHG
+B16,Open FORT DAVIS 0 - VAN HORN 0 ckt 1,high_v,MARFA 0 (115 kV),1.08747,1.05,,14.0,1.08887,pre_existing,False,False,P1,0.00036,99,False,False,LL_CHG
+B22,Open PRESIDIO 1 0 - ALPINE 0 ckt 1,high_v,PRESIDIO 2 0 (115 kV),1.05741,1.05,,1.0,1.05725,pre_existing,False,False,P1,0.00036,99,False,False,LL_CHG
+B22,Open PRESIDIO 1 0 - ALPINE 0 ckt 1,high_v,VAN HORN 0 (115 kV),1.05214,1.05,,6.0,1.05198,pre_existing,False,False,P1,0.00036,5,True,True,LL_CHG
+B22,Open PRESIDIO 1 0 - ALPINE 0 ckt 1,high_v,PRESIDIO 1 0 (115 kV),1.06216,1.05,,9.0,1.06201,pre_existing,False,False,P1,0.00036,5,True,True,LL_CHG
+B22,Open PRESIDIO 1 0 - ALPINE 0 ckt 1,high_v,MARFA 0 (115 kV),1.06164,1.05,,14.0,1.06148,pre_existing,False,False,P1,0.00036,99,False,False,LL_CHG
+B25,Open MONAHANS 2 0 - FORT DAVIS 0 ckt 1,high_v,PRESIDIO 2 0 (115 kV),1.07927,1.05,,1.0,1.08086,pre_existing,False,False,P1,0.00036,99,False,False,LL_CHG
+B25,Open MONAHANS 2 0 - FORT DAVIS 0 ckt 1,high_v,VAN HORN 0 (115 kV),1.09774,1.05,,6.0,1.09939,pre_existing,False,False,P1,0.00036,5,True,True,LL_CHG
+B25,Open MONAHANS 2 0 - FORT DAVIS 0 ckt 1,high_v,PRESIDIO 1 0 (115 kV),1.08007,1.05,,9.0,1.08162,pre_existing,False,False,P1,0.00036,5,True,True,LL_CHG
+B25,Open MONAHANS 2 0 - FORT DAVIS 0 ckt 1,high_v,MARFA 0 (115 kV),1.09146,1.05,,14.0,1.09307,pre_existing,False,False,P1,0.00036,99,False,False,LL_CHG
+B25,Open MONAHANS 2 0 - FORT DAVIS 0 ckt 1,high_v,FORT DAVIS 0 (115 kV),1.096,1.05,,30.0,1.09768,pre_existing,False,False,P1,0.00036,4,True,True,LL_CHG
+B30,Open GARDEN CITY 0 - BIG SPRING 4 0 ckt 1,high_v,GARDEN CITY 0 (115 kV),1.10803,1.05,,15.0,1.11235,pre_existing,False,False,P1,0.02262,99,False,False,LL_CHG
+B30,Open GARDEN CITY 0 - BIG SPRING 4 0 ckt 1,high_v,MIDLAND 1 0 (115 kV),1.05476,1.05,,67.0,1.05887,pre_existing,False,False,P1,0.02262,5,True,True,LL_CHG
+B30,Open GARDEN CITY 0 - BIG SPRING 4 0 ckt 1,dev_v,GARDEN CITY 0 (115 kV),0.08132,0.08,,15.0,0.08494,pre_existing,False,False,P1,0.02262,99,False,False,LL_CHG
+B31,Open MIDLAND 1 0 - GARDEN CITY 0 ckt 1,high_v,GARDEN CITY 0 (115 kV),1.06034,1.05,,15.0,1.06212,pre_existing,False,False,P1,0.02262,99,False,False,LL_CHG
+B50,Open ODESSA 6 0 - GOLDSMITH 0 ckt 1,dev_v,ODESSA 6 0 (115 kV),0.08123,0.08,,23.0,,below_margin,False,False,P1,-0.01305,5,True,True,LL_CHG
+B52,Open MIDLAND 2 0 - MIDLAND 5 0 ckt 1,high_v,MIDLAND 2 0 (115 kV),1.06666,1.05,,26.0,1.06839,pre_existing,False,False,P1,-0.01503,4,True,True,LL_CHG
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,PRESIDIO 1 0 (115 kV),1.05322,1.05,,9.0,1.05889,pre_existing,False,False,P1,0.0,5,True,True,LL_CHG
+B67,Open FORT STOCKTON 1 1 - FORT STOCKTON 1 0 ckt 1,high_v,MARFA 0 (115 kV),1.05457,1.05,,14.0,1.0599,pre_existing,False,False,P1,0.0,99,False,False,LL_CHG
+B78,Open SHEFFIELD 0 - OZONA 0 ckt 1,high_v,OZONA 0 (115 kV),1.06572,1.05,,45.0,1.0718,pre_existing,False,False,P1,0.027,99,False,False,LL_CHG
+B93,Open LENORAH 0 - BIG SPRING 3 0 ckt 1,thermal,BIG SPRING 7 0 - BIG SPRING 5 0 ckt 1,128.81393,110.0,13.0,,124.5478,worsened,True,False,P1,0.0228,5,False,False,LL_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.88911,0.9,,274.0,,new,True,False,P1,-0.35323,3,True,True,LL_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.09038,0.08,,274.0,,new,False,True,P1,-0.35323,3,True,True,LL_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,PANHANDLE 2 0 (500 kV),1.06118,1.05,,101.0,1.06277,pre_existing,False,False,P1,0.02465,99,False,False,LL_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,PANHANDLE 2 1 (161 kV),1.05154,1.05,,102.0,1.05324,pre_existing,False,False,P1,0.02465,99,False,False,LL_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,PANHANDLE 4 0 (500 kV),1.05175,1.05,,107.0,1.05343,pre_existing,False,False,P1,0.02465,99,False,False,LL_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,WHEELER 0 (161 kV),1.05118,1.05,,116.0,1.05284,pre_existing,False,False,P1,0.02465,99,False,False,LL_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,PANHANDLE 3 0 (161 kV),1.05268,1.05,,131.0,1.05439,pre_existing,False,False,P1,0.02465,99,False,False,LL_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,WHITE DEER 0 (161 kV),1.05311,1.05,,148.0,1.05481,pre_existing,False,False,P1,0.02465,99,False,False,LL_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,PANHANDLE 5 0 (161 kV),1.05116,1.05,,183.0,1.05285,pre_existing,False,False,P1,0.02465,99,False,False,LL_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,PANHANDLE 1 0 (161 kV),1.05319,1.05,,213.0,1.05489,pre_existing,False,False,P1,0.02465,99,False,False,LL_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,MIAMI 0 (500 kV),1.06126,1.05,,217.0,1.0628,pre_existing,False,False,P1,0.02465,99,False,False,LL_CHG
+B288,Open MIAMI 0 - DENTON 1 0 ckt 1,high_v,MIAMI 1 (161 kV),1.05311,1.05,,218.0,1.05472,pre_existing,False,False,P1,0.02465,99,False,False,LL_CHG
+B292,Open LUEDERS 0 - HASKELL 1 ckt 1,high_v,HASKELL 2 (115 kV),1.06003,1.05,,222.0,1.06132,pre_existing,False,False,P1,0.00767,99,False,False,LL_CHG
+B310,Open SANTA ANNA 0 - COLEMAN 0 ckt 1,high_v,EDEN 0 (115 kV),1.05542,1.05,,355.0,1.0669,pre_existing,False,False,P1,0.00772,99,False,False,LL_CHG
+B310,Open SANTA ANNA 0 - COLEMAN 0 ckt 1,high_v,SANTA ANNA 0 (115 kV),1.08917,1.05,,366.0,1.10121,pre_existing,False,False,P1,0.00772,99,False,False,LL_CHG
+B310,Open SANTA ANNA 0 - COLEMAN 0 ckt 1,high_v,ROWENA 0 (115 kV),1.07113,1.05,,367.0,1.0829,pre_existing,False,False,P1,0.00772,99,False,False,LL_CHG
+B310,Open SANTA ANNA 0 - COLEMAN 0 ckt 1,dev_v,SANTA ANNA 0 (115 kV),0.09548,0.08,,366.0,0.10055,pre_existing,False,False,P1,0.00772,99,False,False,LL_CHG
+B310,Open SANTA ANNA 0 - COLEMAN 0 ckt 1,dev_v,ROWENA 0 (115 kV),0.08196,0.08,,367.0,0.08637,pre_existing,False,False,P1,0.00772,99,False,False,LL_CHG
+B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,113.59416,110.0,434.0,,114.28032,pre_existing,False,False,P1,-0.0031,3,False,False,LL_CHG
+B337,Open ANSON 0 - LUEDERS 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,114.26545,110.0,434.0,,114.0613,pre_existing,False,False,P1,0.00387,3,False,False,LL_CHG
+B341,Open ANSON 0 - STAMFORD 0 ckt 1,high_v,STAMFORD 0 (115 kV),1.07875,1.05,,246.0,1.08065,pre_existing,False,False,P1,-0.00483,99,False,False,LL_CHG
+B353,Open SAN ANGELO 1 0 - MILES 0 ckt 1,high_v,SAN ANGELO 1 0 (115 kV),1.05756,1.05,,253.0,1.06491,pre_existing,False,False,P1,0.02224,5,True,True,LL_CHG
+B358,Open ABILENE 7 0 - MERKEL 2 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,110.12254,110.0,434.0,,110.20986,pre_existing,False,False,P1,0.00186,3,False,False,LL_CHG
+B368,Open ROSCOE 2 1 - HERMLEIGH 2 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,115.04936,110.0,363.0,,113.86535,pre_existing,False,False,P1,0.00533,4,False,False,LL_CHG
+B371,Open WINTERS 0 - BALLINGER 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,111.24059,110.0,434.0,,111.92685,pre_existing,False,False,P1,-0.0031,3,False,False,LL_CHG
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,114.26689,110.0,363.0,,113.2265,pre_existing,False,False,P1,0.00499,4,False,False,LL_CHG
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,119.1309,110.0,434.0,,118.91245,pre_existing,False,False,P1,0.00391,3,False,False,LL_CHG
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,high_v,ROSCOE 5 1 (115 kV),1.06725,1.05,,270.0,1.06998,pre_existing,False,False,P1,0.01444,4,True,True,LL_CHG
+B383,Open ROSCOE 5 0 - HERMLEIGH 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,114.19623,110.0,434.0,,114.42811,pre_existing,False,False,P1,0.00081,3,False,False,LL_CHG
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.06465,1.05,,273.0,1.07258,pre_existing,False,False,P1,-0.12319,2,True,True,LL_CHG
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 1 (115 kV),1.05433,1.05,,274.0,1.06244,pre_existing,False,False,P1,-0.12319,3,True,True,LL_CHG
+B424,Open UVALDE 0 - BRACKETTVILLE 2 0 ckt 1,low_v,UVALDE 0 (115 kV),0.86261,0.9,,346.0,0.8651,pre_existing,False,False,P1,-0.00382,99,False,False,LL_CHG
+B424,Open UVALDE 0 - BRACKETTVILLE 2 0 ckt 1,dev_v,UVALDE 0 (115 kV),0.12321,0.08,,346.0,0.12164,pre_existing,False,False,P1,-0.00382,99,False,False,LL_CHG
+B430,Open HERMLEIGH 1 - HERMLEIGH 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,110.3843,110.0,363.0,,,new,True,False,P1,0.00315,4,False,False,LL_CHG
+B432,Open HERMLEIGH 0 - SNYDER 2 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,110.66883,110.0,363.0,,110.24598,pre_existing,False,False,P1,0.00318,4,False,False,LL_CHG
+B433,Open HERMLEIGH 2 - HERMLEIGH 1 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,114.99039,110.0,363.0,,113.80364,pre_existing,False,False,P1,0.00533,4,False,False,LL_CHG
+B457,Open DYESS AFB 0 - HAWLEY 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,123.81656,110.0,434.0,,123.50738,pre_existing,False,False,P1,0.00472,3,False,False,LL_CHG
+B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,115.71368,110.0,457.0,,114.07687,pre_existing,False,False,P1,0.00944,99,False,False,LL_CHG
+B464,Open MARBLE FALLS 3 0 - BUCHANAN DAM 1 0 ckt 1,thermal,BURNET 1 - BUCHANAN DAM 2 0 ckt 1,130.7788,110.0,460.0,,126.16598,worsened,True,False,P1,-0.02627,99,False,False,LL_CHG
+B470,Open SYNDER 0 - ROTAN 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,111.62255,110.0,363.0,,110.89651,pre_existing,False,False,P1,0.00387,4,False,False,LL_CHG
+B494,Open RIO GRANDE CITY 0 - EDINBURG 3 0 ckt 1,high_v,FALFURRIAS 0 (115 kV),1.05009,1.05,,493.0,1.05013,pre_existing,False,False,P1,-0.00028,99,False,False,LL_CHG
+B494,Open RIO GRANDE CITY 0 - EDINBURG 3 0 ckt 1,high_v,RIO GRANDE CITY 0 (115 kV),1.07535,1.05,,497.0,1.0754,pre_existing,False,False,P1,-0.00028,99,False,False,LL_CHG
+B536,Open MERCEDES 0 - SANTA MARIA 0 ckt 1,high_v,SANTA MARIA 0 (115 kV),1.06179,1.05,,490.0,1.06187,pre_existing,False,False,P1,-0.0005,99,False,False,LL_CHG
+B578,Open ODEM 0 - SINTON 0 ckt 1,high_v,SINTON 0 (115 kV),1.05706,1.05,,406.0,1.05701,pre_existing,False,False,P1,-0.00179,99,False,False,LL_CHG
+B619,Open ALICE 0 - BISHOP 0 ckt 1,low_v,ALICE 0 (115 kV),0.86616,0.9,,496.0,0.86618,pre_existing,False,False,P1,0.00076,99,False,False,LL_CHG
+B619,Open ALICE 0 - BISHOP 0 ckt 1,dev_v,ALICE 0 (115 kV),0.09541,0.08,,496.0,0.09543,pre_existing,False,False,P1,0.00076,99,False,False,LL_CHG
+B711,Open LAREDO 2 0 - LAREDO 3 0 ckt 1,high_v,LAREDO 2 0 (115 kV),1.05453,1.05,,544.0,1.05453,pre_existing,False,False,P1,-0.00278,99,False,False,LL_CHG
+B748,Open PREMONT 0 - FREER 0 ckt 1,dev_v,FREER 0 (115 kV),0.0894,0.08,,499.0,0.08968,pre_existing,False,False,P1,0.00278,99,False,False,LL_CHG
+B748,Open PREMONT 0 - FREER 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.08025,0.08,,548.0,0.08049,pre_existing,False,False,P1,0.00278,99,False,False,LL_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,PREMONT 0 (115 kV),0.82555,0.9,,498.0,0.8256,pre_existing,False,False,P1,-0.00278,99,False,False,LL_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,FREER 0 (115 kV),0.83559,0.9,,499.0,0.83563,pre_existing,False,False,P1,-0.00278,99,False,False,LL_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,THREE RIVERS 0 (115 kV),0.87863,0.9,,517.0,0.87867,pre_existing,False,False,P1,-0.00278,99,False,False,LL_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,low_v,SAN DIEGO 0 (115 kV),0.84381,0.9,,548.0,0.84386,pre_existing,False,False,P1,-0.00278,99,False,False,LL_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,PREMONT 0 (115 kV),0.18132,0.08,,498.0,0.1815,pre_existing,False,False,P1,-0.00278,99,False,False,LL_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,FREER 0 (115 kV),0.15759,0.08,,499.0,0.15783,pre_existing,False,False,P1,-0.00278,99,False,False,LL_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,THREE RIVERS 0 (115 kV),0.10078,0.08,,517.0,0.1009,pre_existing,False,False,P1,-0.00278,99,False,False,LL_CHG
+B749,Open PREMONT 0 - BRUNI 1 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.14302,0.08,,548.0,0.14323,pre_existing,False,False,P1,-0.00278,99,False,False,LL_CHG
+B761,Open DEVINE 0 - PEARSALL 1 ckt 1,dev_v,DEVINE 0 (115 kV),0.08828,0.08,,1404.0,0.08597,pre_existing,False,False,P1,0.00154,99,False,False,LL_CHG
+B798,Open ATASCOSA 0 - LYTLE 0 ckt 1,high_v,LYTLE 0 (115 kV),1.05916,1.05,,543.0,1.05932,pre_existing,False,False,P1,0.00014,99,False,False,LL_CHG
+B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,diverged,,,,,,,pre_existing,False,False,P1,-0.00278,99,True,False,LL_CHG
+B815,Open OILTON 1 - OILTON 0 ckt 1,high_v,OILTON 0 (500 kV),1.06912,1.05,,564.0,1.06912,pre_existing,False,False,P1,0.0094,99,False,False,LL_CHG
+B1775,Open BRENHAM 2 - BRENHAM 1 ckt 1,dev_v,BRENHAM 2 (115 kV),0.09282,0.08,,1113.0,0.09277,pre_existing,False,False,P1,-0.00729,99,False,False,LL_CHG
+B1813,Open WIMBERLEY 0 - AUSTIN 39 0 ckt 1,high_v,WIMBERLEY 0 (115 kV),1.07921,1.05,,1140.0,1.07932,pre_existing,False,False,P1,-0.00379,99,False,False,LL_CHG
+B1813,Open WIMBERLEY 0 - AUSTIN 39 0 ckt 1,high_v,CANYON LAKE 0 (115 kV),1.05253,1.05,,1300.0,1.05264,pre_existing,False,False,P1,-0.00379,99,False,False,LL_CHG
+B2105,Open KENEDY 1 - KENEDY 0 ckt 1,dev_v,KENEDY 1 (115 kV),0.08075,0.08,,1313.0,0.08075,pre_existing,False,False,P1,-0.00337,99,False,False,LL_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,BAY CITY 1 (115 kV),0.82348,0.9,,1669.0,0.82352,pre_existing,False,False,P1,0.00037,99,False,False,LL_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,SWEENY 0 (115 kV),0.84487,0.9,,1709.0,0.84491,pre_existing,False,False,P1,0.00037,99,False,False,LL_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,low_v,BRAZORIA 0 (115 kV),0.88349,0.9,,1833.0,0.88353,pre_existing,False,False,P1,0.00037,99,False,False,LL_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,BAY CITY 1 (115 kV),0.18835,0.08,,1669.0,0.18828,pre_existing,False,False,P1,0.00037,99,False,False,LL_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,SWEENY 0 (115 kV),0.1587,0.08,,1709.0,0.15864,pre_existing,False,False,P1,0.00037,99,False,False,LL_CHG
+B2824,Open BAY CITY 1 - BAY CITY 0 ckt 1,dev_v,BRAZORIA 0 (115 kV),0.11261,0.08,,1833.0,0.11257,pre_existing,False,False,P1,0.00037,99,False,False,LL_CHG
+B3012,Open FLINT 0 - TYLER 7 1 ckt 1,high_v,FLINT 0 (115 kV),1.09994,1.05,,1845.0,1.10016,pre_existing,False,False,P1,0.00115,99,False,False,LL_CHG
+B3012,Open FLINT 0 - TYLER 7 1 ckt 1,high_v,BULLARD 0 (115 kV),1.06908,1.05,,1846.0,1.06929,pre_existing,False,False,P1,0.00115,99,False,False,LL_CHG
+B3012,Open FLINT 0 - TYLER 7 1 ckt 1,dev_v,FLINT 0 (115 kV),0.08377,0.08,,1845.0,0.08389,pre_existing,False,False,P1,0.00115,99,False,False,LL_CHG
+B3049,Open ETOILE 0 - ZAVALLA 0 ckt 1,high_v,ETOILE 0 (115 kV),1.05419,1.05,,1861.0,1.05414,pre_existing,False,False,P1,0.00289,99,False,False,LL_CHG
+B3074,Open NACOGDOCHES 2 0 - NACOGDOCHES 3 0 ckt 1,high_v,GARRISON 0 (115 kV),1.05047,1.05,,1860.0,1.05039,pre_existing,False,False,P1,0.00575,99,False,False,LL_CHG
+B3074,Open NACOGDOCHES 2 0 - NACOGDOCHES 3 0 ckt 1,high_v,NACOGDOCHES 2 0 (115 kV),1.06727,1.05,,1880.0,1.0672,pre_existing,False,False,P1,0.00575,99,False,False,LL_CHG
+B3151,Open EDGEWOOD 0 - POINT 0 ckt 1,high_v,POINT 0 (115 kV),1.05127,1.05,,1949.0,1.05134,pre_existing,False,False,P1,-0.00136,99,False,False,LL_CHG
+B3188,Open TEAGUE 0 - STREETMAN 0 ckt 1,dev_v,TEAGUE 0 (115 kV),0.08092,0.08,,1971.0,0.08119,pre_existing,False,False,P1,-0.00311,99,False,False,LL_CHG
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,PRESIDIO 1 0 (115 kV),1.05322,1.05,,9.0,1.05889,pre_existing,False,False,P1,,5,True,True,LL_CHG
+G10,"Trip FORT STOCKTON 1 1 unit 1 (wind, 111 MW)",high_v,MARFA 0 (115 kV),1.05457,1.05,,14.0,1.0599,pre_existing,False,False,P1,,99,False,False,LL_CHG
+G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,PRESIDIO 1 0 (115 kV),1.05049,1.05,,9.0,1.05615,pre_existing,False,False,P1,,5,True,True,LL_CHG
+G36,"Trip FORT STOCKTON 2 0 unit 1 (wind, 112 MW)",high_v,MARFA 0 (115 kV),1.05211,1.05,,14.0,1.05741,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S2,Trip Reactor PRESIDIO 1 0 (-2 Mvar),high_v,MARFA 0 (115 kV),1.05104,1.05,,14.0,1.05177,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 2 0 (161 kV),1.06725,1.05,,90.0,1.07054,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MEMPHIS 0 (161 kV),1.0813,1.05,,98.0,1.08486,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 2 0 (500 kV),1.09788,1.05,,101.0,1.10127,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 2 1 (161 kV),1.0904,1.05,,102.0,1.09392,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,CHILDRESS 0 (161 kV),1.07661,1.05,,104.0,1.08014,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 4 0 (500 kV),1.103,1.05,,107.0,1.10649,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 4 1 (161 kV),1.09731,1.05,,108.0,1.1008,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,WHEELER 0 (161 kV),1.08842,1.05,,116.0,1.09191,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,SILVERTON 0 (161 kV),1.07638,1.05,,119.0,1.07987,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 3 0 (161 kV),1.09158,1.05,,131.0,1.09512,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 6 0 (161 kV),1.08375,1.05,,142.0,1.08731,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,WHITE DEER 0 (161 kV),1.09176,1.05,,148.0,1.0953,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 5 0 (161 kV),1.09414,1.05,,183.0,1.09764,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 0 (500 kV),1.08188,1.05,,186.0,1.08546,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 1 (230 kV),1.07554,1.05,,187.0,1.07911,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,RALLS 1 2 (161 kV),1.06972,1.05,,188.0,1.07305,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,PANHANDLE 1 0 (161 kV),1.09195,1.05,,213.0,1.09549,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MIAMI 0 (500 kV),1.09677,1.05,,217.0,1.10008,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S18,Trip Reactor PANHANDLE 4 0 (-200 Mvar),high_v,MIAMI 1 (161 kV),1.08945,1.05,,218.0,1.09288,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S22,Trip Reactor RALLS 1 0 (-69 Mvar),high_v,RALLS 1 0 (500 kV),1.05098,1.05,,186.0,1.05445,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 2 0 (161 kV),1.05801,1.05,,90.0,1.06138,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MEMPHIS 0 (161 kV),1.0741,1.05,,98.0,1.07771,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 2 0 (500 kV),1.09562,1.05,,101.0,1.09905,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 2 1 (161 kV),1.08455,1.05,,102.0,1.0881,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,CHILDRESS 0 (161 kV),1.06871,1.05,,104.0,1.07231,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 4 0 (500 kV),1.0814,1.05,,107.0,1.08487,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 4 1 (161 kV),1.08108,1.05,,108.0,1.08457,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,WHEELER 0 (161 kV),1.08526,1.05,,116.0,1.08878,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,SILVERTON 0 (161 kV),1.06802,1.05,,119.0,1.07157,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 3 0 (161 kV),1.08605,1.05,,131.0,1.08962,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 6 0 (161 kV),1.07717,1.05,,142.0,1.08076,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,WHITE DEER 0 (161 kV),1.08662,1.05,,148.0,1.09019,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 5 0 (161 kV),1.08342,1.05,,183.0,1.08694,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 0 (500 kV),1.06577,1.05,,186.0,1.06941,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 1 (230 kV),1.06083,1.05,,187.0,1.06447,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,RALLS 1 2 (161 kV),1.05964,1.05,,188.0,1.06305,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,PANHANDLE 1 0 (161 kV),1.08656,1.05,,213.0,1.09013,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MIAMI 0 (500 kV),1.09587,1.05,,217.0,1.09921,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S24,Trip Reactor MIAMI 0 (-185 Mvar),high_v,MIAMI 1 (161 kV),1.08733,1.05,,218.0,1.09079,pre_existing,False,False,P1,,99,False,False,LL_CHG
+S29,Trip Capacitor SAN ANGELO 1 0 (80 Mvar),dev_v,SAN ANGELO 1 0 (115 kV),0.096,0.08,,253.0,0.09306,pre_existing,False,False,P1,,5,True,True,LL_CHG
