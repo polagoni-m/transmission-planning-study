@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-quick-study:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install
+        run: pip install -r requirements.txt
+      - name: Cache test case
+        uses: actions/cache@v4
+        with:
+          path: data/cache
+          key: activsg2000-8d00618de8fd
+      - name: Unit and integration tests
+        run: python -m pytest -q --junitxml=test-results.xml
+      - name: Reduced study (DC screen of all P1 events, AC on the DC top 300, one POI, one scenario)
+        run: |
+          python scripts/run_study.py --quick --out results_quick
+          python scripts/make_report.py --results results_quick --report results_quick/report
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quick-study
+          path: |
+            results_quick
+            test-results.xml

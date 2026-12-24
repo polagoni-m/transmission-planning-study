@@ -211,9 +211,15 @@ def attributable(viol: pd.DataFrame, ref: pd.DataFrame, crit: Criteria) -> pd.Da
         return pd.DataFrame(columns=["cid", "label", "vtype", "element", "value", "limit", "ref_value"])
     ref_map = {violation_key(r): r["value"] for _, r in ref.iterrows()} if ref is not None and len(ref) else {}
     ref_cids = set(ref.cid) if ref is not None and len(ref) else set()
+    # events that did not solve pre-project: any later solution is not comparable, so not attributed
+    ref_div = set(ref.cid[ref.vtype == "diverged"]) if ref is not None and len(ref) else set()
     keep, refv = [], []
     for _, r in viol.iterrows():
         k = violation_key(r)
+        if r["cid"] in ref_div:
+            keep.append(False)
+            refv.append(np.nan)
+            continue
         if k not in ref_map:
             if r["vtype"] == "diverged":
                 # an event that already had violations pre-project is a pre-existing weak spot

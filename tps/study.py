@@ -177,6 +177,7 @@ def run_study(cfg_path: Path, out: Path, quick: bool = False, stages=("base", "n
     sp, base = base_case_stage(cfg, crit, out)
     summary["validation"] = base["validation"]
     summary["summer_peak"] = base["summer_peak"]
+    summary["summer_peak_note"] = cfg["summer_peak"]["note"]
     print("base case done", flush=True)
     if "n1" in stages:
         n1 = n1_stage(sp, cfg, crit, out, quick)

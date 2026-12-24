@@ -148,13 +148,15 @@ def agreement(dc: pd.DataFrame, ac: pd.DataFrame, screen: DCScreen, ctgs, ac_flo
 
 
 def select_events(net, br, ctgs, crit, base_flows, local_bus: int | None = None, hops: int = 2,
-                  top_n: int = 40, extra_cids=()) -> tuple[list, pd.DataFrame]:
+                  top_n: int = 40, extra_cids=(), max_flagged: int = 150) -> tuple[list, pd.DataFrame]:
     """Screened AC event list: DC-flagged + DC top-N + branch outages near the POI + extras."""
     from .network import neighbourhood
 
     scr = DCScreen(net, br, base_flows)
     dc = scr.screen(ctgs, crit.n1_limit_pct_of_rate_a, crit.dc_flag_pct)
-    keep = set(dc.cid[dc.dc_flag]) | set(dc.sort_values("dc_rank").cid.head(top_n)) | set(extra_cids)
+    ranked = dc.sort_values("dc_rank")
+    flagged = ranked[ranked.dc_flag].cid.head(max_flagged)   # bounded when a P0 change lifts every event
+    keep = set(flagged) | set(ranked.cid.head(top_n)) | set(extra_cids)
     if local_bus is not None:
         rows = neighbourhood(br[br.in_service], local_bus, hops)
         local = {f"{br.at[r, 'etype'][0].upper()}{int(br.at[r, 'eidx'])}" for r in rows}

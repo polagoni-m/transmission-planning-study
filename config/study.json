@@ -20,7 +20,7 @@
   },
   "gen_interconnect": {
     "poi": {"key": "ODESSA_230", "bus": 1080, "name": "ODESSA 1 10", "region": "West Texas (Permian Basin)"},
-    "plant": {"solar_mw": 600, "bess_mw": 300, "pf": 0.95},
+    "plant": {"solar_mw": 400, "bess_mw": 200, "pf": 0.95},
     "rounds": 3,
     "hops": 3,
     "top_n": 40,

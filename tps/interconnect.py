@@ -72,6 +72,21 @@ class GenInterconnectStudy:
         s0a, v0a, _ = eng_pre.run(None)
         s0b, v0b, _ = eng_post.run(None)
         att0 = attributable(pd.DataFrame(v0b), pd.DataFrame(v0a), self.crit)
+        sc_pre = fault_level(pre, bus)
+        sc_post = fault_level(post, bus, ibr_mva=self.rating)
+        if len(att0):
+            # P0 must be mitigated first; P1 is evaluated once the intact system is clean
+            row = {"scenario": sc["key"], "plant_mw": pmw, "events_run": 0,
+                   "p0_max_loading_pre": s0a["max_loading_pct"], "p0_max_loading_post": s0b["max_loading_pct"],
+                   "p1_max_loading_pre": np.nan, "p1_max_loading_post": np.nan, "poi_vm_pre": vm_sched,
+                   "poi_vm_post": float(post.res_bus.vm_pu.at[bus]), "plant_q_mvar": float(post.res_gen.q_mvar.at[gi]),
+                   "p1_vmin_pre": np.nan, "p1_vmin_post": np.nan, "n_attributable": int(len(att0)),
+                   "n_att_thermal": int((att0.vtype == "thermal").sum()),
+                   "n_att_voltage": int(att0.vtype.isin(["low_v", "high_v"]).sum()), "n_att_diverged": 0,
+                   "p0_only": True}
+            row.update(sk_mva_pre=sc_pre["sk_mva_grid"], ik_ka_pre=sc_pre["ik_ka_grid"], ik_ka_post=sc_post["ik_ka_total"],
+                       ik_ka_ibr=sc_post["ik_ka_ibr"], scr=sc_pre["sk_mva_grid"] / self.rating)
+            return {"row": row, "att": att0.assign(scenario=sc["key"]), "br_post": br_post}
         # screened P1 set (union of both cases' screens + the plant trip)
         c_pre = p1_contingencies(pre, br_pre)
         c_post = p1_contingencies(post, br_post)
@@ -95,10 +110,8 @@ class GenInterconnectStudy:
             "n_attributable": int(len(att)),
             "n_att_thermal": int((att.vtype == "thermal").sum()) if len(att) else 0,
             "n_att_voltage": int(att.vtype.isin(["low_v", "high_v"]).sum()) if len(att) else 0,
-            "n_att_diverged": int((att.vtype == "diverged").sum()) if len(att) else 0,
+            "n_att_diverged": int((att.vtype == "diverged").sum()) if len(att) else 0, "p0_only": False,
         }
-        sc_pre = fault_level(pre, bus)
-        sc_post = fault_level(post, bus, ibr_mva=self.rating)
         poi_row.update(sk_mva_pre=sc_pre["sk_mva_grid"], ik_ka_pre=sc_pre["ik_ka_grid"],
                        ik_ka_post=sc_post["ik_ka_total"], ik_ka_ibr=sc_post["ik_ka_ibr"],
                        scr=sc_pre["sk_mva_grid"] / self.rating)

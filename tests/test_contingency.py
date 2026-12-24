@@ -33,7 +33,10 @@ def test_case9_outage_equals_direct_power_flow():
     solve(ref)
     expect = branch_flows(ref, br)
     assert s["converged"] and s["status"] == "ok"
-    np.testing.assert_allclose(f.p_from.to_numpy(), expect.p_from.to_numpy(), atol=1e-3)
+    # Both solves stop at the NR mismatch tolerance (1e-8 MVA) from different starting points
+    # (warm start vs default start), so flows agree to the convergence tolerance, not to
+    # machine precision: checked at 1e-6 MVA -> 2.7e-5 MW gap, 1e-9 MVA -> 2e-12 MW gap.
+    np.testing.assert_allclose(f.p_from.to_numpy(), expect.p_from.to_numpy(), atol=1e-5)
     # engine restores the element afterwards
     assert bool(net.line.at[br.at[row, "eidx"], "in_service"])
 

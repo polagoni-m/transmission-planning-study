@@ -102,7 +102,7 @@ def load_builtin(name: str):
 def solve(net, **kw) -> None:
     """AC Newton-Raphson power flow with study defaults."""
     opts = dict(algorithm="nr", calculate_voltage_angles=True, numba=True, max_iteration=30, enforce_q_lims=True,
-                tolerance_mva=1e-6)
+                tolerance_mva=1e-8)
     opts.update(kw)
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
