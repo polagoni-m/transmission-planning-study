@@ -1,4 +1,92 @@
-cid,label,vtype,element,bus,value,limit,ref_value,scenario,row
-L53,Open MCCAMEY 1 1 - DEL RIO 0 (L53),low_v,SANDERSON 0 (115 kV),1011.0,0.8848,0.9,,SP_DIS,
-I32,Open ODESSA 1 8 - ODESSA 1 0 (I32),diverged,,,,,,SP_DIS,
-I32,Open ODESSA 1 8 - ODESSA 1 0 (I32),low_v,DEL RIO 1 (115 kV),3050.0,0.8935,0.9,,SP_CHG,
+cid,label,vtype,element,value,limit,row,bus,ref_value,basis,counts,category,dfax,hops,impact,scenario
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,low_v,SANDERSON 0 (115 kV),0.89005,0.9,,11.0,,new,True,P1,,4,True,SP_DIS
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.08862,0.08,,11.0,,new,True,P1,,4,True,SP_DIS
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,diverged,,,,,,,new_collapse,True,P1,-0.40607,1,True,SP_DIS
+B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,low_v,WINTERS 0 (115 kV),0.8993,0.9,,362.0,,below_margin,False,P1,,99,False,SP_DIS
+B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,dev_v,WINTERS 0 (115 kV),0.08123,0.08,,362.0,,below_margin,False,P1,,99,False,SP_DIS
+B1686,Open AUSTIN 37 0 - LEANDER 2 0 ckt 1,high_v,LEANDER 2 0 (115 kV),1.05367,1.05,,1256.0,1.05469,pre_existing,False,P1,,99,False,SP_DIS
+B2242,Open NURSERY 2 - NURSERY 1 ckt 1,dev_v,NURSERY 2 (115 kV),0.08791,0.08,,1427.0,0.08871,pre_existing,False,P1,,99,False,SP_DIS
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,thermal,WHARTON 1 0 - WADSWORTH 0 ckt 1,116.60298,110.0,2450.0,,115.70852,pre_existing,False,P1,0.02665,99,False,SP_DIS
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,thermal,BAY CITY 0 - WADSWORTH 1 ckt 1,116.85363,110.0,2452.0,,115.96713,pre_existing,False,P1,0.00346,99,False,SP_DIS
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,PORT O CONNOR 0 (115 kV),0.89754,0.9,,1478.0,0.89374,pre_existing,False,P1,,99,False,SP_DIS
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,SEADRIFT 0 (115 kV),0.88681,0.9,,1530.0,0.88289,pre_existing,False,P1,,99,False,SP_DIS
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,PALACIOS 0 (115 kV),0.87584,0.9,,1560.0,0.87325,pre_existing,False,P1,,99,False,SP_DIS
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,PORT O CONNOR 0 (115 kV),0.08971,0.08,,1478.0,0.09296,pre_existing,False,P1,,99,False,SP_DIS
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,SEADRIFT 0 (115 kV),0.09974,0.08,,1530.0,0.10319,pre_existing,False,P1,,99,False,SP_DIS
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,PALACIOS 0 (115 kV),0.11293,0.08,,1560.0,0.11546,pre_existing,False,P1,,99,False,SP_DIS
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.08311,0.08,,11.0,,below_margin,False,P1,,4,True,SP_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.09121,0.08,,274.0,,new,True,P1,,3,True,SP_CHG
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.05555,1.05,,273.0,1.06171,pre_existing,False,P1,,2,True,SP_CHG
+B1686,Open AUSTIN 37 0 - LEANDER 2 0 ckt 1,high_v,LEANDER 2 0 (115 kV),1.0544,1.05,,1256.0,1.05469,pre_existing,False,P1,,99,False,SP_CHG
+B2242,Open NURSERY 2 - NURSERY 1 ckt 1,dev_v,NURSERY 2 (115 kV),0.08842,0.08,,1427.0,0.08871,pre_existing,False,P1,,99,False,SP_CHG
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,thermal,WHARTON 1 0 - WADSWORTH 0 ckt 1,115.74522,110.0,2450.0,,115.70852,pre_existing,False,P1,0.02665,99,False,SP_CHG
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,thermal,BAY CITY 0 - WADSWORTH 1 ckt 1,116.04137,110.0,2452.0,,115.96713,pre_existing,False,P1,0.00346,99,False,SP_CHG
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,PORT O CONNOR 0 (115 kV),0.89586,0.9,,1478.0,0.89374,pre_existing,False,P1,,99,False,SP_CHG
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,SEADRIFT 0 (115 kV),0.88517,0.9,,1530.0,0.88289,pre_existing,False,P1,,99,False,SP_CHG
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,low_v,PALACIOS 0 (115 kV),0.87549,0.9,,1560.0,0.87325,pre_existing,False,P1,,99,False,SP_CHG
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,PORT O CONNOR 0 (115 kV),0.09111,0.08,,1478.0,0.09296,pre_existing,False,P1,,99,False,SP_CHG
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,SEADRIFT 0 (115 kV),0.10115,0.08,,1530.0,0.10319,pre_existing,False,P1,,99,False,SP_CHG
+B2355,Open POINT COMFORT 2 0 - WADSWORTH 0 ckt 1,dev_v,PALACIOS 0 (115 kV),0.11333,0.08,,1560.0,0.11546,pre_existing,False,P1,,99,False,SP_CHG
+BASE,System intact (P0),low_v,DEL RIO 1 (115 kV),0.94002,0.95,,274.0,,new,True,P0,,3,True,LL_DIS
+B24,Open DEL RIO 1 - SANDERSON 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.08125,0.08,,11.0,,below_margin,False,P1,,4,True,LL_DIS
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,low_v,SANDERSON 0 (115 kV),0.87028,0.9,,11.0,,new,True,P1,,4,True,LL_DIS
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.89619,0.9,,274.0,,below_margin,False,P1,,3,True,LL_DIS
+B62,Open MCCAMEY 1 1 - DEL RIO 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.09209,0.08,,11.0,,new,True,P1,,4,True,LL_DIS
+B93,Open LENORAH 0 - BIG SPRING 3 0 ckt 1,thermal,BIG SPRING 7 0 - BIG SPRING 5 0 ckt 1,133.44964,110.0,13.0,,123.20988,worsened,True,P1,0.01797,5,False,LL_DIS
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,diverged,,,,,,,new_collapse,True,P1,-0.40416,1,True,LL_DIS
+B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,110.12628,110.0,434.0,,111.89191,pre_existing,False,P1,-0.00222,3,False,LL_DIS
+B332,Open CHRISTOVAL 0 - DEL RIO 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.89515,0.9,,274.0,,below_margin,False,P1,,3,True,LL_DIS
+B337,Open ANSON 0 - LUEDERS 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,112.0512,110.0,434.0,,111.33396,pre_existing,False,P1,0.00413,3,False,LL_DIS
+B337,Open ANSON 0 - LUEDERS 0 ckt 1,high_v,STAMFORD 0 (115 kV),1.05062,1.05,,246.0,1.05765,pre_existing,False,P1,,99,False,LL_DIS
+B368,Open ROSCOE 2 1 - HERMLEIGH 2 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,115.86594,110.0,363.0,,112.57739,worsened,True,P1,0.00507,4,False,LL_DIS
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,115.02815,110.0,363.0,,112.15607,worsened,True,P1,0.00478,4,False,LL_DIS
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,116.82323,110.0,434.0,,116.11353,pre_existing,False,P1,0.00418,3,False,LL_DIS
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,high_v,ROSCOE 5 1 (115 kV),1.06609,1.05,,270.0,1.07427,pre_existing,False,P1,,4,True,LL_DIS
+B383,Open ROSCOE 5 0 - HERMLEIGH 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,111.03799,110.0,434.0,,111.61183,pre_existing,False,P1,0.00117,3,False,LL_DIS
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.0576,1.05,,273.0,1.07895,pre_existing,False,P1,,2,True,LL_DIS
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.08475,0.08,,11.0,,below_margin,False,P1,,4,True,LL_DIS
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.11344,0.08,,274.0,,new,True,P1,,3,True,LL_DIS
+B432,Open HERMLEIGH 0 - SNYDER 2 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,111.04317,110.0,363.0,,,new,True,P1,0.00312,4,False,LL_DIS
+B433,Open HERMLEIGH 2 - HERMLEIGH 1 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,115.81395,110.0,363.0,,112.51685,worsened,True,P1,0.00507,4,False,LL_DIS
+B457,Open DYESS AFB 0 - HAWLEY 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,121.61195,110.0,434.0,,120.67915,pre_existing,False,P1,0.00489,3,False,LL_DIS
+B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,116.6953,110.0,457.0,,111.86523,worsened,True,P1,0.00895,99,False,LL_DIS
+B464,Open MARBLE FALLS 3 0 - BUCHANAN DAM 1 0 ckt 1,thermal,BURNET 1 - BUCHANAN DAM 2 0 ckt 1,128.65719,110.0,460.0,,116.65011,worsened,True,P1,-0.02479,99,False,LL_DIS
+B470,Open SYNDER 0 - ROTAN 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,111.84642,110.0,363.0,,,new,True,P1,0.0037,4,False,LL_DIS
+B768,Open SARITA 1 1 - SARITA 2 0 ckt 1,thermal,ARMSTRONG 1 1 - ARMSTRONG 1 0 ckt 1,112.18802,110.0,775.0,,112.58314,pre_existing,False,P1,-0.00054,99,False,LL_DIS
+B768,Open SARITA 1 1 - SARITA 2 0 ckt 1,thermal,ARMSTRONG 1 1 - ARMSTRONG 1 0 ckt 2,112.18802,110.0,776.0,,112.58314,pre_existing,False,P1,-0.00054,99,False,LL_DIS
+B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,dev_v,FREER 0 (115 kV),0.08578,0.08,,499.0,0.08623,pre_existing,False,P1,,99,False,LL_DIS
+B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.08714,0.08,,548.0,0.08751,pre_existing,False,P1,,99,False,LL_DIS
+B23,Open SANDERSON 0 - SHEFFIELD 0 ckt 1,thermal,MCCAMEY 1 1 - MCCAMEY 1 0 ckt 1,110.1108,110.0,57.0,,115.15384,pre_existing,False,P1,0.04227,1,True,LL_CHG
+B64,Open BIG SPRING 7 0 - BIG SPRING 4 0 ckt 1,thermal,MCCAMEY 1 1 - MCCAMEY 1 0 ckt 1,110.23034,110.0,57.0,,114.27542,pre_existing,False,P1,0.03736,1,True,LL_CHG
+B78,Open SHEFFIELD 0 - OZONA 0 ckt 1,high_v,OZONA 0 (115 kV),1.06556,1.05,,45.0,1.07119,pre_existing,False,P1,,99,False,LL_CHG
+B93,Open LENORAH 0 - BIG SPRING 3 0 ckt 1,thermal,BIG SPRING 7 0 - BIG SPRING 5 0 ckt 1,126.59126,110.0,13.0,,123.20988,worsened,True,P1,0.01797,5,False,LL_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,low_v,SANDERSON 0 (115 kV),0.8964,0.9,,11.0,,below_margin,False,P1,,4,True,LL_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,low_v,DEL RIO 0 (230 kV),0.88972,0.9,,273.0,,new,True,P1,,2,True,LL_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,low_v,DEL RIO 1 (115 kV),0.87172,0.9,,274.0,,new,True,P1,,3,True,LL_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,SANDERSON 0 (115 kV),0.09691,0.08,,11.0,,new,True,P1,,4,True,LL_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,OZONA 0 (115 kV),0.08599,0.08,,45.0,,new,True,P1,,99,False,LL_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,SONORA 0 (115 kV),0.09142,0.08,,232.0,,new,True,P1,,5,True,LL_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.11094,0.08,,274.0,0.08106,worsened,True,P1,,3,True,LL_CHG
+B114,Open ODESSA 1 8 - ODESSA 1 0 ckt 1,dev_v,JUNCTION 0 (115 kV),0.08873,0.08,,369.0,,new,True,P1,,99,False,LL_CHG
+B328,Open WINTERS 0 - BLACKWELL 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,111.31497,110.0,434.0,,111.89191,pre_existing,False,P1,-0.00222,3,False,LL_CHG
+B337,Open ANSON 0 - LUEDERS 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,111.54618,110.0,434.0,,111.33396,pre_existing,False,P1,0.00413,3,False,LL_CHG
+B337,Open ANSON 0 - LUEDERS 0 ckt 1,high_v,STAMFORD 0 (115 kV),1.0559,1.05,,246.0,1.05765,pre_existing,False,P1,,99,False,LL_CHG
+B368,Open ROSCOE 2 1 - HERMLEIGH 2 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,113.60785,110.0,363.0,,112.57739,pre_existing,False,P1,0.00507,4,False,LL_CHG
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,113.04501,110.0,363.0,,112.15607,pre_existing,False,P1,0.00478,4,False,LL_CHG
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,116.28777,110.0,434.0,,116.11353,pre_existing,False,P1,0.00418,3,False,LL_CHG
+B380,Open ROSCOE 5 1 - ROSCOE 5 0 ckt 1,high_v,ROSCOE 5 1 (115 kV),1.07237,1.05,,270.0,1.07427,pre_existing,False,P1,,4,True,LL_CHG
+B383,Open ROSCOE 5 0 - HERMLEIGH 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,111.48903,110.0,434.0,,111.61183,pre_existing,False,P1,0.00117,3,False,LL_CHG
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,SANDERSON 0 (115 kV),1.05421,1.05,,11.0,1.06058,pre_existing,False,P1,,4,True,LL_CHG
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 0 (230 kV),1.07243,1.05,,273.0,1.07895,pre_existing,False,P1,,2,True,LL_CHG
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,high_v,DEL RIO 1 (115 kV),1.06193,1.05,,274.0,1.06865,pre_existing,False,P1,,3,True,LL_CHG
+B393,Open EAGLE PASS 0 - DEL RIO 0 ckt 1,dev_v,DEL RIO 1 (115 kV),0.08305,0.08,,274.0,,below_margin,False,P1,,3,True,LL_CHG
+B432,Open HERMLEIGH 0 - SNYDER 2 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,110.27658,110.0,363.0,,,new,True,P1,0.00312,4,False,LL_CHG
+B433,Open HERMLEIGH 2 - HERMLEIGH 1 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,113.55014,110.0,363.0,,112.51685,pre_existing,False,P1,0.00507,4,False,LL_CHG
+B457,Open DYESS AFB 0 - HAWLEY 0 ckt 1,thermal,MERKEL 1 1 - MERKEL 1 0 ckt 1,121.03517,110.0,434.0,,120.67915,pre_existing,False,P1,0.00489,3,False,LL_CHG
+B459,Open ABILENE 5 0 - HAWLEY 0 ckt 1,thermal,HAWLEY 0 - ABILENE 3 0 ckt 1,113.49692,110.0,457.0,,111.86523,pre_existing,False,P1,0.00895,99,False,LL_CHG
+B464,Open MARBLE FALLS 3 0 - BUCHANAN DAM 1 0 ckt 1,thermal,BURNET 1 - BUCHANAN DAM 2 0 ckt 1,120.84858,110.0,460.0,,116.65011,worsened,True,P1,-0.02479,99,False,LL_CHG
+B470,Open SYNDER 0 - ROTAN 0 ckt 1,thermal,ROSCOE 2 1 - ROSCOE 2 0 ckt 1,110.52991,110.0,363.0,,,new,True,P1,0.0037,4,False,LL_CHG
+B768,Open SARITA 1 1 - SARITA 2 0 ckt 1,thermal,ARMSTRONG 1 1 - ARMSTRONG 1 0 ckt 1,112.45901,110.0,775.0,,112.58314,pre_existing,False,P1,-0.00054,99,False,LL_CHG
+B768,Open SARITA 1 1 - SARITA 2 0 ckt 1,thermal,ARMSTRONG 1 1 - ARMSTRONG 1 0 ckt 2,112.45901,110.0,776.0,,112.58314,pre_existing,False,P1,-0.00054,99,False,LL_CHG
+B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,dev_v,FREER 0 (115 kV),0.08602,0.08,,499.0,0.08623,pre_existing,False,P1,,99,False,LL_CHG
+B800,Open BRUNI 1 0 - LAREDO 2 0 ckt 1,dev_v,SAN DIEGO 0 (115 kV),0.08733,0.08,,548.0,0.08751,pre_existing,False,P1,,99,False,LL_CHG
