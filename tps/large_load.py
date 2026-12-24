@@ -18,7 +18,7 @@ import pandas as pd
 
 from .contingency import ContingencyEngine, attributable, p1_contingencies, worst_violation
 from .criteria import Criteria
-from .dcscreen import select_events
+from .dcscreen import DCScreen, bus_hops, impact_filter, project_dfax, select_events
 from .dispatch import redispatch
 from .network import branch_table
 
@@ -106,15 +106,18 @@ class LargeLoadStudy:
             v = pd.DataFrame([{"cid": "BASE", "label": "System intact (P0)", "vtype": "diverged",
                                "element": "", "value": np.nan, "limit": np.nan, "ref_value": np.nan}])
             return StepResult(mw, False, False, 0, np.nan, np.nan, v)
+        scr = DCScreen(net, br, eng.base_flows)
+        dfax = project_dfax(scr, net, poi_bus, inject=False)
+        hops = bus_hops(br, poi_bus, self.crit.voltage_hops)
         s0, v0, _ = eng.run(None)
-        att0 = attributable(pd.DataFrame(v0), self.ref_p0, self.crit)
+        att0 = impact_filter(attributable(pd.DataFrame(v0), self.ref_p0, self.crit), dfax, hops, self.crit)
         if len(att0):
             return StepResult(mw, False, False, 0, s0["max_loading_pct"], s0["vmin"], att0)
         ctgs = p1_contingencies(net, br)
         sel, _ = select_events(net, br, ctgs, self.crit, eng.base_flows, poi_bus, self.hops, self.top_n,
                                self.ref_cids)
         res, viol, _ = eng.run_many(sel)
-        att = attributable(viol, self.ref_p1, self.crit)
+        att = impact_filter(attributable(viol, self.ref_p1, self.crit), dfax, hops, self.crit)
         conv = res[res.converged]
         return StepResult(mw, len(att) == 0, True, len(sel), float(conv.max_loading_pct.max()),
                           float(conv.vmin.min()), att)
@@ -173,3 +176,9 @@ class LargeLoadStudy:
             start = best
         return {"poi": poi, "stages": stages, "curve": curve,
                 "upgrades": [{"kind": u.kind, "description": u.description} for u in history]}
+
+
+def best_stage(stages: list[dict]) -> dict:
+    """Highest acceptable load, reached with the fewest upgrades (later upgrades may not help)."""
+    top = max(s["max_mw"] for s in stages)
+    return next(s for s in stages if s["max_mw"] == top)

@@ -162,3 +162,41 @@ def select_events(net, br, ctgs, crit, base_flows, local_bus: int | None = None,
         local = {f"{br.at[r, 'etype'][0].upper()}{int(br.at[r, 'eidx'])}" for r in rows}
         keep |= local
     return [c for c in ctgs if c.cid in keep], dc
+
+
+def project_dfax(scr: DCScreen, net, poi_bus: int, inject: bool) -> np.ndarray:
+    """Per-MW flow change on every branch for a project at `poi_bus` (+1 MW injection if `inject`,
+    else +1 MW load), balanced by the participation-factor redispatch of the other units."""
+    p0 = net.gen.p_mw.to_numpy(float).copy()
+    step = 100.0
+    redispatch(net, -step if inject else step)
+    dp = net.gen.p_mw.to_numpy(float) - p0
+    net.gen["p_mw"] = p0
+    inj = np.zeros(scr.ptdf.shape[1])
+    np.add.at(inj, scr.bus_lookup[net.gen.bus.to_numpy(int)], dp)
+    inj[scr.bus_lookup[poi_bus]] += step if inject else -step
+    return (scr.ptdf @ inj) / step
+
+
+def bus_hops(br: pd.DataFrame, poi_bus: int, cutoff: int) -> dict:
+    import networkx as nx
+
+    g = nx.Graph()
+    live = br[br.in_service]
+    g.add_edges_from(zip(live.from_bus.astype(int), live.to_bus.astype(int)))
+    return nx.single_source_shortest_path_length(g, poi_bus, cutoff=cutoff)
+
+
+def impact_filter(att: pd.DataFrame, dfax: np.ndarray, hops: dict, crit) -> pd.DataFrame:
+    """Keep violations the project materially affects (see Criteria.min_dfax / voltage_hops)."""
+    if att is None or not len(att):
+        return att
+    keep = []
+    for _, r in att.iterrows():
+        if r["vtype"] == "thermal":
+            keep.append(abs(dfax[int(r["row"])]) >= crit.min_dfax)
+        elif r["vtype"] in ("low_v", "high_v"):
+            keep.append(int(r["bus"]) in hops)
+        else:
+            keep.append(True)
+    return att[np.array(keep, dtype=bool)].reset_index(drop=True)

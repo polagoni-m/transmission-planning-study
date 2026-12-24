@@ -18,7 +18,7 @@ import pandas as pd
 
 from .contingency import ContingencyEngine, attributable, p1_contingencies, worst_violation
 from .criteria import Criteria
-from .dcscreen import select_events
+from .dcscreen import DCScreen, bus_hops, impact_filter, project_dfax, select_events
 from .dispatch import redispatch, scale_load
 from .large_load import apply_upgrade
 from .network import branch_table
@@ -68,10 +68,13 @@ class GenInterconnectStudy:
         gi = add_plant(post, bus, pmw, self.rating, self.plant["pf"], vm_sched)
         br_post = branch_table(post, self.crit.monitor_kv)
         eng_post = ContingencyEngine(post, br_post, self.crit)
+        scr = DCScreen(post, br_post, eng_post.base_flows)
+        dfax = project_dfax(scr, post, bus, inject=pmw >= 0)
+        hops = bus_hops(br_post, bus, self.crit.voltage_hops)
         # P0
         s0a, v0a, _ = eng_pre.run(None)
         s0b, v0b, _ = eng_post.run(None)
-        att0 = attributable(pd.DataFrame(v0b), pd.DataFrame(v0a), self.crit)
+        att0 = impact_filter(attributable(pd.DataFrame(v0b), pd.DataFrame(v0a), self.crit), dfax, hops, self.crit)
         sc_pre = fault_level(pre, bus)
         sc_post = fault_level(post, bus, ibr_mva=self.rating)
         if len(att0):
@@ -98,7 +101,7 @@ class GenInterconnectStudy:
         ev_b = [c for c in c_post if c.cid in cids]
         ra, va, _ = eng_pre.run_many(ev_a)
         rb, vb, _ = eng_post.run_many(ev_b)
-        att1 = attributable(vb, va, self.crit)
+        att1 = impact_filter(attributable(vb, va, self.crit), dfax, hops, self.crit)
         att = pd.concat([att0, att1], ignore_index=True) if len(att0) else att1
         poi_row = {
             "scenario": sc["key"], "plant_mw": pmw, "events_run": len(ev_b),

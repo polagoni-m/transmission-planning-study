@@ -12,6 +12,8 @@ import networkx as nx  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
+from .large_load import best_stage  # noqa: E402
+
 BLUE, ORANGE, GREEN, RED, GREY = "#2b6cb0", "#dd6b20", "#2f855a", "#c53030", "#718096"
 plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False,
                      "savefig.dpi": 150, "figure.dpi": 100, "svg.hashsalt": "tps",
@@ -82,10 +84,11 @@ def _large_load_bars(ax, summary: dict) -> None:
     labels, before, after, nup = [], [], [], []
     for p in pois:
         st = p["stages"]
+        b = best_stage(st)
         labels.append(p["poi"]["key"].replace("_", " "))
         before.append(st[0]["max_mw"])
-        after.append(st[-1]["max_mw"])
-        nup.append(len(st[-1]["upgrades"]))
+        after.append(b["max_mw"])
+        nup.append(len(b["upgrades"]))
     x = np.arange(len(labels))
     ax.bar(x - 0.2, before, 0.4, color=GREY, label="existing network")
     ax.bar(x + 0.2, after, 0.4, color=BLUE, label="with tested upgrades")

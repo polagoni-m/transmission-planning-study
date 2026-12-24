@@ -179,10 +179,13 @@ def run_study(cfg_path: Path, out: Path, quick: bool = False, stages=("base", "n
     summary["summer_peak"] = base["summer_peak"]
     summary["summer_peak_note"] = cfg["summer_peak"]["note"]
     print("base case done", flush=True)
+    previous = json.loads((out / "summary.json").read_text()) if (out / "summary.json").exists() else {}
     if "n1" in stages:
         n1 = n1_stage(sp, cfg, crit, out, quick)
         summary["n1"] = n1["summary"]
         print("N-1 done", flush=True)
+    elif "n1" in previous:
+        summary["n1"] = previous["n1"]          # reuse the N-1 results already in `out`
     if "large_load" in stages:
         ref_p1 = pd.read_csv(out / "n1_violations.csv") if (out / "n1_violations.csv").exists() else pd.DataFrame()
         if not len(ref_p1):
@@ -192,5 +195,7 @@ def run_study(cfg_path: Path, out: Path, quick: bool = False, stages=("base", "n
     if "gen" in stages:
         summary["gen_interconnect"] = gen_stage(sp, cfg, crit, out, quick)
     summary["runtime_s"] = time.time() - t0
+    if "n1" not in stages and "n1" in summary:
+        summary["runtime_s"] += summary["n1"]["ac_seconds"] + summary["n1"]["dc_seconds"]
     write_json(out / "summary.json", summary)
     return summary

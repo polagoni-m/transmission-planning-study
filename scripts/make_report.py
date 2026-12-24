@@ -11,6 +11,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+from tps.large_load import best_stage  # noqa: E402
 from tps.plotting import make_all  # noqa: E402
 
 
@@ -66,7 +67,7 @@ def build(res: Path, rep: Path) -> str:
       f"captures {100 * ag['recall_dc_flagged']:.0f}% of the AC thermal-violation events.")
     for p in ll.get("pois", []):
         st = p["stages"]
-        a, b = st[0], st[-1]
+        a, b = st[0], best_stage(st)
         w(f"* **Large load at {p['poi']['key'].replace('_', ' ')}** ({p['poi']['kv']:.0f} kV): "
           f"{f(a['max_mw'], 0)} MW on the existing network, limited by {a.get('limit_type', 'none')} on "
           f"{a.get('limit_element', '-')} for \"{a.get('limit_event', '-')}\"; "
@@ -303,8 +304,9 @@ def build(res: Path, rep: Path) -> str:
       f"{100 * ag['recall_dc_flagged']:.0f}% of the AC thermal-violation events, supporting DC ranking + AC verification for the repeated project studies.")
     for p in ll.get("pois", []):
         st = p["stages"]
+        b = best_stage(st)
         w(f"3. {p['poi']['key'].replace('_', ' ')}: {f(st[0]['max_mw'], 0)} MW of large load can connect on the existing network; "
-          f"with {'; '.join(st[-1]['upgrades']) or 'no upgrades'} the tested limit is {f(st[-1]['max_mw'], 0)} MW.")
+          f"with {'; '.join(b['upgrades']) or 'no upgrades'} the tested limit is {f(b['max_mw'], 0)} MW.")
     if gi:
         rl = gi["rounds"][-1]
         w(f"4. The {gi['plant']['solar_mw']} MW solar + {gi['plant']['bess_mw']} MW BESS project produces "
